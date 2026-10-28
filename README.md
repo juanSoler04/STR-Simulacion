@@ -1,0 +1,1 @@
+Codigo para la simulacion de un Ransomworm en una red corporativa
