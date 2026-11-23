@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "demostracion-paso8",
+  "horizonte": 6,
+  "semillas": [
+    42,
+    43
+  ],
+  "casos": [
+    {
+      "id": "sin-respuesta",
+      "escenario": "../escenarios/empresa_defensa.json",
+      "parametros": {
+        "defensa": {
+          "activo": false
+        }
+      }
+    },
+    {
+      "id": "respuesta",
+      "escenario": "../escenarios/empresa_defensa.json"
+    }
+  ]
+}

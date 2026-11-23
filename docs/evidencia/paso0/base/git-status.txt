@@ -1,0 +1,22 @@
+ M .gitignore
+ D README.md
+ M mvp_ransomworm.py
+?? docs/ALINEACION_PRESENTACION.md
+?? docs/INVESTIGACION_SIMULACIONES.md
+?? docs/MODELO_SIMULACION.md
+?? docs/PARAMETROS.md
+?? docs/PLAN_IMPLEMENTACION.md
+?? docs/PLAN_INVESTIGACION_Y_VALIDACION.md
+?? docs/PLAN_PROYECTO_EXPERIMENTOS.md
+?? docs/README.md
+?? docs/TOPOLOGIA.md
+?? docs/referencias/Propagacion_de_Ransomworm.pdf
+?? gui_ransomworm.py
+?? herramientas/registrar_base.py
+?? modelo_agentes.py
+?? requirements-gui.txt
+?? test/__init__.py
+?? test/test_gui.py
+?? test/test_router.py
+?? test/test_topologia.py
+?? topologia.py

@@ -1,0 +1,43 @@
+{
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "ejecutable": "C:\\Users\\Leo\\Desktop\\facultad\\STR-Simulacion\\.venv\\Scripts\\python.exe",
+  "base_prefix": "C:\\Users\\Leo\\AppData\\Local\\Programs\\Python\\Python313",
+  "plataforma": "Windows-10-10.0.19044-SP0",
+  "revision_git": "d7120bfd802bba2aa0ce19d9b0a17893d6170b26",
+  "paquetes_instalados": [
+    "Mesa==3.5.1",
+    "colorama==0.4.6",
+    "networkx==3.7",
+    "numpy==2.5.4",
+    "pandas==3.1.1",
+    "pip==26.2.1",
+    "python-dateutil==4.0.0",
+    "scipy==1.18.1",
+    "tqdm==4.70.1",
+    "tzdata==2026.6"
+  ],
+  "sha256_fuentes": {
+    "gui_ransomworm.py": "bc98f24fd84f4c05ebbd22f72b738c04ba3f3e7e927bca6e9c8e4559beb616c8",
+    "modelo_agentes.py": "ea357230651723f9f25ec243597a6ae19d56f25d7b1ee7195719132da666f8fe",
+    "mvp_ransomworm.py": "a5dd350ca9cd8e5db71b182680becf5ecf1492e4eb02566c3e2752d54cea7d29",
+    "topologia.py": "a221f475ae5c11eb7b04db407bd9dd0223fdef86060445a7d4f83cfbf7949a6e",
+    "requirements-gui.txt": "3aa34930feac5edcdae5bf1a3349f4fa53e17fbd236223efe0e953db70e2e3fd",
+    "requirements.txt": "17909464f5f1de342869116a58737c7f0ae94d416da37efe44905786fabdd2ba",
+    ".gitignore": "4fa7391ee4322d0647e8168080abab23101ccd1c3e159b386e94e0c26990e124",
+    "test/__init__.py": "6f205e5ee2bf5ac1259076d9472e2d60c42d196785b7a8de1c510942e97503bc",
+    "test/test_gui.py": "4d3d6ffdba5e5783ec6223773a1360d4bb57928b2d7f826fd3963bc24870def6",
+    "test/test_router.py": "f631c87cf53b17356d13b2cda3986649068b20e0bcce21cfa5f75a8bbe096da6",
+    "test/test_topologia.py": "ad0ed98c5b9b920ef3148e80368c746bc3c589f6b060ca698c8f9a2f2afe8e8e"
+  },
+  "configuracion": {
+    "seed": 42,
+    "num_nodos": 5,
+    "prob_vulnerabilidad": 0.4,
+    "prob_infeccion": 0.6,
+    "prob_defensa_it": 0.2,
+    "tiempo_t": 3
+  },
+  "ticks": 10,
+  "repeticiones_identicas": 2,
+  "importa_tkinter": false
+}

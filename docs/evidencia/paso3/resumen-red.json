@@ -1,0 +1,5963 @@
+{
+  "version_modelo": 3,
+  "version_aleatoria": 2,
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "dependencias": {
+    "Mesa": "3.5.1",
+    "networkx": "3.7"
+  },
+  "escenarios": [
+    {
+      "archivo": "escenarios/minimos/cinco_pcs.json",
+      "sha256": "2fddf13f103bdccfc456e42bc1a86a0ef069cf96f34e46b96fc1c153d6543109",
+      "configuracion": {
+        "version": 1,
+        "id": "demo-5",
+        "departamentos": [
+          "demo"
+        ],
+        "vlans": [
+          {
+            "id": 1,
+            "nombre": "demo",
+            "subred": "192.168.1.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "computadora1",
+            "departamento": "demo",
+            "interfaces": [
+              {
+                "ip": "192.168.1.2/24",
+                "vlan": 1,
+                "gateway": "192.168.1.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "computadora2",
+            "departamento": "demo",
+            "interfaces": [
+              {
+                "ip": "192.168.1.3/24",
+                "vlan": 1,
+                "gateway": "192.168.1.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "computadora3",
+            "departamento": "demo",
+            "interfaces": [
+              {
+                "ip": "192.168.1.4/24",
+                "vlan": 1,
+                "gateway": "192.168.1.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "computadora4",
+            "departamento": "demo",
+            "interfaces": [
+              {
+                "ip": "192.168.1.5/24",
+                "vlan": 1,
+                "gateway": "192.168.1.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "computadora5",
+            "departamento": "demo",
+            "interfaces": [
+              {
+                "ip": "192.168.1.6/24",
+                "vlan": 1,
+                "gateway": "192.168.1.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "switch1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  1
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  1
+                ]
+              },
+              {
+                "numero": 2,
+                "modo": "acceso",
+                "vlans": [
+                  1
+                ]
+              },
+              {
+                "numero": 3,
+                "modo": "acceso",
+                "vlans": [
+                  1
+                ]
+              },
+              {
+                "numero": 4,
+                "modo": "acceso",
+                "vlans": [
+                  1
+                ]
+              },
+              {
+                "numero": 5,
+                "modo": "acceso",
+                "vlans": [
+                  1
+                ]
+              },
+              {
+                "numero": 6,
+                "modo": "troncal",
+                "vlans": [
+                  1
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "troncal",
+                "vlans": [
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [
+          {
+            "id": "router1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "ip": "192.168.1.1/24",
+                "vlan": 1
+              }
+            ],
+            "rutas": [
+              {
+                "destino": "192.168.1.0/24",
+                "puerto": 0
+              }
+            ],
+            "permisos": [],
+            "enrutamiento": true
+          }
+        ],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "router1",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "switch1",
+              "puerto": 6
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "switch1",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "computadora1",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "switch1",
+              "puerto": 1
+            },
+            "b": {
+              "dispositivo": "computadora2",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "switch1",
+              "puerto": 2
+            },
+            "b": {
+              "dispositivo": "computadora3",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "switch1",
+              "puerto": 3
+            },
+            "b": {
+              "dispositivo": "computadora4",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "switch1",
+              "puerto": 4
+            },
+            "b": {
+              "dispositivo": "computadora5",
+              "puerto": 0
+            }
+          }
+        ]
+      },
+      "direcciones": {
+        "computadora1": {
+          "ip": "192.168.1.2",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.1.1",
+          "vlan": 1
+        },
+        "computadora2": {
+          "ip": "192.168.1.3",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.1.1",
+          "vlan": 1
+        },
+        "computadora3": {
+          "ip": "192.168.1.4",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.1.1",
+          "vlan": 1
+        },
+        "computadora4": {
+          "ip": "192.168.1.5",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.1.1",
+          "vlan": 1
+        },
+        "computadora5": {
+          "ip": "192.168.1.6",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.1.1",
+          "vlan": 1
+        }
+      },
+      "consultas": [
+        {
+          "origen": "computadora1",
+          "destino": "computadora2",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "computadora1",
+            "switch1",
+            "computadora2"
+          ],
+          "vuelta": [
+            "computadora2",
+            "switch1",
+            "computadora1"
+          ]
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "computadora1": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "computadora2": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "computadora3": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "computadora4": {
+              "infeccion": "LIMPIO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "computadora5": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "computadora1": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "computadora2": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "computadora3": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "computadora4": {
+              "infeccion": "LIMPIO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "computadora5": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "computadora1": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "computadora2": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "computadora3": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "computadora4": {
+              "infeccion": "LIMPIO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "computadora5": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "computadora1": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "computadora2": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "computadora3": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": true,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "computadora4": {
+              "infeccion": "LIMPIO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "computadora5": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/dos_pcs.json",
+      "sha256": "6239aa14f3804cd2854f57af68b0cff406f2ed4eeb9992d1bcc228c41aa6ba5f",
+      "configuracion": {
+        "version": 1,
+        "id": "dos-pcs",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.20/24",
+                "vlan": 10
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [],
+        "routers": [],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            },
+            "activo": true
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.10.20",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 10
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "pc-a",
+            "pc-b"
+          ],
+          "vuelta": [
+            "pc-b",
+            "pc-a"
+          ]
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/dos_pcs_switch.json",
+      "sha256": "d7c55d2a5d65395a4b41f130070f857d20caff41f1278df362a2f06f558346c5",
+      "configuracion": {
+        "version": 1,
+        "id": "dos-pcs-switch",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.20/24",
+                "vlan": 10
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "sw1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 1
+            },
+            "activo": true
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.10.20",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 10
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "pc-a",
+            "sw1",
+            "pc-b"
+          ],
+          "vuelta": [
+            "pc-b",
+            "sw1",
+            "pc-a"
+          ]
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/dos_routers.json",
+      "sha256": "2a0f7ddb19cf108001adc6978ff14a57c1c5e063b27ee8904afd0ab6a1b4f073",
+      "configuracion": {
+        "version": 1,
+        "id": "dos-routers",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          },
+          {
+            "id": 20,
+            "nombre": "B",
+            "subred": "10.0.20.0/24"
+          },
+          {
+            "id": 99,
+            "nombre": "transito",
+            "subred": "10.0.99.0/30"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10,
+                "gateway": "10.0.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.20.10/24",
+                "vlan": 20,
+                "gateway": "10.0.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [],
+        "routers": [
+          {
+            "id": "r1",
+            "capacidad": 2,
+            "enrutamiento": true,
+            "puertos": [
+              {
+                "numero": 0,
+                "vlan": 10,
+                "ip": "10.0.10.1/24"
+              },
+              {
+                "numero": 1,
+                "vlan": 99,
+                "ip": "10.0.99.1/30"
+              }
+            ],
+            "rutas": [
+              {
+                "destino": "10.0.10.0/24",
+                "puerto": 0
+              },
+              {
+                "destino": "10.0.20.0/24",
+                "puerto": 1,
+                "siguiente_salto": "10.0.99.2"
+              }
+            ],
+            "permisos": [
+              {
+                "entrada": 10,
+                "salida": 99
+              },
+              {
+                "entrada": 99,
+                "salida": 10
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "capacidad": 2,
+            "enrutamiento": true,
+            "puertos": [
+              {
+                "numero": 0,
+                "vlan": 99,
+                "ip": "10.0.99.2/30"
+              },
+              {
+                "numero": 1,
+                "vlan": 20,
+                "ip": "10.0.20.1/24"
+              }
+            ],
+            "rutas": [
+              {
+                "destino": "10.0.10.0/24",
+                "puerto": 0,
+                "siguiente_salto": "10.0.99.1"
+              },
+              {
+                "destino": "10.0.20.0/24",
+                "puerto": 1
+              }
+            ],
+            "permisos": [
+              {
+                "entrada": 99,
+                "salida": 20
+              },
+              {
+                "entrada": 20,
+                "salida": 99
+              }
+            ]
+          }
+        ],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "r1",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "r1",
+              "puerto": 1
+            },
+            "b": {
+              "dispositivo": "r2",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "r2",
+              "puerto": 1
+            },
+            "b": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            }
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.10.1",
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.20.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.20.1",
+          "vlan": 20
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "pc-a",
+            "r1",
+            "r2",
+            "pc-b"
+          ],
+          "vuelta": [
+            "pc-b",
+            "r2",
+            "r1",
+            "pc-a"
+          ]
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/dos_segmentos_router.json",
+      "sha256": "4a3d2e2dea9568f1e54624940c58695d5838de17d004468dfeef40e7e3f7b730",
+      "configuracion": {
+        "version": 1,
+        "id": "dos-segmentos-router",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          },
+          {
+            "id": 20,
+            "nombre": "B",
+            "subred": "10.0.20.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10,
+                "gateway": "10.0.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.20.10/24",
+                "vlan": 20,
+                "gateway": "10.0.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "sw1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw2",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [
+          {
+            "id": "r1",
+            "capacidad": 2,
+            "puertos": [
+              {
+                "numero": 0,
+                "vlan": 10,
+                "ip": "10.0.10.1/24"
+              },
+              {
+                "numero": 1,
+                "vlan": 20,
+                "ip": "10.0.20.1/24"
+              }
+            ],
+            "rutas": [
+              {
+                "destino": "10.0.10.0/24",
+                "puerto": 0
+              },
+              {
+                "destino": "10.0.20.0/24",
+                "puerto": 1
+              }
+            ],
+            "permisos": [
+              {
+                "entrada": 10,
+                "salida": 20
+              },
+              {
+                "entrada": 20,
+                "salida": 10
+              }
+            ],
+            "enrutamiento": true
+          }
+        ],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "sw1",
+              "puerto": 7
+            },
+            "b": {
+              "dispositivo": "r1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "r1",
+              "puerto": 1
+            },
+            "b": {
+              "dispositivo": "sw2",
+              "puerto": 7
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "sw2",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            },
+            "activo": true
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.10.1",
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.20.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.20.1",
+          "vlan": 20
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "pc-a",
+            "sw1",
+            "r1",
+            "sw2",
+            "pc-b"
+          ],
+          "vuelta": [
+            "pc-b",
+            "sw2",
+            "r1",
+            "sw1",
+            "pc-a"
+          ]
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/dos_vlan_router_mismo_switch.json",
+      "sha256": "5afcbbb2fd1f8b21d07fb3d8d26045ac95788fbea0dda3120867e21113253a15",
+      "configuracion": {
+        "version": 1,
+        "id": "dos-vlan-router-mismo-switch",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          },
+          {
+            "id": 20,
+            "nombre": "B",
+            "subred": "10.0.20.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10,
+                "gateway": "10.0.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.20.10/24",
+                "vlan": 20,
+                "gateway": "10.0.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "sw1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 6,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "troncal",
+                "vlans": [
+                  20
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw2",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 6,
+                "modo": "troncal",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [
+          {
+            "id": "r1",
+            "capacidad": 2,
+            "puertos": [
+              {
+                "numero": 0,
+                "vlan": 10,
+                "ip": "10.0.10.1/24"
+              },
+              {
+                "numero": 1,
+                "vlan": 20,
+                "ip": "10.0.20.1/24"
+              }
+            ],
+            "rutas": [
+              {
+                "destino": "10.0.10.0/24",
+                "puerto": 0
+              },
+              {
+                "destino": "10.0.20.0/24",
+                "puerto": 1
+              }
+            ],
+            "permisos": [
+              {
+                "entrada": 10,
+                "salida": 20
+              },
+              {
+                "entrada": 20,
+                "salida": 10
+              }
+            ],
+            "enrutamiento": true
+          }
+        ],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 1
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "sw1",
+              "puerto": 6
+            },
+            "b": {
+              "dispositivo": "r1",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "sw1",
+              "puerto": 7
+            },
+            "b": {
+              "dispositivo": "sw2",
+              "puerto": 6
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "sw2",
+              "puerto": 7
+            },
+            "b": {
+              "dispositivo": "r1",
+              "puerto": 1
+            }
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.10.1",
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.20.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.20.1",
+          "vlan": 20
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "pc-a",
+            "sw1",
+            "r1",
+            "sw2",
+            "sw1",
+            "pc-b"
+          ],
+          "vuelta": [
+            "pc-b",
+            "sw1",
+            "sw2",
+            "r1",
+            "sw1",
+            "pc-a"
+          ]
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/dos_vlan_sin_router.json",
+      "sha256": "9b25a281a3aa9c3c80826e3de68616d8352d45de10e94ea824b47265839cc286",
+      "configuracion": {
+        "version": 1,
+        "id": "dos-vlan-sin-router",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          },
+          {
+            "id": 20,
+            "nombre": "B",
+            "subred": "10.0.20.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.20.10/24",
+                "vlan": 20
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "sw1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 1
+            },
+            "activo": true
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.20.10",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 20
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": false,
+          "motivo": "sin_gateway",
+          "ida": [],
+          "vuelta": []
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/enlace_cortado.json",
+      "sha256": "992a68455f089667290b296da0a6f8e2238cb4613a4bf94138bc5583cc9ee757",
+      "configuracion": {
+        "version": 1,
+        "id": "enlace_cortado",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          },
+          {
+            "id": 20,
+            "nombre": "B",
+            "subred": "10.0.20.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10,
+                "gateway": "10.0.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.20.10/24",
+                "vlan": 20,
+                "gateway": "10.0.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "sw1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw2",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [
+          {
+            "id": "r1",
+            "capacidad": 2,
+            "puertos": [
+              {
+                "numero": 0,
+                "vlan": 10,
+                "ip": "10.0.10.1/24"
+              },
+              {
+                "numero": 1,
+                "vlan": 20,
+                "ip": "10.0.20.1/24"
+              }
+            ],
+            "rutas": [
+              {
+                "destino": "10.0.10.0/24",
+                "puerto": 0
+              },
+              {
+                "destino": "10.0.20.0/24",
+                "puerto": 1
+              }
+            ],
+            "permisos": [
+              {
+                "entrada": 10,
+                "salida": 20
+              },
+              {
+                "entrada": 20,
+                "salida": 10
+              }
+            ],
+            "enrutamiento": true
+          }
+        ],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "sw1",
+              "puerto": 7
+            },
+            "b": {
+              "dispositivo": "r1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "r1",
+              "puerto": 1
+            },
+            "b": {
+              "dispositivo": "sw2",
+              "puerto": 7
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "sw2",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            },
+            "activo": false
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.10.1",
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.20.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.20.1",
+          "vlan": 20
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": false,
+          "motivo": "sin_camino_local",
+          "ida": [],
+          "vuelta": []
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/sin_retorno.json",
+      "sha256": "f9bf07a19dce98a20c7a9405434e20e567654be0d6e6619d461bdcd23b363fe9",
+      "configuracion": {
+        "version": 1,
+        "id": "sin_retorno",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          },
+          {
+            "id": 20,
+            "nombre": "B",
+            "subred": "10.0.20.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10,
+                "gateway": "10.0.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.20.10/24",
+                "vlan": 20,
+                "gateway": "10.0.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "sw1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw2",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [
+          {
+            "id": "r1",
+            "capacidad": 2,
+            "puertos": [
+              {
+                "numero": 0,
+                "vlan": 10,
+                "ip": "10.0.10.1/24"
+              },
+              {
+                "numero": 1,
+                "vlan": 20,
+                "ip": "10.0.20.1/24"
+              }
+            ],
+            "rutas": [
+              {
+                "destino": "10.0.20.0/24",
+                "puerto": 1
+              }
+            ],
+            "permisos": [
+              {
+                "entrada": 10,
+                "salida": 20
+              },
+              {
+                "entrada": 20,
+                "salida": 10
+              }
+            ],
+            "enrutamiento": true
+          }
+        ],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "sw1",
+              "puerto": 7
+            },
+            "b": {
+              "dispositivo": "r1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "r1",
+              "puerto": 1
+            },
+            "b": {
+              "dispositivo": "sw2",
+              "puerto": 7
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "sw2",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            },
+            "activo": true
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.10.1",
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.20.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.20.1",
+          "vlan": 20
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": false,
+          "motivo": "retorno_sin_ruta",
+          "ida": [
+            "pc-a",
+            "sw1",
+            "r1",
+            "sw2",
+            "pc-b"
+          ],
+          "vuelta": []
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/sin_ruta.json",
+      "sha256": "a247e6328fc1f6c6312175216250c41a1551f9b10d41b65e551dfc7bbab18b78",
+      "configuracion": {
+        "version": 1,
+        "id": "sin_ruta",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          },
+          {
+            "id": 20,
+            "nombre": "B",
+            "subred": "10.0.20.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10,
+                "gateway": "10.0.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.20.10/24",
+                "vlan": 20,
+                "gateway": "10.0.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "sw1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw2",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [
+          {
+            "id": "r1",
+            "capacidad": 2,
+            "puertos": [
+              {
+                "numero": 0,
+                "vlan": 10,
+                "ip": "10.0.10.1/24"
+              },
+              {
+                "numero": 1,
+                "vlan": 20,
+                "ip": "10.0.20.1/24"
+              }
+            ],
+            "rutas": [
+              {
+                "destino": "10.0.10.0/24",
+                "puerto": 0
+              }
+            ],
+            "permisos": [
+              {
+                "entrada": 10,
+                "salida": 20
+              },
+              {
+                "entrada": 20,
+                "salida": 10
+              }
+            ],
+            "enrutamiento": true
+          }
+        ],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "sw1",
+              "puerto": 7
+            },
+            "b": {
+              "dispositivo": "r1",
+              "puerto": 0
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "r1",
+              "puerto": 1
+            },
+            "b": {
+              "dispositivo": "sw2",
+              "puerto": 7
+            },
+            "activo": true
+          },
+          {
+            "a": {
+              "dispositivo": "sw2",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            },
+            "activo": true
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.10.1",
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.20.10",
+          "mascara": "255.255.255.0",
+          "gateway": "10.0.20.1",
+          "vlan": 20
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": false,
+          "motivo": "sin_ruta",
+          "ida": [],
+          "vuelta": []
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/minimos/troncal_vlan.json",
+      "sha256": "4697e14de56d27de369d1a8649c2c38b85dacb721834f84a8cc07808832efc73",
+      "configuracion": {
+        "version": 1,
+        "id": "troncal-vlan",
+        "departamentos": [
+          "laboratorio"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "A",
+            "subred": "10.0.10.0/24"
+          },
+          {
+            "id": 20,
+            "nombre": "B",
+            "subred": "10.0.20.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "pc-a",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.10/24",
+                "vlan": 10
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false
+            }
+          },
+          {
+            "id": "pc-b",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.20.10/24",
+                "vlan": 20
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "pc-c",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.10.30/24",
+                "vlan": 10
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "pc-d",
+            "departamento": "laboratorio",
+            "interfaces": [
+              {
+                "ip": "10.0.20.30/24",
+                "vlan": 20
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "sw1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "troncal",
+                "vlans": [
+                  10,
+                  20
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw2",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "troncal",
+                "vlans": [
+                  10,
+                  20
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "pc-a",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "pc-b",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw1",
+              "puerto": 1
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "sw1",
+              "puerto": 7
+            },
+            "b": {
+              "dispositivo": "sw2",
+              "puerto": 7
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "pc-c",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw2",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "pc-d",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw2",
+              "puerto": 1
+            }
+          }
+        ]
+      },
+      "direcciones": {
+        "pc-a": {
+          "ip": "10.0.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 10
+        },
+        "pc-b": {
+          "ip": "10.0.20.10",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 20
+        },
+        "pc-c": {
+          "ip": "10.0.10.30",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 10
+        },
+        "pc-d": {
+          "ip": "10.0.20.30",
+          "mascara": "255.255.255.0",
+          "gateway": null,
+          "vlan": 20
+        }
+      },
+      "consultas": [
+        {
+          "origen": "pc-a",
+          "destino": "pc-b",
+          "permitido": false,
+          "motivo": "sin_gateway",
+          "ida": [],
+          "vuelta": []
+        },
+        {
+          "origen": "pc-a",
+          "destino": "pc-c",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "pc-a",
+            "sw1",
+            "sw2",
+            "pc-c"
+          ],
+          "vuelta": [
+            "pc-c",
+            "sw2",
+            "sw1",
+            "pc-a"
+          ]
+        },
+        {
+          "origen": "pc-b",
+          "destino": "pc-d",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "pc-b",
+            "sw1",
+            "sw2",
+            "pc-d"
+          ],
+          "vuelta": [
+            "pc-d",
+            "sw2",
+            "sw1",
+            "pc-b"
+          ]
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "pc-c": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "pc-d": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "pc-c": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "pc-d": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "pc-c": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "pc-d": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "pc-a": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": false,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "pc-b": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "pc-c": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "pc-d": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "archivo": "escenarios/empresa_base.json",
+      "sha256": "7593dd8166aef28560f0ed77a6d87ad69a8f59f8e3b99853a9eee363f2ebc06c",
+      "configuracion": {
+        "version": 1,
+        "id": "empresa-base",
+        "descripcion": "28 endpoints sinteticos; transito de red permisivo, sin politicas por servicio aun.",
+        "departamentos": [
+          "Administracion",
+          "Operaciones",
+          "Servidores",
+          "TI"
+        ],
+        "vlans": [
+          {
+            "id": 10,
+            "nombre": "Administracion",
+            "subred": "192.168.10.0/24"
+          },
+          {
+            "id": 20,
+            "nombre": "Operaciones",
+            "subred": "192.168.20.0/24"
+          },
+          {
+            "id": 30,
+            "nombre": "Servidores",
+            "subred": "192.168.30.0/24"
+          },
+          {
+            "id": 40,
+            "nombre": "TI",
+            "subred": "192.168.40.0/24"
+          }
+        ],
+        "equipos": [
+          {
+            "id": "ad01",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.2/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad02",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.3/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad03",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.4/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad04",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.5/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad05",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.6/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad06",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.7/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad07",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.8/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad08",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.9/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad09",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.10/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad10",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.11/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad11",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.12/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "ad12",
+            "departamento": "Administracion",
+            "interfaces": [
+              {
+                "vlan": 10,
+                "ip": "192.168.10.13/24",
+                "gateway": "192.168.10.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op01",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.2/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op02",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.3/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op03",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.4/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op04",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.5/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op05",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.6/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op06",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.7/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op07",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.8/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op08",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.9/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op09",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.10/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op10",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.11/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op11",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.12/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "op12",
+            "departamento": "Operaciones",
+            "interfaces": [
+              {
+                "vlan": 20,
+                "ip": "192.168.20.13/24",
+                "gateway": "192.168.20.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "archivos01",
+            "departamento": "Servidores",
+            "interfaces": [
+              {
+                "vlan": 30,
+                "ip": "192.168.30.2/24",
+                "gateway": "192.168.30.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "archivos02",
+            "departamento": "Servidores",
+            "interfaces": [
+              {
+                "vlan": 30,
+                "ip": "192.168.30.3/24",
+                "gateway": "192.168.30.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "dominio01",
+            "departamento": "Servidores",
+            "interfaces": [
+              {
+                "vlan": 30,
+                "ip": "192.168.30.4/24",
+                "gateway": "192.168.30.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          },
+          {
+            "id": "admin01",
+            "departamento": "TI",
+            "interfaces": [
+              {
+                "vlan": 40,
+                "ip": "192.168.40.2/24",
+                "gateway": "192.168.40.1"
+              }
+            ],
+            "estado": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true
+            }
+          }
+        ],
+        "switches": [
+          {
+            "id": "sw-ad1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 2,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 3,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 4,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 5,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 6,
+                "modo": "troncal",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "troncal",
+                "vlans": [
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw-ad2",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 2,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 3,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 4,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 5,
+                "modo": "acceso",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 6,
+                "modo": "troncal",
+                "vlans": [
+                  10
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "troncal",
+                "vlans": [
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw-op1",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 2,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 3,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 4,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 5,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 6,
+                "modo": "troncal",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "troncal",
+                "vlans": [
+                  20
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw-op2",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 2,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 3,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 4,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 5,
+                "modo": "acceso",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 6,
+                "modo": "troncal",
+                "vlans": [
+                  20
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "troncal",
+                "vlans": [
+                  20
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sw-servidores",
+            "capacidad": 8,
+            "puertos": [
+              {
+                "numero": 0,
+                "modo": "acceso",
+                "vlans": [
+                  30
+                ]
+              },
+              {
+                "numero": 1,
+                "modo": "acceso",
+                "vlans": [
+                  30
+                ]
+              },
+              {
+                "numero": 2,
+                "modo": "acceso",
+                "vlans": [
+                  30
+                ]
+              },
+              {
+                "numero": 3,
+                "modo": "acceso",
+                "vlans": [
+                  30
+                ]
+              },
+              {
+                "numero": 4,
+                "modo": "acceso",
+                "vlans": [
+                  30
+                ]
+              },
+              {
+                "numero": 5,
+                "modo": "acceso",
+                "vlans": [
+                  30
+                ]
+              },
+              {
+                "numero": 6,
+                "modo": "troncal",
+                "vlans": [
+                  30
+                ]
+              },
+              {
+                "numero": 7,
+                "modo": "troncal",
+                "vlans": [
+                  30
+                ]
+              }
+            ]
+          }
+        ],
+        "routers": [
+          {
+            "id": "router1",
+            "capacidad": 8,
+            "enrutamiento": true,
+            "puertos": [
+              {
+                "numero": 0,
+                "ip": "192.168.10.1/24",
+                "vlan": 10
+              },
+              {
+                "numero": 1,
+                "ip": "192.168.20.1/24",
+                "vlan": 20
+              },
+              {
+                "numero": 2,
+                "ip": "192.168.30.1/24",
+                "vlan": 30
+              },
+              {
+                "numero": 3,
+                "ip": "192.168.40.1/24",
+                "vlan": 40
+              }
+            ],
+            "rutas": [
+              {
+                "destino": "192.168.10.0/24",
+                "puerto": 0
+              },
+              {
+                "destino": "192.168.20.0/24",
+                "puerto": 1
+              },
+              {
+                "destino": "192.168.30.0/24",
+                "puerto": 2
+              },
+              {
+                "destino": "192.168.40.0/24",
+                "puerto": 3
+              }
+            ],
+            "permisos": [
+              {
+                "entrada": 10,
+                "salida": 20
+              },
+              {
+                "entrada": 10,
+                "salida": 30
+              },
+              {
+                "entrada": 10,
+                "salida": 40
+              },
+              {
+                "entrada": 20,
+                "salida": 10
+              },
+              {
+                "entrada": 20,
+                "salida": 30
+              },
+              {
+                "entrada": 20,
+                "salida": 40
+              },
+              {
+                "entrada": 30,
+                "salida": 10
+              },
+              {
+                "entrada": 30,
+                "salida": 20
+              },
+              {
+                "entrada": 30,
+                "salida": 40
+              },
+              {
+                "entrada": 40,
+                "salida": 10
+              },
+              {
+                "entrada": 40,
+                "salida": 20
+              },
+              {
+                "entrada": 40,
+                "salida": 30
+              }
+            ]
+          }
+        ],
+        "enlaces": [
+          {
+            "a": {
+              "dispositivo": "router1",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad1",
+              "puerto": 6
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "sw-ad1",
+              "puerto": 7
+            },
+            "b": {
+              "dispositivo": "sw-ad2",
+              "puerto": 6
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad01",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad1",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad02",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad1",
+              "puerto": 1
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad03",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad1",
+              "puerto": 2
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad04",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad1",
+              "puerto": 3
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad05",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad1",
+              "puerto": 4
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad06",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad1",
+              "puerto": 5
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad07",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad2",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad08",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad2",
+              "puerto": 1
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad09",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad2",
+              "puerto": 2
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad10",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad2",
+              "puerto": 3
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad11",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad2",
+              "puerto": 4
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "ad12",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-ad2",
+              "puerto": 5
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "router1",
+              "puerto": 1
+            },
+            "b": {
+              "dispositivo": "sw-op1",
+              "puerto": 6
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "sw-op1",
+              "puerto": 7
+            },
+            "b": {
+              "dispositivo": "sw-op2",
+              "puerto": 6
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op01",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op1",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op02",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op1",
+              "puerto": 1
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op03",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op1",
+              "puerto": 2
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op04",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op1",
+              "puerto": 3
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op05",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op1",
+              "puerto": 4
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op06",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op1",
+              "puerto": 5
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op07",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op2",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op08",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op2",
+              "puerto": 1
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op09",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op2",
+              "puerto": 2
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op10",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op2",
+              "puerto": 3
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op11",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op2",
+              "puerto": 4
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "op12",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-op2",
+              "puerto": 5
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "router1",
+              "puerto": 2
+            },
+            "b": {
+              "dispositivo": "sw-servidores",
+              "puerto": 6
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "archivos01",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-servidores",
+              "puerto": 0
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "archivos02",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-servidores",
+              "puerto": 1
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "dominio01",
+              "puerto": 0
+            },
+            "b": {
+              "dispositivo": "sw-servidores",
+              "puerto": 2
+            }
+          },
+          {
+            "a": {
+              "dispositivo": "router1",
+              "puerto": 3
+            },
+            "b": {
+              "dispositivo": "admin01",
+              "puerto": 0
+            }
+          }
+        ]
+      },
+      "direcciones": {
+        "ad01": {
+          "ip": "192.168.10.2",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad02": {
+          "ip": "192.168.10.3",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad03": {
+          "ip": "192.168.10.4",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad04": {
+          "ip": "192.168.10.5",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad05": {
+          "ip": "192.168.10.6",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad06": {
+          "ip": "192.168.10.7",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad07": {
+          "ip": "192.168.10.8",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad08": {
+          "ip": "192.168.10.9",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad09": {
+          "ip": "192.168.10.10",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad10": {
+          "ip": "192.168.10.11",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad11": {
+          "ip": "192.168.10.12",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "ad12": {
+          "ip": "192.168.10.13",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.10.1",
+          "vlan": 10
+        },
+        "admin01": {
+          "ip": "192.168.40.2",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.40.1",
+          "vlan": 40
+        },
+        "archivos01": {
+          "ip": "192.168.30.2",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.30.1",
+          "vlan": 30
+        },
+        "archivos02": {
+          "ip": "192.168.30.3",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.30.1",
+          "vlan": 30
+        },
+        "dominio01": {
+          "ip": "192.168.30.4",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.30.1",
+          "vlan": 30
+        },
+        "op01": {
+          "ip": "192.168.20.2",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op02": {
+          "ip": "192.168.20.3",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op03": {
+          "ip": "192.168.20.4",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op04": {
+          "ip": "192.168.20.5",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op05": {
+          "ip": "192.168.20.6",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op06": {
+          "ip": "192.168.20.7",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op07": {
+          "ip": "192.168.20.8",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op08": {
+          "ip": "192.168.20.9",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op09": {
+          "ip": "192.168.20.10",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op10": {
+          "ip": "192.168.20.11",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op11": {
+          "ip": "192.168.20.12",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        },
+        "op12": {
+          "ip": "192.168.20.13",
+          "mascara": "255.255.255.0",
+          "gateway": "192.168.20.1",
+          "vlan": 20
+        }
+      },
+      "consultas": [
+        {
+          "origen": "ad01",
+          "destino": "ad02",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "ad01",
+            "sw-ad1",
+            "ad02"
+          ],
+          "vuelta": [
+            "ad02",
+            "sw-ad1",
+            "ad01"
+          ]
+        },
+        {
+          "origen": "ad01",
+          "destino": "op01",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "ad01",
+            "sw-ad1",
+            "router1",
+            "sw-op1",
+            "op01"
+          ],
+          "vuelta": [
+            "op01",
+            "sw-op1",
+            "router1",
+            "sw-ad1",
+            "ad01"
+          ]
+        },
+        {
+          "origen": "admin01",
+          "destino": "archivos01",
+          "permitido": true,
+          "motivo": "permitido",
+          "ida": [
+            "admin01",
+            "router1",
+            "sw-servidores",
+            "archivos01"
+          ],
+          "vuelta": [
+            "archivos01",
+            "sw-servidores",
+            "router1",
+            "admin01"
+          ]
+        }
+      ],
+      "historia": [
+        {
+          "tick": 0,
+          "equipos": {
+            "ad01": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "ad02": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad03": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad04": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad05": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad06": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad07": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad08": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad09": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad10": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad11": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad12": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "admin01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "archivos01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "archivos02": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "dominio01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op02": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op03": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op04": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op05": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op06": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op07": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op08": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op09": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op10": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op11": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op12": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "equipos": {
+            "ad01": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "ad02": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad03": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad04": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad05": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad06": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad07": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad08": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad09": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad10": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "ad11": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad12": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "admin01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "archivos01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "archivos02": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "dominio01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op02": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op03": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op04": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op05": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op06": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op07": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op08": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op09": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op10": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op11": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op12": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "equipos": {
+            "ad01": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 0
+            },
+            "ad02": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "ad03": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad04": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad05": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad06": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad07": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad08": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad09": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad10": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "ad11": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad12": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "admin01": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "archivos01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "archivos02": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "dominio01": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "op01": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op02": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op03": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op04": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "op05": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op06": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op07": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op08": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op09": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op10": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op11": {
+              "infeccion": "LIMPIO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": null
+            },
+            "op12": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "equipos": {
+            "ad01": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": true,
+              "comprometido_en": 0
+            },
+            "ad02": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "ad03": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": true,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad04": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad05": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad06": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad07": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad08": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad09": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad10": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "ad11": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "ad12": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "admin01": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "archivos01": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 3
+            },
+            "archivos02": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "dominio01": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "op01": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 3
+            },
+            "op02": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op03": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op04": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            },
+            "op05": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op06": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op07": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op08": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 3
+            },
+            "op09": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op10": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 1
+            },
+            "op11": {
+              "infeccion": "LATENTE",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 3
+            },
+            "op12": {
+              "infeccion": "PROPAGANDO",
+              "vulnerable": true,
+              "aislado": false,
+              "disponible": true,
+              "cifrado": false,
+              "comprometido_en": 2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "corte_empresa": {
+    "consulta_caida": {
+      "permitido": false,
+      "motivo": "gateway_inaccesible",
+      "ida": [],
+      "vuelta": []
+    },
+    "consulta_reabierta": {
+      "permitido": true,
+      "motivo": "permitido",
+      "ida": [
+        "ad01",
+        "sw-ad1",
+        "router1",
+        "sw-op1",
+        "op01"
+      ],
+      "vuelta": [
+        "op01",
+        "sw-op1",
+        "router1",
+        "sw-ad1",
+        "ad01"
+      ]
+    },
+    "direcciones_antes": {
+      "ad01": [
+        "192.168.10.2",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad02": [
+        "192.168.10.3",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad03": [
+        "192.168.10.4",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad04": [
+        "192.168.10.5",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad05": [
+        "192.168.10.6",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad06": [
+        "192.168.10.7",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad07": [
+        "192.168.10.8",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad08": [
+        "192.168.10.9",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad09": [
+        "192.168.10.10",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad10": [
+        "192.168.10.11",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad11": [
+        "192.168.10.12",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad12": [
+        "192.168.10.13",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "admin01": [
+        "192.168.40.2",
+        "255.255.255.0",
+        "192.168.40.1"
+      ],
+      "archivos01": [
+        "192.168.30.2",
+        "255.255.255.0",
+        "192.168.30.1"
+      ],
+      "archivos02": [
+        "192.168.30.3",
+        "255.255.255.0",
+        "192.168.30.1"
+      ],
+      "dominio01": [
+        "192.168.30.4",
+        "255.255.255.0",
+        "192.168.30.1"
+      ],
+      "op01": [
+        "192.168.20.2",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op02": [
+        "192.168.20.3",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op03": [
+        "192.168.20.4",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op04": [
+        "192.168.20.5",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op05": [
+        "192.168.20.6",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op06": [
+        "192.168.20.7",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op07": [
+        "192.168.20.8",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op08": [
+        "192.168.20.9",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op09": [
+        "192.168.20.10",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op10": [
+        "192.168.20.11",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op11": [
+        "192.168.20.12",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op12": [
+        "192.168.20.13",
+        "255.255.255.0",
+        "192.168.20.1"
+      ]
+    },
+    "direcciones_despues": {
+      "ad01": [
+        "192.168.10.2",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad02": [
+        "192.168.10.3",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad03": [
+        "192.168.10.4",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad04": [
+        "192.168.10.5",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad05": [
+        "192.168.10.6",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad06": [
+        "192.168.10.7",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad07": [
+        "192.168.10.8",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad08": [
+        "192.168.10.9",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad09": [
+        "192.168.10.10",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad10": [
+        "192.168.10.11",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad11": [
+        "192.168.10.12",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "ad12": [
+        "192.168.10.13",
+        "255.255.255.0",
+        "192.168.10.1"
+      ],
+      "admin01": [
+        "192.168.40.2",
+        "255.255.255.0",
+        "192.168.40.1"
+      ],
+      "archivos01": [
+        "192.168.30.2",
+        "255.255.255.0",
+        "192.168.30.1"
+      ],
+      "archivos02": [
+        "192.168.30.3",
+        "255.255.255.0",
+        "192.168.30.1"
+      ],
+      "dominio01": [
+        "192.168.30.4",
+        "255.255.255.0",
+        "192.168.30.1"
+      ],
+      "op01": [
+        "192.168.20.2",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op02": [
+        "192.168.20.3",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op03": [
+        "192.168.20.4",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op04": [
+        "192.168.20.5",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op05": [
+        "192.168.20.6",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op06": [
+        "192.168.20.7",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op07": [
+        "192.168.20.8",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op08": [
+        "192.168.20.9",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op09": [
+        "192.168.20.10",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op10": [
+        "192.168.20.11",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op11": [
+        "192.168.20.12",
+        "255.255.255.0",
+        "192.168.20.1"
+      ],
+      "op12": [
+        "192.168.20.13",
+        "255.255.255.0",
+        "192.168.20.1"
+      ]
+    }
+  },
+  "fuentes_sha256": {
+    "escenarios_red.py": "4ea9090a9b09164c46745b87ad99e329b04d259695801f0c534bc64a277eb9f9",
+    "conectividad.py": "000ac6076a6a45d6af9b229500821182006485f0d5d34fa6379e1128efd565bb",
+    "topologia.py": "24a7e22983e469b926e0cc4c13450388e66f13848e93490e8ea604e3fbc7e094",
+    "modelo_agentes.py": "1b613c7cc08486e7290c69100d45425770b469abad3aa2af96d4fe23159e2d18",
+    "mvp_ransomworm.py": "cc3da6eebe4015755c70022668ba40240bfd36bdf241f39fe9202d6c14950781",
+    "gui_ransomworm.py": "f06752bd547702733907d58b152c4c98e66dd69e4a1795874a4c84ab5c70228d",
+    "test/test_escenarios.py": "c301123538239e0242fccb244623d2f11c3d7767d299213ef6150428e6fc5622",
+    "test/test_router.py": "15154b6222a9cf6c1d802c241c8ac7275894dabbf2ce64dd0f63c0fecd18e558",
+    "test/test_topologia.py": "be1ef1af706c15b31e267f55d361f0724a4b505169cd36c621a6d8ce7d84728a",
+    "test/test_gui.py": "08524df3b5e6bcdde15ba8e43768461b972222518702e86d61a227d0b9515571",
+    "escenarios/esquema-v1.json": "0bafcdae5ba5524195a149b4c63589eb77ecb218c21444658301c95f5675a9b8"
+  }
+}

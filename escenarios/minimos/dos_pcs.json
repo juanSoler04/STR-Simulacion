@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "dos-pcs",
+  "departamentos": [
+    "laboratorio"
+  ],
+  "vlans": [
+    {
+      "id": 10,
+      "nombre": "A",
+      "subred": "10.0.10.0/24"
+    }
+  ],
+  "equipos": [
+    {
+      "id": "pc-a",
+      "departamento": "laboratorio",
+      "interfaces": [
+        {
+          "ip": "10.0.10.10/24",
+          "vlan": 10
+        }
+      ],
+      "estado": {
+        "infeccion": "PROPAGANDO",
+        "vulnerable": false
+      }
+    },
+    {
+      "id": "pc-b",
+      "departamento": "laboratorio",
+      "interfaces": [
+        {
+          "ip": "10.0.10.20/24",
+          "vlan": 10
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      }
+    }
+  ],
+  "switches": [],
+  "routers": [],
+  "enlaces": [
+    {
+      "a": {
+        "dispositivo": "pc-a",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "pc-b",
+        "puerto": 0
+      },
+      "activo": true
+    }
+  ]
+}

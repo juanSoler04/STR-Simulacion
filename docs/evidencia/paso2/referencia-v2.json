@@ -1,0 +1,605 @@
+{
+  "version_modelo": 2,
+  "semilla": 42,
+  "configuracion": {
+    "seed": 42,
+    "num_nodos": 5,
+    "prob_vulnerabilidad": 0.4,
+    "prob_infeccion": 0.6,
+    "prob_defensa_it": 0.2,
+    "tiempo_t": 3,
+    "latencia": 1,
+    "propaga_cifrado": false
+  },
+  "historia": [
+    {
+      "tick": 0,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "LIMPIO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora3": {
+          "infeccion": "LIMPIO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "LIMPIO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        }
+      }
+    },
+    {
+      "tick": 1,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "LATENTE",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "LATENTE",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "LATENTE",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 1
+        }
+      }
+    },
+    {
+      "tick": 2,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 1
+        }
+      }
+    },
+    {
+      "tick": 3,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": true,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": 1
+        }
+      }
+    },
+    {
+      "tick": 4,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": true,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        }
+      }
+    },
+    {
+      "tick": 5,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": true,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        }
+      }
+    },
+    {
+      "tick": 6,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": true,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        }
+      }
+    },
+    {
+      "tick": 7,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": true,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        }
+      }
+    },
+    {
+      "tick": 8,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": true,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        }
+      }
+    },
+    {
+      "tick": 9,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": true,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        }
+      }
+    },
+    {
+      "tick": 10,
+      "equipos": {
+        "computadora1": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 0
+        },
+        "computadora2": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora3": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": true,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        },
+        "computadora4": {
+          "infeccion": "LIMPIO",
+          "vulnerable": false,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": false,
+          "comprometido_en": null
+        },
+        "computadora5": {
+          "infeccion": "PROPAGANDO",
+          "vulnerable": true,
+          "aislado": false,
+          "disponible": true,
+          "cifrado": true,
+          "comprometido_en": 1
+        }
+      }
+    }
+  ],
+  "eventos": [
+    {
+      "tick": 1,
+      "tipo": "contacto",
+      "origen": "computadora1",
+      "destino": "computadora2",
+      "exito": true
+    },
+    {
+      "tick": 1,
+      "tipo": "contacto",
+      "origen": "computadora1",
+      "destino": "computadora3",
+      "exito": true
+    },
+    {
+      "tick": 1,
+      "tipo": "contacto",
+      "origen": "computadora1",
+      "destino": "computadora5",
+      "exito": true
+    },
+    {
+      "tick": 1,
+      "tipo": "compromiso",
+      "equipo": "computadora2"
+    },
+    {
+      "tick": 1,
+      "tipo": "compromiso",
+      "equipo": "computadora3"
+    },
+    {
+      "tick": 1,
+      "tipo": "compromiso",
+      "equipo": "computadora5"
+    },
+    {
+      "tick": 2,
+      "tipo": "fin_latencia",
+      "equipo": "computadora2"
+    },
+    {
+      "tick": 2,
+      "tipo": "fin_latencia",
+      "equipo": "computadora3"
+    },
+    {
+      "tick": 2,
+      "tipo": "fin_latencia",
+      "equipo": "computadora5"
+    },
+    {
+      "tick": 2,
+      "tipo": "alerta_provisional",
+      "equipo": "computadora3"
+    },
+    {
+      "tick": 3,
+      "accion": "aislar",
+      "equipo": "computadora3",
+      "valor": null,
+      "tipo": "programado"
+    },
+    {
+      "tick": 3,
+      "tipo": "cifrado",
+      "equipo": "computadora1"
+    },
+    {
+      "tick": 4,
+      "tipo": "cifrado",
+      "equipo": "computadora2"
+    },
+    {
+      "tick": 4,
+      "tipo": "cifrado",
+      "equipo": "computadora3"
+    },
+    {
+      "tick": 4,
+      "tipo": "cifrado",
+      "equipo": "computadora5"
+    }
+  ],
+  "programados": [],
+  "fuentes_sha256": {
+    "mvp_ransomworm.py": "0a24f2e9512e65757d3d8c6eef72367406c1da8d4eab004f88bbb1437b4d953e",
+    "modelo_agentes.py": "c1fba56eb6a9bfab184ad066993259b427885824bf4845e2df40d319cd34309d",
+    "topologia.py": "a221f475ae5c11eb7b04db407bd9dd0223fdef86060445a7d4f83cfbf7949a6e",
+    "gui_ransomworm.py": "a2276882500ca3224a1e45eb2b5d85da5311c98775bf1d4f6726ccd288a9899f",
+    "test/test_fases.py": "f39b03030444ccdf331f34d659e83c6b6d2a33e1b349a322eae8841e9ed22b05",
+    "test/test_gui.py": "5eb4b389ded8d1965a96f399bf292771d74fa8a2405ac87a00ce0cbc54f6a389"
+  }
+}

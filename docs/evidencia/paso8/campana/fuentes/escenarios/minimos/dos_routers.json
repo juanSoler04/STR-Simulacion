@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "id": "dos-routers",
+  "departamentos": [
+    "laboratorio"
+  ],
+  "vlans": [
+    {
+      "id": 10,
+      "nombre": "A",
+      "subred": "10.0.10.0/24"
+    },
+    {
+      "id": 20,
+      "nombre": "B",
+      "subred": "10.0.20.0/24"
+    },
+    {
+      "id": 99,
+      "nombre": "transito",
+      "subred": "10.0.99.0/30"
+    }
+  ],
+  "equipos": [
+    {
+      "id": "pc-a",
+      "departamento": "laboratorio",
+      "interfaces": [
+        {
+          "ip": "10.0.10.10/24",
+          "vlan": 10,
+          "gateway": "10.0.10.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "PROPAGANDO",
+        "vulnerable": false
+      }
+    },
+    {
+      "id": "pc-b",
+      "departamento": "laboratorio",
+      "interfaces": [
+        {
+          "ip": "10.0.20.10/24",
+          "vlan": 20,
+          "gateway": "10.0.20.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      }
+    }
+  ],
+  "switches": [],
+  "routers": [
+    {
+      "id": "r1",
+      "capacidad": 2,
+      "enrutamiento": true,
+      "puertos": [
+        {
+          "numero": 0,
+          "vlan": 10,
+          "ip": "10.0.10.1/24"
+        },
+        {
+          "numero": 1,
+          "vlan": 99,
+          "ip": "10.0.99.1/30"
+        }
+      ],
+      "rutas": [
+        {
+          "destino": "10.0.10.0/24",
+          "puerto": 0
+        },
+        {
+          "destino": "10.0.20.0/24",
+          "puerto": 1,
+          "siguiente_salto": "10.0.99.2"
+        }
+      ],
+      "permisos": [
+        {
+          "entrada": 10,
+          "salida": 99
+        },
+        {
+          "entrada": 99,
+          "salida": 10
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "capacidad": 2,
+      "enrutamiento": true,
+      "puertos": [
+        {
+          "numero": 0,
+          "vlan": 99,
+          "ip": "10.0.99.2/30"
+        },
+        {
+          "numero": 1,
+          "vlan": 20,
+          "ip": "10.0.20.1/24"
+        }
+      ],
+      "rutas": [
+        {
+          "destino": "10.0.10.0/24",
+          "puerto": 0,
+          "siguiente_salto": "10.0.99.1"
+        },
+        {
+          "destino": "10.0.20.0/24",
+          "puerto": 1
+        }
+      ],
+      "permisos": [
+        {
+          "entrada": 99,
+          "salida": 20
+        },
+        {
+          "entrada": 20,
+          "salida": 99
+        }
+      ]
+    }
+  ],
+  "enlaces": [
+    {
+      "a": {
+        "dispositivo": "pc-a",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "r1",
+        "puerto": 0
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "r1",
+        "puerto": 1
+      },
+      "b": {
+        "dispositivo": "r2",
+        "puerto": 0
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "r2",
+        "puerto": 1
+      },
+      "b": {
+        "dispositivo": "pc-b",
+        "puerto": 0
+      }
+    }
+  ]
+}

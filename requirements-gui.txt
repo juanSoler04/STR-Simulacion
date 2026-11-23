@@ -1,0 +1,3 @@
+# Dependencias mínimas para el modelo y la interfaz (Tkinter viene con Python en Windows).
+Mesa==3.5.1
+networkx==3.7

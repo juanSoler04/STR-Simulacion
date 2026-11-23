@@ -1,0 +1,32 @@
+{
+  "corridas_finales": 1700,
+  "corridas_sensibilidad": 440,
+  "pilotos_excluidos": 990,
+  "versiones_motor": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "Mesa": "3.5.1",
+    "networkx": "3.7"
+  },
+  "dependencias_figuras": {
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.68.0",
+    "kiwisolver": "1.5.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "packaging": "26.3",
+    "pillow": "13.0.0",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "tzdata": "2026.6"
+  },
+  "entradas_sha256": {
+    "docs/evidencia/paso9/indice_datos.json": "b203f9e015aa56ebdec07bb13e698f23fb7bad7919ee9bf132db85d39fed1fbd",
+    "resultados/paso10/sensibilidad/plan.json": "60570ed0df151874ff65291a1aad06e8dc46d60d066f58148c973abdb3371bb1",
+    "resultados/paso10/sensibilidad/factores.json": "f08580ca5bd0fcc7073f9c27491c6c72b2021d9f5020e9131eeaf33b5e9d886a",
+    "analisis_experimental.py": "2aaad26e3ec2f00efbe84565de2d840c947086151407a159d2f66df23e608625",
+    "herramientas/analizar_paso10.py": "3a323f86c9ccda54ab35467116ac5377db2680544526d1cb8cef22282b5a7bc4"
+  },
+  "registros_sha256": "f3baeee0ec18665338f0d94770d72d9adf9122d1030eee37c28d30ed2b3a16b8"
+}

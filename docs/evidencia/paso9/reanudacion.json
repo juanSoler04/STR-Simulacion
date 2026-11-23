@@ -1,0 +1,11 @@
+{
+  "principal_completas": 770,
+  "principal_reutilizadas": 572,
+  "principal_nuevas": 198,
+  "intentos_interrumpidos_conservados": 4,
+  "candado_anterior": "2026-11-23T02:37:13.590407+00:00",
+  "sha256_reporte_principal": "e1b1101fe4a1856cd573d4c8f59e9e2c53ecfe7b56ea354a525b6720255be462",
+  "trabajadores_reanudacion": 3,
+  "pruebas": 144,
+  "resultado_pruebas": "OK; con acceso a Tcl/Tk instalado"
+}

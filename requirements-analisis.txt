@@ -1,0 +1,3 @@
+# Instalar aisladamente con --target resultados/paso10/dependencias.
+# El motor ya aporta numpy/scipy; la carpeta de figuras se agrega al final de sys.path.
+matplotlib==3.11.2

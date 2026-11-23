@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "control-paso8",
+  "horizonte": 6,
+  "semillas": [
+    42,
+    43
+  ],
+  "casos": [
+    {
+      "id": "sin-defensa",
+      "escenario": "../escenarios/minimos/actividad_y_defensa.json",
+      "parametros": {
+        "prob_infeccion": 1,
+        "tiempo_t": 3,
+        "defensa": {
+          "activo": false
+        }
+      }
+    },
+    {
+      "id": "con-defensa",
+      "escenario": "../escenarios/minimos/actividad_y_defensa.json",
+      "parametros": {
+        "prob_infeccion": 1,
+        "tiempo_t": 3
+      }
+    },
+    {
+      "id": "error-esperado",
+      "escenario": "../escenarios/minimos/actividad_y_defensa.json",
+      "parametros": {
+        "prob_infeccion": 2
+      }
+    }
+  ]
+}

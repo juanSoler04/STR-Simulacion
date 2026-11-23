@@ -1,0 +1,306 @@
+[
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E4-d3-c1",
+    "pares": 385,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E1-aleatoria-25",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E1-aleatoria-50",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E1-aleatoria-75",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E1-aleatoria-100",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E1-criticidad-25",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E1-criticidad-50",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E1-criticidad-75",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E1-criticidad-100",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E2",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E3-roles",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E3-roles-e2",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E4-d1-c1",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E4-d1-c3",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E4-d3-c3",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E4-d5-c1",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E4-d5-c3",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E5-p0-e1-r1",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E5-p1-e0-r1",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E5-p1-e1-r0",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E0-ad",
+    "b": "E5-p1-e1-r1",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E4-d3-c1",
+    "b": "E7-PC-S1",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E8-fifo",
+    "b": "E8-criticidad",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E8-fifo",
+    "b": "E8-conectividad",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "final",
+    "a": "E8-fifo",
+    "b": "E8-combinada",
+    "pares": 30,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "F-p0.3-v0.5-l1-r0",
+    "b": "F-p0.3-v0.5-l1-r1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "F-p0.3-v0.5-l3-r0",
+    "b": "F-p0.3-v0.5-l3-r1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "F-p0.3-v1.0-l1-r0",
+    "b": "F-p0.3-v1.0-l1-r1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "F-p0.3-v1.0-l3-r0",
+    "b": "F-p0.3-v1.0-l3-r1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "F-p0.9-v0.5-l1-r0",
+    "b": "F-p0.9-v0.5-l1-r1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "F-p0.9-v0.5-l3-r0",
+    "b": "F-p0.9-v0.5-l3-r1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "F-p0.9-v1.0-l1-r0",
+    "b": "F-p0.9-v1.0-l1-r1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "F-p0.9-v1.0-l3-r0",
+    "b": "F-p0.9-v1.0-l3-r1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "central-E0-ad",
+    "b": "central-E4-d3-c1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "intentos3-E0-ad",
+    "b": "intentos3-E4-d3-c1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "central-E0-ad",
+    "b": "intentos3-E0-ad",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "central-E4-d3-c1",
+    "b": "intentos3-E4-d3-c1",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  },
+  {
+    "fase": "sensibilidad",
+    "a": "S1-cadena",
+    "b": "S1-agregada",
+    "pares": 20,
+    "mundo_declarado_igual": true,
+    "aleatoriedad": "v2 por proceso y evento; claves comunes, no trayectorias identicas"
+  }
+]

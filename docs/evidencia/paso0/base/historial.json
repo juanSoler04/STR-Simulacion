@@ -1,0 +1,165 @@
+[
+  {
+    "tick": 0,
+    "equipos": {
+      "computadora1": "INFECTADO",
+      "computadora2": "VULNERABLE",
+      "computadora3": "VULNERABLE",
+      "computadora4": "SANO",
+      "computadora5": "SANO"
+    },
+    "conteos": {
+      "INFECTADO": 1,
+      "VULNERABLE": 2,
+      "SANO": 2
+    }
+  },
+  {
+    "tick": 1,
+    "equipos": {
+      "computadora1": "INFECTADO",
+      "computadora2": "INFECTADO",
+      "computadora3": "INFECTADO",
+      "computadora4": "VULNERABLE",
+      "computadora5": "SANO"
+    },
+    "conteos": {
+      "INFECTADO": 3,
+      "VULNERABLE": 1,
+      "SANO": 1
+    }
+  },
+  {
+    "tick": 2,
+    "equipos": {
+      "computadora1": "INFECTADO",
+      "computadora2": "CUARENTENA",
+      "computadora3": "INFECTADO",
+      "computadora4": "INFECTADO",
+      "computadora5": "SANO"
+    },
+    "conteos": {
+      "INFECTADO": 3,
+      "CUARENTENA": 1,
+      "SANO": 1
+    }
+  },
+  {
+    "tick": 3,
+    "equipos": {
+      "computadora1": "BLOQUEADO",
+      "computadora2": "SANO",
+      "computadora3": "INFECTADO",
+      "computadora4": "CUARENTENA",
+      "computadora5": "SANO"
+    },
+    "conteos": {
+      "BLOQUEADO": 1,
+      "SANO": 2,
+      "INFECTADO": 1,
+      "CUARENTENA": 1
+    }
+  },
+  {
+    "tick": 4,
+    "equipos": {
+      "computadora1": "BLOQUEADO",
+      "computadora2": "SANO",
+      "computadora3": "CUARENTENA",
+      "computadora4": "SANO",
+      "computadora5": "VULNERABLE"
+    },
+    "conteos": {
+      "BLOQUEADO": 1,
+      "SANO": 2,
+      "CUARENTENA": 1,
+      "VULNERABLE": 1
+    }
+  },
+  {
+    "tick": 5,
+    "equipos": {
+      "computadora1": "BLOQUEADO",
+      "computadora2": "SANO",
+      "computadora3": "SANO",
+      "computadora4": "SANO",
+      "computadora5": "VULNERABLE"
+    },
+    "conteos": {
+      "BLOQUEADO": 1,
+      "SANO": 3,
+      "VULNERABLE": 1
+    }
+  },
+  {
+    "tick": 6,
+    "equipos": {
+      "computadora1": "BLOQUEADO",
+      "computadora2": "SANO",
+      "computadora3": "SANO",
+      "computadora4": "SANO",
+      "computadora5": "VULNERABLE"
+    },
+    "conteos": {
+      "BLOQUEADO": 1,
+      "SANO": 3,
+      "VULNERABLE": 1
+    }
+  },
+  {
+    "tick": 7,
+    "equipos": {
+      "computadora1": "BLOQUEADO",
+      "computadora2": "VULNERABLE",
+      "computadora3": "VULNERABLE",
+      "computadora4": "VULNERABLE",
+      "computadora5": "VULNERABLE"
+    },
+    "conteos": {
+      "BLOQUEADO": 1,
+      "VULNERABLE": 4
+    }
+  },
+  {
+    "tick": 8,
+    "equipos": {
+      "computadora1": "BLOQUEADO",
+      "computadora2": "VULNERABLE",
+      "computadora3": "VULNERABLE",
+      "computadora4": "VULNERABLE",
+      "computadora5": "VULNERABLE"
+    },
+    "conteos": {
+      "BLOQUEADO": 1,
+      "VULNERABLE": 4
+    }
+  },
+  {
+    "tick": 9,
+    "equipos": {
+      "computadora1": "BLOQUEADO",
+      "computadora2": "VULNERABLE",
+      "computadora3": "VULNERABLE",
+      "computadora4": "VULNERABLE",
+      "computadora5": "VULNERABLE"
+    },
+    "conteos": {
+      "BLOQUEADO": 1,
+      "VULNERABLE": 4
+    }
+  },
+  {
+    "tick": 10,
+    "equipos": {
+      "computadora1": "BLOQUEADO",
+      "computadora2": "VULNERABLE",
+      "computadora3": "VULNERABLE",
+      "computadora4": "VULNERABLE",
+      "computadora5": "VULNERABLE"
+    },
+    "conteos": {
+      "BLOQUEADO": 1,
+      "VULNERABLE": 4
+    }
+  }
+]

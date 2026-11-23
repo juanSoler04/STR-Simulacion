@@ -1,0 +1,1039 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 5
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "descripcion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "departamentos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "vlans": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/vlan"
+      },
+      "minItems": 1
+    },
+    "equipos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/equipo"
+      },
+      "minItems": 2,
+      "maxItems": 100
+    },
+    "switches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/switch"
+      },
+      "minItems": 0
+    },
+    "routers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/router"
+      },
+      "minItems": 0
+    },
+    "enlaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/enlace"
+      },
+      "minItems": 0
+    },
+    "catalogo_servicios": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "politica": {
+      "$ref": "#/$defs/politica"
+    },
+    "propagacion": {
+      "$ref": "#/$defs/propagacion"
+    },
+    "actividad": {
+      "type": "object",
+      "properties": {
+        "horizonte": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recursos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "equipo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unidades": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "criticidad": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "lectores": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "escritores": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "id",
+              "equipo",
+              "unidades",
+              "criticidad",
+              "lectores",
+              "escritores"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "tareas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rol": {
+                "type": "string",
+                "enum": [
+                  "estacion",
+                  "servidor_archivos",
+                  "dominio",
+                  "administracion"
+                ]
+              },
+              "periodo": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "dependencias": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "destino": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "servicio": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "operacion": {
+                      "type": "string",
+                      "enum": [
+                        "servicio",
+                        "leer",
+                        "escribir"
+                      ]
+                    },
+                    "recurso": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "destino",
+                    "servicio",
+                    "operacion"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "id",
+              "rol",
+              "periodo",
+              "dependencias"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "horizonte",
+        "recursos",
+        "tareas"
+      ],
+      "additionalProperties": false
+    },
+    "defensa": {
+      "type": "object",
+      "properties": {
+        "activo": {
+          "type": "boolean"
+        },
+        "s1": {
+          "type": "boolean"
+        },
+        "limpiar": {
+          "type": "boolean"
+        },
+        "restaurar": {
+          "type": "boolean"
+        },
+        "parchear": {
+          "type": "boolean"
+        },
+        "horizonte": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capacidad": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "espera": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ventana": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "umbral": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "umbral_switch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "demora_limpieza": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "demora_restauracion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cobertura": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "prob_observacion": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "falsas_alertas": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "parcheo_inicial": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "prioridad": {
+          "type": "string",
+          "enum": [
+            "fifo",
+            "criticidad",
+            "conectividad",
+            "combinada"
+          ]
+        },
+        "respuesta": {
+          "type": "string",
+          "enum": [
+            "pc",
+            "puerto",
+            "segmento",
+            "switch"
+          ]
+        },
+        "intervenciones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "pc",
+                  "puerto",
+                  "segmento",
+                  "switch"
+                ]
+              },
+              "demora": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "duracion": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "tipo",
+              "demora",
+              "duracion"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "campanas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tick": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "cobertura": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "id",
+              "tick",
+              "cobertura"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "criticidades": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "equipo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "criticidad": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "equipo",
+              "criticidad"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "activo",
+        "s1",
+        "limpiar",
+        "restaurar",
+        "parchear",
+        "horizonte",
+        "capacidad",
+        "espera",
+        "ventana",
+        "umbral",
+        "umbral_switch",
+        "demora_limpieza",
+        "demora_restauracion",
+        "cobertura",
+        "prob_observacion",
+        "falsas_alertas",
+        "parcheo_inicial",
+        "prioridad",
+        "respuesta",
+        "intervenciones",
+        "campanas",
+        "criticidades"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "departamentos",
+    "vlans",
+    "equipos",
+    "switches",
+    "routers",
+    "enlaces",
+    "catalogo_servicios",
+    "politica",
+    "propagacion",
+    "actividad",
+    "defensa"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "estado": {
+      "type": "object",
+      "properties": {
+        "infeccion": {
+          "type": "string",
+          "enum": [
+            "LIMPIO",
+            "LATENTE",
+            "PROPAGANDO",
+            "ELIMINADO"
+          ]
+        },
+        "vulnerable": {
+          "type": "boolean"
+        },
+        "aislado": {
+          "type": "boolean"
+        },
+        "disponible": {
+          "type": "boolean"
+        },
+        "cifrado": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "interfaz": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vlan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4094
+        },
+        "gateway": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "ip",
+        "vlan"
+      ],
+      "additionalProperties": false
+    },
+    "equipo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "departamento": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interfaz"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "estado": {
+          "$ref": "#/$defs/estado"
+        },
+        "activo": {
+          "type": "boolean"
+        },
+        "rol": {
+          "type": "string",
+          "enum": [
+            "estacion",
+            "servidor_archivos",
+            "dominio",
+            "administracion"
+          ]
+        },
+        "servicios": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "firewall": {
+          "$ref": "#/$defs/firewall"
+        }
+      },
+      "required": [
+        "id",
+        "departamento",
+        "interfaces",
+        "estado",
+        "rol",
+        "servicios",
+        "firewall"
+      ],
+      "additionalProperties": false
+    },
+    "puerto_switch": {
+      "type": "object",
+      "properties": {
+        "numero": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "modo": {
+          "type": "string",
+          "enum": [
+            "acceso",
+            "troncal"
+          ]
+        },
+        "vlans": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4094
+          },
+          "minItems": 1,
+          "maxItems": 4094,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "numero",
+        "modo",
+        "vlans"
+      ],
+      "additionalProperties": false
+    },
+    "switch": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capacidad": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "puertos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/puerto_switch"
+          },
+          "minItems": 1
+        },
+        "activo": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "capacidad",
+        "puertos"
+      ],
+      "additionalProperties": false
+    },
+    "puerto_router": {
+      "type": "object",
+      "properties": {
+        "numero": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "ip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vlan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4094
+        }
+      },
+      "required": [
+        "numero",
+        "ip",
+        "vlan"
+      ],
+      "additionalProperties": false
+    },
+    "ruta": {
+      "type": "object",
+      "properties": {
+        "destino": {
+          "type": "string",
+          "minLength": 1
+        },
+        "puerto": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "siguiente_salto": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "destino",
+        "puerto"
+      ],
+      "additionalProperties": false
+    },
+    "permiso": {
+      "type": "object",
+      "properties": {
+        "entrada": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4094
+        },
+        "salida": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4094
+        }
+      },
+      "required": [
+        "entrada",
+        "salida"
+      ],
+      "additionalProperties": false
+    },
+    "router": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capacidad": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "puertos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/puerto_router"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "rutas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ruta"
+          },
+          "minItems": 0
+        },
+        "permisos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/permiso"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "enrutamiento": {
+          "type": "boolean"
+        },
+        "activo": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "capacidad",
+        "puertos",
+        "rutas",
+        "permisos",
+        "enrutamiento"
+      ],
+      "additionalProperties": false
+    },
+    "extremo": {
+      "type": "object",
+      "properties": {
+        "dispositivo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "puerto": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        }
+      },
+      "required": [
+        "dispositivo",
+        "puerto"
+      ],
+      "additionalProperties": false
+    },
+    "enlace": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/extremo"
+        },
+        "b": {
+          "$ref": "#/$defs/extremo"
+        },
+        "activo": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ],
+      "additionalProperties": false
+    },
+    "vlan": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4094
+        },
+        "nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subred": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "nombre",
+        "subred"
+      ],
+      "additionalProperties": false
+    },
+    "selector": {
+      "type": "object",
+      "properties": {
+        "equipos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "estacion",
+              "servidor_archivos",
+              "dominio",
+              "administracion"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "departamentos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "vlans": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4094
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "regla": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accion": {
+          "type": "string",
+          "enum": [
+            "permitir",
+            "denegar"
+          ]
+        },
+        "origen": {
+          "$ref": "#/$defs/selector"
+        },
+        "destino": {
+          "$ref": "#/$defs/selector"
+        },
+        "servicios": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "departamentos_distintos": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "accion",
+        "origen",
+        "destino"
+      ],
+      "additionalProperties": false
+    },
+    "regla_host": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accion": {
+          "type": "string",
+          "enum": [
+            "permitir",
+            "denegar"
+          ]
+        },
+        "direccion": {
+          "type": "string",
+          "enum": [
+            "entrada",
+            "salida"
+          ]
+        },
+        "remoto": {
+          "$ref": "#/$defs/selector"
+        },
+        "servicios": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "accion",
+        "direccion",
+        "remoto"
+      ],
+      "additionalProperties": false
+    },
+    "politica": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predeterminada": {
+          "type": "string",
+          "enum": [
+            "permitir",
+            "denegar"
+          ]
+        },
+        "reglas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/regla"
+          }
+        }
+      },
+      "required": [
+        "predeterminada",
+        "reglas"
+      ],
+      "additionalProperties": false
+    },
+    "firewall": {
+      "type": "object",
+      "properties": {
+        "predeterminada": {
+          "type": "string",
+          "enum": [
+            "permitir",
+            "denegar"
+          ]
+        },
+        "reglas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/regla_host"
+          }
+        }
+      },
+      "required": [
+        "predeterminada",
+        "reglas"
+      ],
+      "additionalProperties": false
+    },
+    "conocimiento": {
+      "type": "object",
+      "properties": {
+        "origen": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direcciones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "origen",
+        "direcciones"
+      ],
+      "additionalProperties": false
+    },
+    "propagacion": {
+      "type": "object",
+      "properties": {
+        "mecanismo": {
+          "type": "string",
+          "const": "worm"
+        },
+        "servicio": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presupuesto_descubrimiento": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "presupuesto_intentos": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "preferencia_local": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "redes_descubrimiento": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "maxItems": 4096
+        },
+        "conocimiento_inicial": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conocimiento"
+          },
+          "uniqueItems": true,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "mecanismo",
+        "servicio",
+        "presupuesto_descubrimiento",
+        "presupuesto_intentos",
+        "preferencia_local",
+        "redes_descubrimiento",
+        "conocimiento_inicial"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "title": "Escenario con propagacion acotada v3"
+}
