@@ -3,5 +3,4 @@ venv/
 .venv/
 __pycache__/
 
-# Resultados voluminosos de campanas; referencias pequenas en docs/evidencia.
-/resultados/
+
