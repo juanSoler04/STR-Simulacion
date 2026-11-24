@@ -2,7 +2,7 @@ from copy import deepcopy
 import unittest
 
 from diseno_experimental import catalogo
-from escenarios_comparacion import casos_30_pc
+from escenarios_comparacion import casos_30_pc, casos_100_pc
 from experimentos import materializar
 from mvp_ransomworm import RedSimpleMVP
 from escenarios_red import leer_escenario
@@ -10,7 +10,7 @@ from escenarios_red import leer_escenario
 
 class DescubrimientoObligatorioTests(unittest.TestCase):
     def test_ningun_caso_arranca_con_endpoints_conocidos(self):
-        for caso in catalogo(3)[0]+casos_30_pc(3):
+        for caso in catalogo(3)[0]+casos_100_pc(3):
             m,_=materializar(caso,42,3)
             for nombre,memoria in m.propagador.instantanea().items():
                 self.assertEqual(memoria['conocidos'],[])

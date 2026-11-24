@@ -18,7 +18,7 @@ class GUIIntegrationTests(unittest.TestCase):
         self.root.withdraw()
         self.app = SimulacionGUI(self.root)
         # Fixture pequeña para controles generales de widgets y temporizadores.
-        # La aplicación real inicia con el caso de 30 PCs, probado por separado.
+        # La aplicación real inicia con el caso de 100 PCs, probado por separado.
         self.app.caso_activo=None
         self.app.variables['num_nodos'].set('5')
         self.app.variables['tiempo_t'].set('3')
@@ -102,18 +102,18 @@ class GUIIntegrationTests(unittest.TestCase):
         self.assertEqual(app.model.defensor.config['prioridad'], 'combinada')
 
     def test_proporcion_desactualizadas_se_aplica_y_defensa_no_es_editable(self):
-        app=self.app;app.caso_variable.set('30pc-2redes')
+        app=self.app;app.caso_variable.set('100pc-2redes')
         self.assertTrue(app.cargar_experimento())
-        self.assertEqual(sum(p.actualizada for p in app.model.equipos().values()),8)
+        self.assertEqual(sum(p.actualizada for p in app.model.equipos().values()),29)
         app.variables['proporcion_desactualizadas'].set('0')
         self.assertTrue(app.reset())
-        self.assertEqual(sum(p.actualizada for p in app.model.equipos().values()),29)
+        self.assertEqual(sum(p.actualizada for p in app.model.equipos().values()),99)
         self.assertEqual(app.table.item('pc02','values')[2],'Actualizada')
         self.assertNotIn('defensor',app.textos)
         with tempfile.TemporaryDirectory() as carpeta:
             ruta=app.exportar_cientifico(carpeta)
             resumen=cargar(ruta/'resumen.json')
-            self.assertEqual(resumen['actualizadas_iniciales'],29)
+            self.assertEqual(resumen['actualizadas_iniciales'],99)
             self.assertEqual(resumen['desactualizadas_iniciales'],1)
         modelo=app.model
         app.variables['proporcion_desactualizadas'].set('-1')
@@ -212,7 +212,7 @@ class GUIIntegrationTests(unittest.TestCase):
 
     def test_catalogo_exporta_artefactos_identicos_a_cli(self):
         app=self.app
-        app.caso_variable.set('30pc-4redes');app.variables['seed'].set('10000');app.horizonte_variable.set('8')
+        app.caso_variable.set('100pc-4redes');app.variables['seed'].set('10000');app.horizonte_variable.set('8')
         self.assertTrue(app.cargar_experimento())
         for _ in range(8):app.step()
         self.assertEqual(app.tick,8)
@@ -220,7 +220,7 @@ class GUIIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as carpeta:
             gui=app.exportar_cientifico(carpeta)
             cli=Path(carpeta)/'cli'
-            resultado=ejecutar_intento(cli,app.casos['30pc-4redes'],10000,8,'cli-id','campana')
+            resultado=ejecutar_intento(cli,app.casos['100pc-4redes'],10000,8,'cli-id','campana')
             self.assertEqual(resultado['estado'],'completa')
             self.assertTrue(verificar_completa(gui))
             for nombre in ['configuracion.json','estados.json','serie.json','serie.csv','resumen.json','pendientes.json','eventos.jsonl']:
@@ -230,7 +230,7 @@ class GUIIntegrationTests(unittest.TestCase):
         self.assertIn('Sin defensa automática',app.defense_status.get())
 
     def test_horizonte_fijo_no_se_detiene_por_extincion_ni_se_sobrepasa(self):
-        app=self.app;app.caso_variable.set('30pc-1redes');app.horizonte_variable.set('6')
+        app=self.app;app.caso_variable.set('100pc-1redes');app.horizonte_variable.set('6')
         self.assertTrue(app.cargar_experimento())
         app.model.programar(1,'limpiar','pc01')
         app.completar()
@@ -241,10 +241,10 @@ class GUIIntegrationTests(unittest.TestCase):
         self.assertFalse(app.running);self.assertIsNone(app.pending)
         self.assertEqual(app.tick,6);self.assertEqual(len(app.history),7)
         app.step();app.toggle();self.assertEqual(app.tick,6)
-        self.assertEqual(app.model.actividad.generadas,180)
+        self.assertEqual(app.model.actividad.generadas,600)
 
     def test_reiniciar_catalogo_conserva_tratamiento_y_validacion_atomica(self):
-        app=self.app;app.caso_variable.set('30pc-2redes')
+        app=self.app;app.caso_variable.set('100pc-2redes')
         app.horizonte_variable.set('6')
         self.assertTrue(app.cargar_experimento())
         inicial=app.model.historia[0]

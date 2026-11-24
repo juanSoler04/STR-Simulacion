@@ -13,7 +13,7 @@ from mvp_ransomworm import RedSimpleMVP
 from politicas_red import PERFILES
 from escenarios_red import leer_escenario
 from gui_paneles import PanelesGUI
-from escenarios_comparacion import casos_30_pc
+from escenarios_comparacion import casos_100_pc
 from experimentos import materializar
 
 
@@ -41,7 +41,7 @@ class SimulacionGUI(PanelesGUI):
         self.history = []
         self.variables = {}
         self.caso_activo=None
-        self.caso_variable=tk.StringVar(value='30pc-1redes')
+        self.caso_variable=tk.StringVar(value='100pc-1redes')
         self.horizonte_variable=tk.StringVar(value='400')
         self.horizonte_fijo=tk.BooleanVar(value=False)
         self.propaga_cifrado=tk.BooleanVar(value=False)
@@ -60,7 +60,7 @@ class SimulacionGUI(PanelesGUI):
         frame = ttk.Frame(root, padding=18)
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, text="Propagación de RansomWORM", font=("Segoe UI", 21, "bold")).pack(anchor="w")
-        ttk.Label(frame, text="30 PCs · Una, dos o cuatro redes · Descubrimiento obligatorio · Tiempo en ticks").pack(anchor="w", pady=(2, 14))
+        ttk.Label(frame, text="100 PCs · Una, dos o cuatro redes · Descubrimiento obligatorio · Tiempo en ticks").pack(anchor="w", pady=(2, 14))
         body = ttk.Frame(frame)
         body.pack(fill="both", expand=True)
         sidebar_container = ttk.Frame(body)
@@ -77,14 +77,14 @@ class SimulacionGUI(PanelesGUI):
         self.sidebar_canvas.bind('<Configure>', lambda event: self.sidebar_canvas.itemconfigure(sidebar_window, width=event.width))
         settings = ttk.LabelFrame(sidebar, text="Configuración inicial", padding=12)
         settings.pack(fill="x")
-        ttk.Label(settings,text='Escenarios de 30 PCs').pack(anchor='w')
-        self.casos={c['id']:c for c in casos_30_pc(400)}
+        ttk.Label(settings,text='Escenarios de 100 PCs').pack(anchor='w')
+        self.casos={c['id']:c for c in casos_100_pc(400)}
         ttk.Combobox(settings,textvariable=self.caso_variable,values=tuple(self.casos),state='readonly').pack(fill='x')
         ttk.Button(settings,text='Cargar experimento',command=self.cargar_experimento).pack(fill='x',pady=4)
-        self.origen_variable=tk.StringVar(value='30 PCs en una red')
+        self.origen_variable=tk.StringVar(value='100 PCs en una red')
         ttk.Label(settings,textvariable=self.origen_variable,wraplength=225).pack(anchor='w')
         for key, label, default in [
-            ("num_nodos", "Cantidad de PCs del escenario", "30"),
+            ("num_nodos", "Cantidad de PCs del escenario", "100"),
             ("seed", "Semilla aleatoria", "42"),
             ("prob_vulnerabilidad", "Vulnerabilidad inicial del resto (0–1)", "0.40"),
             ("proporcion_desactualizadas", "Desactualizadas entre otras PCs (0–1)", "0.70"),
@@ -256,7 +256,7 @@ class SimulacionGUI(PanelesGUI):
         try:
             seed=int(self.variables['seed'].get());horizonte=int(self.horizonte_variable.get())
             if not 1<=horizonte<=10000:raise ValueError('Horizonte inválido.')
-            casos={c['id']:c for c in casos_30_pc(horizonte)}
+            casos={c['id']:c for c in casos_100_pc(horizonte)}
             caso=deepcopy(casos[self.caso_variable.get()])
             # La misma materialización que la CLI; sin caché de red en la GUI.
             model,_=materializar(caso,seed,horizonte,optimizar_red=False)

@@ -1,21 +1,19 @@
-# Gu?a de la simulaci?n de ransomworm
+# Guía de la simulación de ransomworm
 
-Esta es la gu?a del modelo actual, versi?n 11. El proyecto simula c?mo se expande
-un ransomworm entre PCs de una red empresarial y permite comparar la velocidad,
-el alcance y el impacto del brote seg?n la topolog?a y el estado de actualizaci?n
-de los equipos. El malware, los contactos y el cifrado son abstractos: el programa
+El modelo actual, versión 11, estudia cómo se expande un ransomworm según la
+topología y el estado de actualización de las PCs. Los casos precargados tienen
+**100 PCs**. Los contactos, el malware y el cifrado son abstractos: el programa
 no ataca equipos ni cifra archivos reales.
 
-## 1. Ejecutar la interfaz
+## Ejecutar la interfaz
 
-Los comandos se ejecutan desde la ra?z del proyecto, en PowerShell.
-Si el entorno ya est? instalado:
+Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe gui_ransomworm.py
 ```
 
-Para preparar una instalaci?n nueva con Python y Tkinter:
+Para una instalación nueva con Python y Tkinter:
 
 ```powershell
 python -m venv .venv
@@ -23,313 +21,259 @@ python -m venv .venv
 .\.venv\Scripts\python.exe gui_ransomworm.py
 ```
 
-La interfaz usa Tkinter y Canvas; no necesita Jupyter ni Matplotlib.
-Las dependencias del modelo est?n en [requirements-gui.txt](../requirements-gui.txt).
+La GUI usa Tkinter y Canvas; no necesita Jupyter ni Matplotlib. El script de
+gráficos estadísticos sí requiere Matplotlib como dependencia opcional.
 
-## 2. Los tres escenarios
+## Los tres escenarios
 
-Al abrir, la GUI carga autom?ticamente el primer caso. El selector contiene
-?nicamente estos escenarios:
-
-| Caso | Total de PCs | Distribuci?n |
-|---|---:|---|
-| `30pc-1redes` | 30 | Una subred de 30 |
-| `30pc-2redes` | 30 | Dos subredes de 15 |
-| `30pc-4redes` | 30 | Cuatro subredes de 8, 8, 7 y 7 |
-
-Cada subred tiene un switch y todas se conectan mediante un router. Los switches
-y el router no son equipos infectables. `pc01` es el paciente cero: comienza
-infectada, en fase de propagaci?n y desactualizada. Las otras 29 PCs comienzan
-sin infecci?n.
-
-Las subredes usan VLAN e IP distintas. El router permite comunicaci?n entre
-ellas y las reglas de los casos precargados son permisivas. **Separar PCs en
-subredes no garantiza contener el brote**: si existe una ruta permitida y el
-servicio es accesible, el worm puede cruzar el router. La topolog?a tambi?n
-influye en qu? destinos se consideran locales para la selecci?n del worm.
-
-No se modelan congesti?n, ancho de banda ni demoras adicionales por atravesar
-switches o routers. Un recorrido con m?s saltos no consume m?s ticks por s? solo.
-
-## 3. Actualizada y desactualizada
-
-Se supone que una aplicaci?n tiene una falla que permite propagar el worm.
-Una PC desactualizada conserva esa falla; una actualizada tiene ese fallo
-parcheado. El estado se refiere a esa aplicaci?n y a esa falla espec?fica.
-
-| Estado | Probabilidad de infecci?n por intento elegible |
+| Caso | Distribución |
 |---|---|
-| Actualizada | 0 % |
-| Desactualizada | `prob_infeccion`: 60 % por defecto |
+| `100pc-1redes` | Una subred con 100 PCs |
+| `100pc-2redes` | Dos subredes con 50 PCs cada una |
+| `100pc-4redes` | Cuatro subredes con 25 PCs cada una |
 
-Estar desactualizada no provoca una infecci?n espont?nea. Debe existir un origen
-infectado capaz de emitir, haber descubierto el destino y poder contactar su
-servicio de propagaci?n. Entonces se realiza el sorteo de infecci?n.
+La GUI abre el primer caso. Cada subred tiene un switch y se conecta al router
+por una interfaz propia. Switches y router no son infectables. `pc01` empieza
+infectada, propagando y desactualizada; las otras 99 PCs no tienen infección.
 
-La GUI ofrece **Desactualizadas entre otras PCs (0?1)**. La proporci?n se aplica
-a las 29 PCs distintas del paciente cero y se redondea hacia arriba:
+Las subredes usan VLAN e IP diferentes, pero el router permite comunicación
+entre ellas. Las reglas de los casos son permisivas. **Separar en subredes no
+garantiza detener el brote**: si hay ruta y servicio accesible, el worm puede
+cruzar el router. También cambia qué destinos se consideran locales al elegir.
+No se simulan congestión, ancho de banda ni demoras adicionales por salto.
 
-- Con `0`, solo `pc01` est? desactualizada; las otras 29 est?n actualizadas.
-- Con `0.70`, se eligen `ceil(29 ? 0.70) = 21`, m?s `pc01`: 22 desactualizadas
-  y 8 actualizadas en total.
-- Con `1`, las 30 est?n desactualizadas.
+## Actualizaciones y probabilidad de infección
 
-La selecci?n usa una ordenaci?n estable por identificador, independiente de la
-semilla de propagaci?n y de la topolog?a. A igual proporci?n, son las mismas PCs
-en los tres casos. Al aumentar la proporci?n se agregan equipos sin cambiar los
-que ya estaban seleccionados. No se instalan actualizaciones durante la corrida.
+La falla simulada pertenece a una aplicación. Una PC desactualizada conserva
+esa falla; una actualizada la tiene parcheada:
 
-En el c?digo, `vulnerable=True` representa la aplicaci?n desactualizada.
-La propiedad `actualizada` es su inversa. La tabla y el detalle del equipo
-muestran expl?citamente su estado de actualizaci?n.
+| Estado | Probabilidad por intento elegible |
+|---|---|
+| Actualizada | 0 % por esta vía |
+| Desactualizada | `prob_infeccion`, 60 % por defecto |
 
-## 4. Qu? conoce el worm y c?mo descubre equipos
+Estar desactualizada no produce contagio espontáneo. El worm debe descubrir el
+destino, poder contactar su servicio y realizar un intento elegible.
 
-Cada PC empieza con su propia IP, m?scara y puerta de enlace. **No conoce las
-IPs de los dem?s hosts**, y el router no le entrega una lista de equipos.
-Cada PC conserva una memoria independiente de direcciones conocidas y consultadas.
+**Desactualizadas entre otras PCs (0–1)** aplica una proporción a las 99 PCs
+distintas del paciente cero, redondeando hacia arriba:
 
-En los tres casos, la estrategia de b?squeda prueba direcciones dentro del mismo
-rango ciego `10.0.0.0/21`. El rango incluye las subredes posibles y muchas
-direcciones vac?as: define d?nde buscar, no qu? PCs existen o est?n disponibles.
-El presupuesto predeterminado es de tres consultas por origen emisor y tick.
+- Con `0`, solo `pc01` está desactualizada; las otras 99 están actualizadas.
+- Con `0.70`, se eligen `ceil(99 × 0.70)=70`, más `pc01`: 71 desactualizadas
+  y 29 actualizadas en total.
+- Con `1`, las 100 PCs están desactualizadas.
 
-Cada consulta sigue esta secuencia:
+Se usa una ordenación estable por identificador, independiente de topología y
+semilla. Aumentar la proporción agrega PCs sin reemplazar las ya seleccionadas.
+No se instalan actualizaciones durante una corrida. El campo interno
+`vulnerable=True` representa desactualización; `actualizada` es su inversa.
 
-1. Elegir una direcci?n pendiente, excluyendo la propia y las ya conocidas o
-   consultadas durante esa infecci?n.
-2. Resolver si existe un endpoint y si puede contactarse su servicio SMB,
-   considerando enlaces, VLAN, rutas de ida y vuelta y condiciones de acceso.
-3. Si SMB resulta accesible, guardar la direcci?n al cierre del tick.
-4. Desde el tick siguiente, esa direcci?n puede seleccionarse para un intento
-   de infecci?n.
+## Defensa automática deshabilitada siempre
 
-Una consulta fallida consume presupuesto y no incorpora un destino a la memoria.
-En esta pol?tica no se repite durante la misma infecci?n, aunque despu?s cambie
-la red. Una PC actualizada tambi?n puede descubrirse: el descubrimiento no revela
-su vulnerabilidad al selector.
+El motor utiliza un adaptador pasivo, no un antivirus activo: no observa, alerta,
+aísla, corta, limpia, restaura ni parchea automáticamente. Los escenarios y
+parámetros antiguos no pueden reactivar esas funciones. La GUI no ofrece sus
+controles. La API conserva acciones manuales para pruebas, pero los tres casos
+no las generan por su cuenta.
 
-Conocer una IP no garantiza poder alcanzarla despu?s. El acceso se comprueba
-nuevamente en cada intento. Una PC reci?n infectada no hereda las direcciones de
-su infectante: debe descubrir sus propios objetivos. Limpiar o reinfectar un
-equipo tambi?n vac?a su memoria.
+## Descubrimiento obligatorio
 
-El descubrimiento no se puede desactivar desde la GUI. Al cargar configuraciones
-antiguas, se descartan las IPs precargadas; un presupuesto de consultas cero pasa
-a tres y un rango vac?o se completa con las subredes del escenario. Si no quedan
-direcciones pendientes, no se inventan nuevas consultas.
+Cada PC dispone de su propia IP, máscara y puerta de enlace, **sin conocer las
+IPs de los demás hosts**. El router no entrega un inventario de equipos.
 
-## 5. C?mo se intenta contagiar
+Los tres casos prueban direcciones del mismo rango ciego `10.0.0.0/21`, que
+incluye direcciones ocupadas y vacías. Define dónde buscar, no qué hosts existen.
+Cada origen emisor puede realizar tres consultas por tick, por defecto:
 
-Cada PC capaz de propagar puede realizar un intento por tick, por defecto.
-Elige entre las direcciones conocidas sin consultar el estado oculto de infecci?n
-o actualizaci?n del destino.
+1. Elegir direcciones pendientes, excluyendo la propia, conocidas y ya consultadas.
+2. Comprobar existencia, servicio SMB, enlaces, VLAN y ruta de ida y vuelta.
+3. Guardar la dirección al cierre si el servicio es accesible.
+4. Poder intentar infectarla desde el tick siguiente.
 
-Si hay candidatos locales y remotos, la preferencia local predeterminada de
-`0.8` da un 80 % de probabilidad de elegir la clase local. Dentro de la clase se
-elige una direcci?n uniformemente. Si una clase est? vac?a se utiliza la otra.
-Esta preferencia se aplica tanto al descubrimiento como a los intentos.
+Una consulta fallida consume presupuesto y no se repite en esa infección,
+aunque cambie el acceso después. Una PC actualizada también puede descubrirse:
+el selector no aprende su vulnerabilidad. El acceso se comprueba de nuevo en
+cada intento.
 
-Un intento contra un destino accesible, desactualizado y a?n no comprometido
-usa la probabilidad configurada. Con el valor `0.6`, cada intento elegible tiene
-un 60 % de ?xito. Los intentos pueden repetirse en ticks posteriores. Bajo las
-mismas condiciones, la probabilidad acumulada tras `k` intentos es:
+La memoria es independiente por origen. Un recién infectado no hereda las
+direcciones de su infectante; debe descubrir sus propios objetivos. Limpiar o
+reinfectar también vacía la memoria. Sin direcciones pendientes no se inventan
+consultas. Una PC latente, aislada o sin capacidad de emitir no escanea.
 
-```text
-P(infecci?n tras k intentos) = 1 - (1 - p)^k
-p = 0.6: 60 % tras uno, 84 % tras dos y 93.6 % tras tres.
-```
+Al cargar configuraciones antiguas se descartan direcciones precargadas; cero
+consultas pasa a tres y un rango vacío se completa con las subredes del escenario.
+La GUI exige al menos una consulta por tick.
 
-La f?rmula cuenta intentos elegibles, no ticks transcurridos. Puede pasar un tick
-sin que esa PC sea elegida, o el intento puede ser impedido por la red.
-Los porcentajes son supuestos de simulaci?n, no tasas medidas en una empresa.
+## Selección y contagio
 
-## 6. Tiempo, infecci?n y cifrado
+Por defecto, cada emisor intenta contagiar una dirección conocida por tick,
+sin consultar antes el estado oculto de infección o actualización del objetivo.
+Si hay destinos locales y remotos, la preferencia `0.8` da un 80 % de
+probabilidad de elegir la clase local; dentro de ella la elección es uniforme.
+Si una clase está vacía se usa la otra. Esto se aplica también al descubrimiento.
 
-El tiempo se expresa en **ticks**, ciclos abstractos sin equivalencia calibrada
-con segundos o minutos. El tick inicial es `0`.
+Un destino accesible, desactualizado y susceptible se compromete según el
+sorteo de `prob_infeccion`. Los intentos pueden repetirse en ticks posteriores.
+Con probabilidad constante `p`, tras `k` intentos elegibles la probabilidad
+acumulada es `1-(1-p)^k`. Con `p=0.6`: 60 %, 84 % y 93,6 % tras uno, dos y tres.
+Son intentos, no ticks: una PC puede no ser elegida o resultar inaccesible.
+Los valores son supuestos del modelo, no tasas medidas en una empresa real.
 
-Las decisiones de un tick usan una foto com?n del estado. Los descubrimientos y
-compromisos se aplican al cierre, evitando que un equipo reci?n contagiado
-contagie a otro dentro del mismo tick.
+## Tiempo, latencia y cifrado
 
-Una PC comprometida en el tick `c` entra en estado latente. Con latencia `L`,
-pasa a propagaci?n al cierre de `c + L` y puede emitir desde `c + L + 1`, si sus
-otras condiciones lo permiten. La latencia predeterminada es de un tick.
+Un **tick** es un ciclo abstracto sin equivalencia calibrada en segundos o
+minutos. El estado inicial es `t=0`. Las decisiones usan una foto común y sus
+efectos se aplican al cierre: un recién infectado no contagia en el mismo tick.
 
-El cifrado ocurre tras `tiempo_t` ticks desde el compromiso, 20 por defecto.
-El tick que alcanza esa demora todav?a usa el estado previo para decidir
-contactos. El cifrado no elimina el worm. Por defecto, una PC ya cifrada no
-emite en ticks posteriores; la opci?n **Cifrado contin?a propagando** permite
-mantener esa actividad si sigue disponible y sin aislamiento.
+Una PC comprometida en `c` entra en latencia. Con demora `L`, pasa a propagación
+al cierre de `c+L` y puede emitir desde `c+L+1` si sigue habilitada.
+La latencia predeterminada es un tick.
 
-La infecci?n y el da?o se mantienen por separado: eliminar el worm no restaura
-los datos autom?ticamente.
+El cifrado ocurre a los 20 ticks del compromiso, por defecto. Ese tick aún
+decide contactos con el estado previo. Después deja de emitir, salvo que se
+active **Cifrado continúa propagando**. Cifrar no elimina la infección y limpiar
+no restaura datos automáticamente.
 
-## 7. Estados que se muestran
+## Estados de una PC
 
-La PC guarda por separado infecci?n, actualizaci?n, aislamiento, disponibilidad
-y cifrado. La etiqueta visual resume esos atributos:
+Infección, actualización, aislamiento, disponibilidad y cifrado se guardan por
+separado. La etiqueta visual resume esos atributos:
 
 | Etiqueta | Significado |
 |---|---|
-| Actualizado | Sin infecci?n y con la falla parcheada; clave interna `SANO` |
-| Desactualizado | Sin infecci?n y con la falla presente; clave interna `VULNERABLE` |
-| Latente | Infectada, esperando el fin de la latencia |
-| Infectado | En fase de propagaci?n |
+| Actualizado | Sin infección y con la falla parcheada; clave interna `SANO` |
+| Desactualizado | Sin infección y susceptible; clave interna `VULNERABLE` |
+| Latente | Infectada, esperando para propagar |
+| Infectado | En fase de propagación |
 | Bloqueado | Afectada por el cifrado simulado |
-| Cuarentena | Aislada; puede conservar la infecci?n |
-| Eliminado | Infecci?n eliminada; no implica restauraci?n de datos o actualizaci?n |
+| Cuarentena | Aislada mediante controles manuales |
+| Eliminado | Infección eliminada mediante controles manuales |
 
-La prioridad visual es bloqueado, cuarentena, latencia, infecci?n, eliminado y,
-por ?ltimo, actualizado/desactualizado. Por eso la tabla muestra atributos
-independientes: una etiqueta no describe todo el estado de la PC.
+La prioridad visual es bloqueado, cuarentena, latente, infectado, eliminado y
+actualizado/desactualizado. La tabla conserva los atributos independientes.
+Cuarentena y eliminación no aparecen automáticamente en estos escenarios.
 
-**La defensa autom?tica est? deshabilitada siempre.** El motor no ejecuta
-antivirus, detector, aislamiento, cortes, limpieza ni campa?as de parcheo
-autom?ticos, aunque un escenario antiguo o par?metros heredados los soliciten.
-La API conserva eventos manuales para controles de pruebas; estos pueden generar
-estados de cuarentena o eliminaci?n, pero no ocurren espont?neamente en los tres
-casos de la GUI.
+## Usar la GUI y sus parámetros
 
-## 8. Usar la GUI y sus par?metros
+Elegir un caso y pulsar **Cargar experimento**. Editar parámetros y usar
+**Aplicar y reiniciar**, que borra el historial. Luego usar **Iniciar**,
+**Avanzar un tick**, **Pausar** o **Completar hasta horizonte**.
 
-1. Elegir uno de los tres casos y pulsar **Cargar experimento**.
-2. Ajustar par?metros y pulsar **Aplicar y reiniciar**. Esto borra el historial
-   actual y vuelve a generar el estado inicial.
-3. Usar **Iniciar**, **Avanzar un tick**, **Pausar** o **Completar hasta horizonte**.
-4. Seleccionar una PC para ver su detalle y revisar **Eventos** para distinguir
-   descubrimientos, intentos, compromisos y cifrado.
+| Parámetro | Valor inicial |
+|---|---:|
+| Semilla | 42 |
+| Desactualizadas entre otras PCs | 0.70 |
+| Infección por intento elegible | 0.60 |
+| Consultas por origen/tick | 3 |
+| Intentos por origen/tick | 1 |
+| Preferencia local | 0.8 |
+| Latencia | 1 tick |
+| Ciclos hasta el bloqueo | 20 ticks |
+| Horizonte de la GUI | 400 ticks |
+| Intervalo de animación | 600 ms; no cambia los sorteos ni el tiempo del modelo |
 
-| Par?metro | Valor inicial del caso | Efecto |
-|---|---:|---|
-| Semilla | 42 | Permite repetir los sorteos bajo igual configuraci?n |
-| Desactualizadas entre otras PCs | 0.70 | Proporci?n entre las 29 PCs no iniciales |
-| Infecci?n por intento | 0.60 | Probabilidad contra una PC desactualizada elegible |
-| Ciclos hasta el bloqueo | 20 | Demora desde compromiso hasta cifrado |
-| Latencia | 1 | Demora antes de entrar en propagaci?n |
-| Consultas por origen/tick | 3 | M?ximo de consultas de descubrimiento |
-| Intentos por origen/tick | 1 | M?ximo de intentos hacia direcciones conocidas |
-| Preferencia por subred local | 0.8 | Preferencia por destinos locales si hay ambas clases |
-| Horizonte de la GUI | 400 | Cierre de la corrida; admite 1 a 10000 ticks |
-| Intervalo entre ticks | 600 ms | Velocidad de animaci?n; no cambia el tiempo del modelo |
+Cargar un caso restablece valores. Probabilidades y proporciones van de cero a
+uno. Los intentos pueden ser cero para observar solo descubrimiento. El horizonte
+admite de 1 a 10000 ticks.
 
-Cargar un caso restablece sus valores. Los par?metros de probabilidad y proporci?n
-van de cero a uno. El descubrimiento debe tener al menos una consulta por tick;
-los intentos pueden quedar en cero para observar solo descubrimiento.
+Las vistas son **Simulación**, **Equipo**, **Reglas**, **Eventos**, **Resultados**
+y **Velocidad de propagación**. Seleccionar una PC permite consultar sus
+atributos y conocimientos; los eventos separan descubrimientos de intentos.
+Los casos conservan el horizonte para seguir midiendo trabajo. Una pausa por
+falta de actividad prevista no garantiza limpieza.
+La GUI también abre JSON personalizados, aplica el control de desactualización
+y mantiene la defensa automática deshabilitada.
 
-Los casos cargados conservan el horizonte aunque desaparezca la actividad del
-worm, para medir tambi?n el trabajo leg?timo. Sin esa opci?n, la pausa autom?tica
-por falta de actividad prevista no garantiza que se haya eliminado la infecci?n.
-
-Las vistas son **Simulaci?n**, **Equipo**, **Reglas**, **Eventos**, **Resultados**
-y **Velocidad de propagaci?n**. La cantidad de PCs del caso se muestra como dato
-sin edici?n. Los escenarios JSON personalizados tambi?n pueden abrirse; la GUI
-aplica su control de desactualizaci?n al estado inicial y mantiene deshabilitada
-la defensa autom?tica.
-
-## 9. Trabajo leg?timo, da?o y m?tricas
+## Trabajo y métricas
 
 Cada PC genera una solicitud SMB por tick hacia la siguiente PC del inventario,
-con retorno desde la ?ltima hacia la primera. Las solicitudes se resuelven en
-ese tick como completadas o fallidas. Cada PC tiene diez unidades abstractas de
-datos locales. El cifrado puede da?ar esos recursos y afectar el trabajo.
+con retorno desde la última a la primera. Se resuelve como completada o fallida
+en ese tick. Cada equipo posee diez unidades abstractas de datos locales,
+que pueden dañarse por el cifrado.
 
-Las m?tricas principales permiten distinguir velocidad, alcance y costo:
-
-| M?trica | Lectura |
+| Métrica | Interpretación |
 |---|---|
-| Comprometidos acumulados | PCs que estuvieron comprometidas alguna vez, incluyendo `pc01`; no disminuye por limpieza |
-| Nuevos compromisos por tick | Aumento del acumulado; en `t=0` se registra cero |
-| Tiempo al 25 % y al 50 % | Primer tick con al menos 8 o 15 PCs comprometidas, respectivamente |
-| Alcance final | Comprometidos acumulados / 30 al cierre |
-| Pico de nuevos compromisos | M?ximo n?mero de compromisos nuevos en un tick |
-| Trabajo completado | Solicitudes completadas / generadas; sin demanda se informa no aplicable |
-| Da?o acumulado | Unidades abstractas de datos da?adas al menos una vez |
-| Actualizadas/desactualizadas iniciales | Distribuci?n del estado de parcheo al comenzar |
+| Comprometidas acumuladas | Comprometidas alguna vez, incluyendo el paciente cero |
+| Nuevos compromisos | Aumento por tick; en `t=0` se registra cero |
+| Tiempo al 25 % / 50 % | Primer tick con 25 o 50 PCs comprometidas |
+| Alcance final | Comprometidas acumuladas / 100 |
+| Pico de contagios | Máximo de nuevos compromisos en un tick |
+| Trabajo completado | Solicitudes completadas / generadas; no aplicable sin demanda |
+| Daño acumulado | Unidades dañadas al menos una vez |
+| Actualizadas/desactualizadas iniciales | Distribución del parcheo al comenzar |
 
-Los res?menes tambi?n admiten el primer compromiso de un servidor cr?tico.
-Los tres casos actuales no tienen servidores, por lo que esa medida no aplica.
+No hay servidores en estos casos: el tiempo al primer servidor crítico no aplica.
+Un tiempo no observado se guarda como `null` con indicador de censura, nunca
+como cero o el horizonte. `NR` significa no alcanzado; `NA`, no aplicable.
 
-Un umbral no alcanzado se guarda como `null` con indicador de censura, nunca
-como cero ni como el horizonte. En la tabla, `NR` significa no alcanzado durante
-la observaci?n y `NA`, no aplicable. El gr?fico de impacto permite ver infecci?n,
-cifrado, trabajo y disponibilidad; el gr?fico de estados usa las etiquetas
-visuales. Disponibilidad local no garantiza que una solicitud alcance su destino.
+## Exportar y comparar
 
-## 10. Exportar y comparar
+**Exportar historial CSV** guarda conteos y estados/configuraciones por tick.
+**Exportar corrida científica** crea una carpeta con configuración, estados,
+eventos, series, resumen, pendientes y manifiesto con hashes. Si se exporta antes
+del horizonte, se identifica como captura parcial. Los campos heredados de
+defensa son compatibilidad de formato, no funciones activas.
 
-**Exportar historial CSV** guarda los conteos visuales y estados/configuraciones
-de cada tick. **Exportar corrida cient?fica** crea una carpeta nueva con:
+**Velocidad de propagación** superpone hasta cinco corridas. Exige igual
+inventario, semilla, paciente cero, horizonte y versión. Para comparar topologías,
+conservar el parcheo y otros parámetros; para comparar actualizaciones, conservar
+la topología. Repetir semillas permite observar variabilidad. Cada curva de la
+GUI es una corrida individual, no una media de réplicas.
 
-| Archivo | Contenido |
-|---|---|
-| `configuracion.json` | Escenario efectivo, par?metros, semilla, versiones y estado de actualizaci?n |
-| `estados.json` | Estados de cierre, incluido el tick inicial |
-| `eventos.jsonl` | Descubrimientos, intentos, compromisos, solicitudes y da?o |
-| `serie.json` / `serie.csv` | M?tricas por tick |
-| `resumen.json` | M?tricas finales, tiempos y distribuci?n inicial de actualizaciones |
-| `pendientes.json` | Estado pendiente al cerrar |
-| `manifiesto.json` | Identidad y hashes de los archivos de la corrida |
+## Campañas y matriz de resultados
 
-Una exportaci?n antes del horizonte es una captura parcial y lo declara en la
-configuraci?n. Los campos heredados de defensa se conservan para compatibilidad
-de formato; no significan que haya un agente defensivo activo.
-
-En **Velocidad de propagaci?n**, agregar hasta cinco carpetas de corridas
-cient?ficas. Las curvas superponen el porcentaje comprometido acumulado por tick.
-La vista exige igual inventario, semilla, paciente cero, horizonte y versi?n del
-motor. Cada curva es una corrida individual, no una media de r?plicas.
-
-Para comparar topolog?as, mantener iguales la proporci?n de desactualizadas,
-las PCs seleccionadas, el paciente cero y los dem?s par?metros. Para comparar
-actualizaciones, conservar la topolog?a y cambiar solo la proporci?n. Repetir
-con varias semillas permite observar variabilidad. Ninguna mejora se presume
-antes de ver los resultados.
-
-## 11. Ejecutar una campa?a por consola
-
-La campa?a preparada ejecuta los tres casos con horizonte 200 y semillas
-42, 43, 44, 45 y 46: quince corridas en total.
+La campaña general ejecuta los tres casos con cinco semillas y horizonte 400:
 
 ```powershell
-.\.venv\Scripts\python.exe herramientas/ejecutar_experimentos.py --campana campanas/comparacion_30pc.json --salida resultados/comparacion_30pc
+.\.venv\Scripts\python.exe herramientas/ejecutar_experimentos.py --campana campanas/comparacion_100pc.json --salida resultados/comparacion_100pc
 ```
 
-Se pueden editar par?metros, semillas y horizonte en
-[campanas/comparacion_30pc.json](../campanas/comparacion_30pc.json). Las carpetas de
-cada intento completo contienen los mismos artefactos cient?ficos que la GUI.
-Usar una carpeta de salida nueva si cambian fuentes, par?metros o entorno; el
-sistema de reanudaci?n evita mezclar configuraciones diferentes.
+La comparación específica utiliza 15, 30 o 45 PCs actualizadas sobre 100,
+dejando 85, 70 o 55 susceptibles, incluido `pc01`. Los conjuntos de parches
+son los mismos entre topologías y están anidados.
 
-## 12. C?digo, comprobaciones y l?mites
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-analisis.txt
+.\.venv\Scripts\python.exe herramientas/comparar_actualizaciones.py --salida resultados/comparacion_actualizaciones --replicas 30 --horizonte 400 --trabajadores 6
+```
 
-| Archivo | Responsabilidad |
+El script genera matriz PNG/PDF, resúmenes y corridas CSV, series y un manifiesto
+con diseño, semillas y hashes de fuentes. Requiere una carpeta de salida nueva.
+Los tiempos son medianas **solo entre las corridas que alcanzaron el objetivo**,
+acompañadas por cantidad de logros sobre el total; no son tiempos garantizados.
+Infectar 100 PCs es imposible con equipos parcheados en este modelo, por lo que
+también se mide el tiempo hasta todas las susceptibles.
+
+Si todos los infectados ya se cifraron y no hay eventos que los reactiven, el
+acumulado no puede aumentar. El script completa esa trayectoria constante hasta
+el horizonte y registra desde qué tick aplica esta continuación exacta.
+No extrapola estadísticas de trabajo legítimo.
+
+## Código y comprobaciones
+
+| Archivo | Función |
 |---|---|
-| [mvp_ransomworm.py](../mvp_ransomworm.py) | Motor, fases, tiempo y resoluci?n de estados |
-| [escenarios_comparacion.py](../escenarios_comparacion.py) | Construcci?n de los tres casos de 30 PCs |
-| [actualizaciones.py](../actualizaciones.py) | Distribuci?n estable de PCs desactualizadas |
-| [propagacion.py](../propagacion.py) | Descubrimiento, selecci?n y contagio |
-| [conectividad.py](../conectividad.py) | VLAN, rutas y conexi?n de ida y vuelta |
+| [mvp_ransomworm.py](../mvp_ransomworm.py) | Motor, tiempo y estados |
+| [escenarios_comparacion.py](../escenarios_comparacion.py) | Topologías |
+| [actualizaciones.py](../actualizaciones.py) | Distribución inicial de desactualizadas |
+| [propagacion.py](../propagacion.py) | Descubrimiento, selección y contagio |
+| [conectividad.py](../conectividad.py) | VLAN y rutas de ida y vuelta |
 | [modelo_agentes.py](../modelo_agentes.py) | PCs, switches y routers |
-| [actividad_empresarial.py](../actividad_empresarial.py) | Solicitudes leg?timas y da?o abstracto |
-| [metricas.py](../metricas.py) | Reconstrucci?n de m?tricas desde estados y eventos |
-| [experimentos.py](../experimentos.py) | Corridas, exportaciones y reproducibilidad |
-| [gui_ransomworm.py](../gui_ransomworm.py) / [gui_paneles.py](../gui_paneles.py) | Interfaz y comparaci?n de resultados |
-| [defensor.py](../defensor.py) | Adaptador pasivo usado por el motor; la implementaci?n defensiva heredada no se instancia |
+| [actividad_empresarial.py](../actividad_empresarial.py) | Trabajo y daño |
+| [metricas.py](../metricas.py) | Reconstrucción de métricas |
+| [experimentos.py](../experimentos.py) | Exportación y reproducibilidad |
+| [gui_ransomworm.py](../gui_ransomworm.py) / [gui_paneles.py](../gui_paneles.py) | Interfaz |
+| [defensor.py](../defensor.py) | Adaptador pasivo del motor |
 
-Para ejecutar las pruebas, incluida la integraci?n con Tkinter:
+Pruebas, incluida integración con Tkinter:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s test -q
 ```
 
-El modelo sirve para comparar escenarios bajo supuestos controlados. No predice
-cu?ntos minutos tardar?a un ataque real: faltan calibraci?n temporal, tiempos de
-protocolo, congesti?n y otros mecanismos de propagaci?n. La selecci?n de rangos,
-la preferencia local, los presupuestos, el parcheo binario y las probabilidades
-son supuestos expl?citos que influyen en los resultados.
-
-Los datos heredados en `docs/evidencia/` corresponden a versiones anteriores y
-no validan el motor actual ni deben mezclarse con sus nuevas corridas. Esta gu?a
-reemplaza la documentaci?n explicativa anterior.
+El modelo compara supuestos controlados, no minutos de un ataque real. No
+representa protocolos, congestión u otras vías de infección. Rangos, presupuestos,
+preferencias, parcheo binario y probabilidades influyen en los resultados.
+Variar semillas no explora otras ubicaciones de parches salvo que se modifique
+el diseño. Los datos heredados de `docs/evidencia/` corresponden a otros modelos
+y no se mezclan con las corridas actuales. Esta es la única guía vigente.
