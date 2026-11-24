@@ -19,7 +19,7 @@ class DisenoTests(unittest.TestCase):
         self.assertEqual(m.actividad.generadas,84)
         self.assertEqual(m.actividad.completadas,84)
 
-    def test_parcheo_sin_respuesta_y_prioridad_anidada(self):
+    def test_catalogo_historico_no_reactiva_parcheo_automatico(self):
         casos,_=catalogo(3)
         for orden in ['aleatoria','criticidad']:
             anterior=set()
@@ -29,7 +29,7 @@ class DisenoTests(unittest.TestCase):
                 protegidos={n for n,p in m.equipos().items() if not p.vulnerabilidades['worm']}
                 self.assertFalse(m.defensor.config['activo'])
                 self.assertTrue(anterior <= protegidos)
-                self.assertEqual(len(protegidos),-(-27*cobertura//100))
+                self.assertEqual(len(protegidos),0)
                 self.assertTrue(m.equipos()['ad01'].tiene_infeccion)
                 anterior=protegidos
 

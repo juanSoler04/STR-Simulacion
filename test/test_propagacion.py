@@ -7,6 +7,7 @@ from unittest.mock import patch
 from escenarios_red import leer_escenario
 from mvp_ransomworm import RedSimpleMVP
 from propagacion import seleccionar_destinos
+from test.ayudas import contactos_conocidos
 
 RAIZ = Path(__file__).resolve().parents[1]
 MINIMOS = RAIZ / 'escenarios/minimos'
@@ -15,7 +16,9 @@ A, B, C = 'computadora1', 'computadora2', 'computadora3'
 
 class PropagacionTests(unittest.TestCase):
     def config(self):
-        return leer_escenario(MINIMOS / 'propagacion_conocida.json')
+        c=leer_escenario(MINIMOS / 'propagacion_conocida.json')
+        c['propagacion'].update(contactos_conocidos(c))
+        return c
 
     def modelo(self, config=None, **cambios):
         parametros = dict(escenario=config or self.config(), prob_infeccion=1,
@@ -23,12 +26,14 @@ class PropagacionTests(unittest.TestCase):
         parametros.update(cambios)
         return RedSimpleMVP(**parametros)
 
-    def test_sin_conocimiento_y_sin_descubrimiento_no_hay_intentos(self):
+    def test_presupuesto_cero_antiguo_se_migra_y_exige_descubrir_primero(self):
         m = self.modelo(propagacion=dict(conocimiento_inicial=[], presupuesto_descubrimiento=0))
-        for _ in range(5):
-            m.step()
+        m.step()
         self.assertFalse(any(e['tipo'] == 'intento' for e in m.eventos))
         self.assertEqual(m.equipos()[B].infeccion, 'LIMPIO')
+        self.assertTrue(m.propagador.conocidos[A])
+        m.step()
+        self.assertTrue(any(e['tipo']=='intento' for e in m.eventos))
 
     def test_descubrimiento_se_usa_recien_en_tick_siguiente(self):
         m = self.modelo(config=leer_escenario(MINIMOS / 'descubrimiento_limitado.json'))
@@ -69,8 +74,9 @@ class PropagacionTests(unittest.TestCase):
     def test_seleccion_no_filtra_destinos_ya_infectados(self):
         x = self.config()
         x['equipos'][1]['estado']['infeccion'] = 'PROPAGANDO'
-        x['propagacion']['conocimiento_inicial'] = [dict(origen=A, direcciones=['192.168.1.3'])]
+        x['propagacion']['redes_descubrimiento'] = ['192.168.1.3/32']
         m = self.modelo(config=x)
+        m.step()
         m.step()
         intento = next(e for e in m.eventos if e['tipo'] == 'intento')
         self.assertEqual(intento['motivo'], 'ya_comprometido')
@@ -83,11 +89,11 @@ class PropagacionTests(unittest.TestCase):
         m.step()
         consulta = [e for e in m.eventos if e['tipo'] == 'descubrimiento']
         intentos = [e for e in m.eventos if e['tipo'] == 'intento']
-        self.assertEqual((len(consulta), len(intentos)), (2, 1))
-        self.assertEqual(intentos[0]['motivo'], 'destino_inexistente')
-        self.assertIsNone(intentos[0]['destino'])
+        self.assertEqual((len(consulta), len(intentos)), (2, 0))
+        self.assertTrue(all(e['motivo']=='destino_inexistente' for e in consulta))
+        self.assertNotIn('192.168.1.99',m.propagador.conocidos[A])
         presupuesto = next(e for e in m.eventos if e['tipo'] == 'presupuesto_propagacion')
-        self.assertEqual((presupuesto['descubrimientos'], presupuesto['intentos']), (2, 1))
+        self.assertEqual((presupuesto['descubrimientos'], presupuesto['intentos']), (2, 0))
 
     def test_cada_origen_respeta_limites_y_no_repite_ip_en_tick(self):
         x = self.config()
@@ -126,17 +132,21 @@ class PropagacionTests(unittest.TestCase):
     def test_ruta_servicio_y_reglas_se_exigen_antes_del_sorteo(self):
         for razon in ('regla', 'servicio', 'ruta'):
             x = self.config()
-            x['propagacion']['conocimiento_inicial'] = [dict(origen=A, direcciones=['192.168.1.3'])]
+            x['propagacion']['redes_descubrimiento'] = ['192.168.1.3/32']
+            m = self.modelo(config=x)
+            m.step()  # Descubrir antes de cerrar el acceso.
             if razon == 'regla':
                 x['politica'] = dict(predeterminada='denegar', reglas=[])
+                m.politica=x['politica']
                 esperado = 'regla_denegada'
             elif razon == 'servicio':
                 x['equipos'][1]['servicios'] = []
+                m.equipos()[B].servicios=set()
                 esperado = 'servicio_cerrado'
             else:
                 x['enlaces'][2]['activo'] = False  # switch1 a computadora2
+                m.G.edges['switch1',B]['activo']=False
                 esperado = 'sin_camino_local'
-            m = self.modelo(config=x)
             original = m.sorteo
             with patch.object(m, 'sorteo', side_effect=original) as sorteos:
                 m.step()
@@ -149,8 +159,9 @@ class PropagacionTests(unittest.TestCase):
         for probabilidad, protegido, exito in [(0, False, False), (1, True, False), (1, False, True)]:
             x = self.config()
             x['equipos'][1]['estado']['vulnerable'] = not protegido
-            x['propagacion']['conocimiento_inicial'] = [dict(origen=A, direcciones=['192.168.1.3'])]
+            x['propagacion']['redes_descubrimiento'] = ['192.168.1.3/32']
             m = self.modelo(config=x, prob_infeccion=probabilidad)
+            m.step()
             m.step()
             intento = next(e for e in m.eventos if e['tipo'] == 'intento')
             self.assertEqual(intento['exito'], exito)
@@ -166,7 +177,7 @@ class PropagacionTests(unittest.TestCase):
 
     def test_no_se_hereda_memoria_del_infectante_y_limpiar_la_reinicia(self):
         x = self.config()
-        x['propagacion']['conocimiento_inicial'] = [dict(origen=A, direcciones=['192.168.1.3'])]
+        x['propagacion']['redes_descubrimiento'] = ['192.168.1.3/32']
         m = self.modelo(config=x)
         m.step()
         self.assertFalse(m.propagador.conocidos[B])
@@ -181,6 +192,7 @@ class PropagacionTests(unittest.TestCase):
         x['equipos'][1]['estado']['infeccion'] = 'PROPAGANDO'
         x['propagacion']['conocimiento_inicial'] = [dict(origen=n, direcciones=['192.168.1.4']) for n in (A, B)]
         m = self.modelo(config=x)
+        m.step()
         m.step()
         self.assertEqual(len([e for e in m.eventos if e['tipo'] == 'intento' and e['exito']]), 2)
         self.assertEqual(len([e for e in m.eventos if e['tipo'] == 'compromiso']), 1)
@@ -235,13 +247,15 @@ class PropagacionTests(unittest.TestCase):
         self.assertEqual(a.historia, b.historia)
         self.assertEqual(a.eventos, b.eventos)
 
-    def test_pausa_sin_presupuesto_no_equivale_a_limpieza(self):
+    def test_anular_intentos_no_desactiva_descubrimiento_ni_limpia(self):
         m = self.modelo(tiempo_t=1, propaga_cifrado=True,
-                        propagacion=dict(presupuesto_descubrimiento=0, presupuesto_intentos=0))
+                        propagacion=dict(presupuesto_descubrimiento=0, presupuesto_intentos=0,
+                                         redes_descubrimiento=['192.168.1.0/24']))
         m.step()
         self.assertTrue(m.equipos()[A].tiene_infeccion)
         self.assertTrue(m.equipos()[A].cifrado)
-        self.assertFalse(m.hay_actividad_pendiente)
+        self.assertTrue(m.hay_actividad_pendiente)
+        self.assertTrue(any(e['tipo']=='descubrimiento' for e in m.eventos))
 
     def test_latencia_pendiente_sigue_incluso_si_ya_hubo_cifrado(self):
         x = self.config()

@@ -194,3 +194,39 @@ class DefensorAgent:
 
 def a_as_evento(a):
     return {k: v for k, v in a.items() if k != 'tick'}
+
+
+def defensa_desactivada(config):
+    c=deepcopy(config)
+    c.update(activo=False,s1=False,cobertura=0,capacidad=0,prob_observacion=0,
+             falsas_alertas=0,limpiar=False,restaurar=False,parchear=False,
+             parcheo_inicial=0,campanas=[])
+    return c
+
+
+class DefensaDeshabilitada:
+    """Adaptador pasivo para conservar artefactos; nunca ejecuta defensa."""
+    def __init__(self,modelo,config):
+        self.modelo=modelo
+        self.config=defensa_desactivada(config)
+        self.memoria,self.alertas,self.cola,self.bloqueos=[],[],[],[]
+        self.atenciones_por_tick={}
+        self.manuales={n:p.aislado for n,p in modelo.equipos().items()}
+        self.cubiertos=set()
+        self.criticidad={n:1 for n in modelo.equipos()}
+        self.conectividad={n:0 for n in modelo.equipos()}
+        self.orden_parcheo=[]
+
+    def antes_tick(self,tick):pass
+    def observar(self,tick,contactos):pass
+    def atender(self,tick):pass
+    def red_efectiva(self):return self.modelo.G.copy()
+    def switch_de(self,equipo):
+        return next((n for n in sorted(self.modelo.G.neighbors(equipo))
+                     if self.modelo.G.nodes[n]['tipo']=='switch'),None)
+    def instantanea(self):
+        return deepcopy(dict(config=self.config,cubiertos=[],criticidad=self.criticidad,
+            conectividad=self.conectividad,orden_parcheo=[],memoria=[],alertas=[],
+            cola=[],bloqueos=[],atenciones_por_tick=[]))
+    @property
+    def pendiente(self):return False

@@ -9,11 +9,14 @@ from experimentos import (RAIZ, ejecutar_campana, cargar, fuentes, materializar,
                           guardar, verificar_completa)
 from escenarios_red import leer_escenario
 from metricas import reconstruir
+from test.ayudas import contactos_conocidos
 
 
 def especificacion():
+    escenario=leer_escenario('escenarios/minimos/propagacion_conocida.json')
+    escenario['propagacion'].update(contactos_conocidos(escenario))
     return dict(version=1,id='control',horizonte=4,semillas=[42],casos=[dict(
-        id='base',escenario=leer_escenario('escenarios/minimos/propagacion_conocida.json'),
+        id='base',escenario=escenario,
         parametros=dict(prob_infeccion=1, tiempo_t=2, defensa=dict(activo=False)))])
 
 

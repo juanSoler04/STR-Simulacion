@@ -9,7 +9,7 @@ MAX_DIRECCIONES = 4096
 def configuracion_predeterminada(escenario):
     # Ventana sintetica acotada, declarada sin consultar los hosts o sus estados.
     redes = {IPv4Network(p['interfaces'][0]['ip'], strict=False) for p in escenario['equipos']}
-    ventanas = [next(r.subnets(new_prefix=28)) if r.prefixlen < 28 else r for r in redes]
+    ventanas = list(redes)
     return dict(mecanismo='worm', servicio='smb', presupuesto_descubrimiento=3,
                 presupuesto_intentos=1, preferencia_local=0.8,
                 redes_descubrimiento=[str(r) for r in collapse_addresses(ventanas)],
@@ -67,7 +67,6 @@ class PropagacionVulnerabilidad:
     def __init__(self, modelo, config):
         self.modelo = modelo
         self.config = deepcopy(config)
-        self.inicial = {p['origen']: set(p['direcciones']) for p in config['conocimiento_inicial']}
         self.conocidos, self.consultados = {}, {}
         self.candidatos = frozenset(str(ip) for red in config['redes_descubrimiento']
                                    for ip in IPv4Network(red).hosts())
@@ -75,12 +74,13 @@ class PropagacionVulnerabilidad:
             self.reiniciar(origen)
 
     def reiniciar(self, origen):
-        # Cache declarada del host; no se hereda conocimiento del infectante.
-        self.conocidos[origen] = set(self.inicial.get(origen, ()))
+        # Solo dispone de su configuracion IP y gateway. Ningun endpoint conocido.
+        self.conocidos[origen] = set()
         self.consultados[origen] = set()
 
     def instantanea(self):
-        return {n: dict(conocidos=sorted(self.conocidos[n]), consultados=sorted(self.consultados[n]))
+        return {n: dict(puerta_enlace=self.modelo.equipos()[n].gateway,
+                        conocidos=sorted(self.conocidos[n]), consultados=sorted(self.consultados[n]))
                 for n in sorted(self.conocidos)}
 
     def hay_acciones(self, origen):
@@ -155,6 +155,8 @@ class PropagacionVulnerabilidad:
                     contexto='ataque', contacto_permitido=contacto['permitido'],
                     motivo_contacto=contacto['motivo'], motivo=motivo, elegible=elegible,
                     exito=exito, regla=contacto['regla'], ida=contacto['ida'], vuelta=contacto['vuelta']))
+                eventos[-1].update(actualizada=not foto[destino].vulnerable if contacto['permitido'] else None,
+                                   probabilidad_exito=modelo.prob_infeccion if elegible else 0)
             eventos.append(dict(tick=tick, tipo='presupuesto_propagacion', origen=origen,
                 descubrimientos=len(consultas), intentos=len(intentos),
                 limite_descubrimiento=config['presupuesto_descubrimiento'], limite_intentos=config['presupuesto_intentos']))

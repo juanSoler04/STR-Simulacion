@@ -17,6 +17,15 @@ class GUIIntegrationTests(unittest.TestCase):
         self.root = tk.Tk()
         self.root.withdraw()
         self.app = SimulacionGUI(self.root)
+        # Fixture pequeña para controles generales de widgets y temporizadores.
+        # La aplicación real inicia con el caso de 30 PCs, probado por separado.
+        self.app.caso_activo=None
+        self.app.variables['num_nodos'].set('5')
+        self.app.variables['tiempo_t'].set('3')
+        self.app.variables['prob_defensa_it'].set('0.2')
+        self.app.defensa_activa.set(True)
+        self.app.horizonte_fijo.set(False)
+        self.app.reset()
         self.root.update_idletasks()
 
     def tearDown(self):
@@ -79,17 +88,38 @@ class GUIIntegrationTests(unittest.TestCase):
             self.assertEqual(json.loads(rows[-1]['defensa_json']), app.model.historia[8]['defensa'])
             self.assertEqual(json.loads(rows[-1]['auditoria_defensa_json']), app.model.historia[8]['auditoria_defensa'])
 
-    def test_cargar_defensor_respeta_configuracion_de_escenario(self):
+    def test_cargar_escenario_no_reactiva_defensa_automatica(self):
         app = self.app
         app.escenario_path = 'escenarios/empresa_defensa.json'
         self.assertTrue(app.reset(usar_parametros_escenario=True))
         self.assertEqual(app.model.defensor.config['prioridad'], 'combinada')
-        self.assertEqual(app.variables['prob_defensa_it'].get(), '0.8')
-        self.assertTrue(app.model.defensor.config['limpiar'])
+        self.assertEqual(app.variables['prob_defensa_it'].get(), '0')
+        self.assertFalse(app.model.defensor.config['activo'])
+        self.assertFalse(app.model.defensor.config['limpiar'])
         app.variables['prob_defensa_it'].set('0')
         self.assertTrue(app.reset())
         self.assertEqual(app.model.defensor.config['prob_observacion'], 0)
         self.assertEqual(app.model.defensor.config['prioridad'], 'combinada')
+
+    def test_proporcion_desactualizadas_se_aplica_y_defensa_no_es_editable(self):
+        app=self.app;app.caso_variable.set('30pc-2redes')
+        self.assertTrue(app.cargar_experimento())
+        self.assertEqual(sum(p.actualizada for p in app.model.equipos().values()),8)
+        app.variables['proporcion_desactualizadas'].set('0')
+        self.assertTrue(app.reset())
+        self.assertEqual(sum(p.actualizada for p in app.model.equipos().values()),29)
+        self.assertEqual(app.table.item('pc02','values')[2],'Actualizada')
+        self.assertNotIn('defensor',app.textos)
+        with tempfile.TemporaryDirectory() as carpeta:
+            ruta=app.exportar_cientifico(carpeta)
+            resumen=cargar(ruta/'resumen.json')
+            self.assertEqual(resumen['actualizadas_iniciales'],29)
+            self.assertEqual(resumen['desactualizadas_iniciales'],1)
+        modelo=app.model
+        app.variables['proporcion_desactualizadas'].set('-1')
+        with patch('gui_ransomworm.messagebox.showerror'):
+            self.assertFalse(app.reset())
+        self.assertIs(app.model,modelo)
 
     def test_population_and_automatic_stop(self):
         app = self.app
@@ -112,12 +142,17 @@ class GUIIntegrationTests(unittest.TestCase):
         app = self.app
         app.variables['prob_defensa_it'].set('0')
         app.variables['prob_infeccion'].set('1')
-        app.variables['tiempo_t'].set('1')
+        app.variables['tiempo_t'].set('2')
         app.variables['latencia'].set('3')
         path = Path(__file__).resolve().parents[1] / 'escenarios/minimos/propagacion_conocida.json'
         with patch('gui_ransomworm.filedialog.askopenfilename', return_value=str(path)):
             app.cargar_escenario()
+        app.variables['presupuesto_descubrimiento'].set('254')
+        app.defensa_activa.set(False)
+        app.variables['prob_defensa_it'].set('0')
+        self.assertTrue(app.reset())
         app.toggle()
+        app.step()
         self.assertTrue(app.running)
         self.assertGreater(app.history[-1]['LATENTE'], 0)
         self.assertEqual(len(app.table['columns']), 7)
@@ -128,7 +163,7 @@ class GUIIntegrationTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / 'escenarios/minimos/propagacion_conocida.json'
         with patch('gui_ransomworm.filedialog.askopenfilename', return_value=str(path)):
             app.cargar_escenario()
-        self.assertEqual(app.model.propagador.config['presupuesto_descubrimiento'], 0)
+        self.assertEqual(app.model.propagador.config['presupuesto_descubrimiento'], 3)
         self.assertEqual(app.variables['presupuesto_intentos'].get(), '2')
         app.variables['presupuesto_intentos'].set('1')
         self.assertTrue(app.reset())
@@ -154,9 +189,9 @@ class GUIIntegrationTests(unittest.TestCase):
         error.assert_called_once()
         self.assertIs(app.model, anterior)
         self.assertEqual(app.escenario_path, str(path))
-        app.usar_demo()
+        app.cargar_experimento()
         self.assertIsNone(app.escenario_path)
-        self.assertIn('computadora1', app.model.equipos())
+        self.assertIn('pc01', app.model.equipos())
 
     def test_perfil_se_aplica_al_reiniciar_y_conserva_acceso_servidor(self):
         app = self.app
@@ -177,7 +212,7 @@ class GUIIntegrationTests(unittest.TestCase):
 
     def test_catalogo_exporta_artefactos_identicos_a_cli(self):
         app=self.app
-        app.caso_variable.set('E7-PC-S1');app.variables['seed'].set('10000');app.horizonte_variable.set('8')
+        app.caso_variable.set('30pc-4redes');app.variables['seed'].set('10000');app.horizonte_variable.set('8')
         self.assertTrue(app.cargar_experimento())
         for _ in range(8):app.step()
         self.assertEqual(app.tick,8)
@@ -185,17 +220,20 @@ class GUIIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as carpeta:
             gui=app.exportar_cientifico(carpeta)
             cli=Path(carpeta)/'cli'
-            resultado=ejecutar_intento(cli,app.casos['E7-PC-S1'],10000,8,'cli-id','campana')
+            resultado=ejecutar_intento(cli,app.casos['30pc-4redes'],10000,8,'cli-id','campana')
             self.assertEqual(resultado['estado'],'completa')
             self.assertTrue(verificar_completa(gui))
             for nombre in ['configuracion.json','estados.json','serie.json','serie.csv','resumen.json','pendientes.json','eventos.jsonl']:
                 self.assertEqual((gui/nombre).read_bytes(),(cli/nombre).read_bytes(),nombre)
-        self.assertTrue(app.switches_activos.get())
-        self.assertIn('Observaciones del defensor',app.textos['defensor'].get('1.0','end'))
+        self.assertFalse(app.switches_activos.get())
+        self.assertNotIn('defensor',app.textos)
+        self.assertIn('Sin defensa automática',app.defense_status.get())
 
     def test_horizonte_fijo_no_se_detiene_por_extincion_ni_se_sobrepasa(self):
-        app=self.app;app.caso_variable.set('control-sin-infeccion');app.horizonte_variable.set('6')
-        self.assertTrue(app.cargar_experimento());app.completar()
+        app=self.app;app.caso_variable.set('30pc-1redes');app.horizonte_variable.set('6')
+        self.assertTrue(app.cargar_experimento())
+        app.model.programar(1,'limpiar','pc01')
+        app.completar()
         self.assertTrue(app.running)
         for _ in range(20):
             self.root.update()
@@ -203,10 +241,10 @@ class GUIIntegrationTests(unittest.TestCase):
         self.assertFalse(app.running);self.assertIsNone(app.pending)
         self.assertEqual(app.tick,6);self.assertEqual(len(app.history),7)
         app.step();app.toggle();self.assertEqual(app.tick,6)
-        self.assertEqual(app.model.actividad.generadas,168)
+        self.assertEqual(app.model.actividad.generadas,180)
 
     def test_reiniciar_catalogo_conserva_tratamiento_y_validacion_atomica(self):
-        app=self.app;app.caso_variable.set('E1-criticidad-75')
+        app=self.app;app.caso_variable.set('30pc-2redes')
         app.horizonte_variable.set('6')
         self.assertTrue(app.cargar_experimento())
         inicial=app.model.historia[0]
@@ -235,8 +273,27 @@ class GUIIntegrationTests(unittest.TestCase):
         self.assertEqual(app.result_table.get_children(),filas)
         app.seleccionar_nodo('computadora1')
         detalle=app.textos['equipo'].get('1.0','end')
-        self.assertIn('estado_real',detalle);self.assertIn('contactos_observados',detalle)
+        self.assertIn('estado_real',detalle);self.assertIn('actualizada',detalle)
         self.assertIn('conocimiento_del_host',detalle)
+
+    def test_comparar_velocidad_exportada_y_rechazar_horizonte_distinto(self):
+        app=self.app
+        app.step()
+        with tempfile.TemporaryDirectory() as carpeta:
+            ruta=app.exportar_cientifico(carpeta)
+            with patch('gui_paneles.filedialog.askdirectory',return_value=str(ruta)):
+                app.agregar_curva()
+            self.assertEqual(len(app.curvas_velocidad),1)
+            self.assertTrue(app.canvas_velocidad.find_all())
+            app.step()
+            otra=app.exportar_cientifico(carpeta)
+            with patch('gui_paneles.filedialog.askdirectory',return_value=str(otra)),patch('gui_paneles.messagebox.showerror') as error:
+                app.agregar_curva()
+            error.assert_called_once()
+            self.assertEqual(len(app.curvas_velocidad),1)
+            app.limpiar_curvas()
+            self.assertFalse(app.curvas_velocidad)
+            self.assertFalse(app.tabla_velocidad.get_children())
 
     def test_demo_exportada_materializa_vulnerabilidades_y_se_reproduce(self):
         app=self.app;app.variables['num_nodos'].set('10');app.variables['prob_vulnerabilidad'].set('1')

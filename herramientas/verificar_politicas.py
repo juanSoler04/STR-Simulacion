@@ -30,9 +30,11 @@ def main():
             consultas=[asdict(m.consultar_contacto(*c)) for c in consultas]))
     m = RedSimpleMVP(escenario=RAIZ / 'escenarios/minimos/servicios_smb.json',
                      prob_infeccion=1, prob_defensa_it=0,
-                     propagacion=dict(presupuesto_descubrimiento=0, presupuesto_intentos=2,
-                         conocimiento_inicial=[dict(origen='computadora1', direcciones=['192.168.1.3', '192.168.1.4'])]))
+                     propagacion=dict(presupuesto_descubrimiento=2, presupuesto_intentos=2,
+                         redes_descubrimiento=['192.168.1.3/32','192.168.1.4/32'],conocimiento_inicial=[]))
     solicitud = asdict(m.evaluar_solicitud('computadora1', 'computadora3', 'smb'))
+    m.step()
+    assert m.equipos()['computadora3'].infeccion == 'LIMPIO'
     m.step()
     assert m.equipos()['computadora2'].infeccion == 'LIMPIO'
     assert m.equipos()['computadora3'].infeccion == 'LATENTE'

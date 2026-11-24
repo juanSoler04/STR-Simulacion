@@ -45,6 +45,8 @@ class EscenariosTests(unittest.TestCase):
             self.assertEqual(resultado.ida, ruta)
             self.assertEqual(resultado.vuelta, tuple(reversed(ruta)))
             m.step()
+            self.assertEqual(m.equipos()['pc-b'].infeccion, 'LIMPIO')
+            m.step()
             self.assertEqual(m.equipos()['pc-b'].infeccion, 'LATENTE')
 
     def test_camino_fisico_no_autoriza_cruzar_vlan(self):

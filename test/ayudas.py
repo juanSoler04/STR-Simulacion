@@ -1,12 +1,11 @@
-"""Caches declaradas solo para aislar pruebas de estados, red y politica."""
+"""Rangos acotados para probar descubrimiento determinista sin precargar PCs."""
 from escenarios_red import leer_escenario
 
 
 def contactos_conocidos(escenario):
-    """Conocimiento completo EXPLICITO en pruebas; nunca usado por el motor."""
+    """Escanear todos los endpoints en un tick; el contagio requiere otro tick."""
     config = leer_escenario(escenario)
     pcs = config['equipos']
-    return dict(presupuesto_descubrimiento=0, presupuesto_intentos=len(pcs) - 1,
-                conocimiento_inicial=[dict(origen=p['id'], direcciones=sorted({
-                    otro['interfaces'][0]['ip'].split('/')[0] for otro in pcs
-                    if otro['interfaces'][0]['ip'] != p['interfaces'][0]['ip']})) for p in pcs])
+    return dict(presupuesto_descubrimiento=len(pcs), presupuesto_intentos=len(pcs) - 1,
+                redes_descubrimiento=[ip+'/32' for ip in sorted({
+                    p['interfaces'][0]['ip'].split('/')[0] for p in pcs})], conocimiento_inicial=[])

@@ -25,6 +25,11 @@ class ComputadoraAgent(mesa.Agent):
         self.tiempo_t = 3
 
     @property
+    def actualizada(self):
+        """Actualizada respecto de la falla que explota este worm."""
+        return not self.vulnerabilidades.get('worm',False)
+
+    @property
     def infection_timer(self):
         if self.comprometido_en is None:
             return 0

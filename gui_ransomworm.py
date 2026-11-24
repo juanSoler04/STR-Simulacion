@@ -13,7 +13,7 @@ from mvp_ransomworm import RedSimpleMVP
 from politicas_red import PERFILES
 from escenarios_red import leer_escenario
 from gui_paneles import PanelesGUI
-from diseno_experimental import catalogo
+from escenarios_comparacion import casos_30_pc
 from experimentos import materializar
 
 
@@ -22,6 +22,7 @@ COLORES = {
     "CUARENTENA": "#5689df", "BLOQUEADO": "#8e6bbd",
     "LATENTE": "#c084fc", "ELIMINADO": "#64748b",
 }
+ETIQUETAS_ESTADO={'SANO':'ACTUALIZADO','VULNERABLE':'DESACTUALIZADO'}
 
 
 class SimulacionGUI(PanelesGUI):
@@ -40,7 +41,7 @@ class SimulacionGUI(PanelesGUI):
         self.history = []
         self.variables = {}
         self.caso_activo=None
-        self.caso_variable=tk.StringVar(value='E0-ad')
+        self.caso_variable=tk.StringVar(value='30pc-1redes')
         self.horizonte_variable=tk.StringVar(value='400')
         self.horizonte_fijo=tk.BooleanVar(value=False)
         self.propaga_cifrado=tk.BooleanVar(value=False)
@@ -59,7 +60,7 @@ class SimulacionGUI(PanelesGUI):
         frame = ttk.Frame(root, padding=18)
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, text="Propagación de RansomWORM", font=("Segoe UI", 21, "bold")).pack(anchor="w")
-        ttk.Label(frame, text="Motor v9 · Escenarios E0–E5 / E7 / E8 · Un tick es un ciclo abstracto · IA adaptativa pendiente").pack(anchor="w", pady=(2, 14))
+        ttk.Label(frame, text="30 PCs · Una, dos o cuatro redes · Descubrimiento obligatorio · Tiempo en ticks").pack(anchor="w", pady=(2, 14))
         body = ttk.Frame(frame)
         body.pack(fill="both", expand=True)
         sidebar_container = ttk.Frame(body)
@@ -76,17 +77,18 @@ class SimulacionGUI(PanelesGUI):
         self.sidebar_canvas.bind('<Configure>', lambda event: self.sidebar_canvas.itemconfigure(sidebar_window, width=event.width))
         settings = ttk.LabelFrame(sidebar, text="Configuración inicial", padding=12)
         settings.pack(fill="x")
-        ttk.Label(settings,text='Experimentos del paso 9').pack(anchor='w')
-        self.casos={c['id']:c for c in catalogo(400)[0]}
+        ttk.Label(settings,text='Escenarios de 30 PCs').pack(anchor='w')
+        self.casos={c['id']:c for c in casos_30_pc(400)}
         ttk.Combobox(settings,textvariable=self.caso_variable,values=tuple(self.casos),state='readonly').pack(fill='x')
         ttk.Button(settings,text='Cargar experimento',command=self.cargar_experimento).pack(fill='x',pady=4)
-        self.origen_variable=tk.StringVar(value='Red didáctica')
+        self.origen_variable=tk.StringVar(value='30 PCs en una red')
         ttk.Label(settings,textvariable=self.origen_variable,wraplength=225).pack(anchor='w')
         for key, label, default in [
-            ("num_nodos", "Equipos de la red didáctica (2–100)", "5"),
+            ("num_nodos", "Cantidad de PCs del escenario", "30"),
             ("seed", "Semilla aleatoria", "42"),
             ("prob_vulnerabilidad", "Vulnerabilidad inicial del resto (0–1)", "0.40"),
-            ("prob_infeccion", "Probabilidad de infección (0–1)", "0.60"),
+            ("proporcion_desactualizadas", "Desactualizadas entre otras PCs (0–1)", "0.70"),
+            ("prob_infeccion", "Infección por intento en PC desactualizada", "0.60"),
             ("prob_defensa_it", "Observación de contactos (0–1)", "0.20"),
             ("tiempo_t", "Ciclos hasta el bloqueo", "3"),
             ("latencia", "Ticks de latencia", "1"),
@@ -100,23 +102,18 @@ class SimulacionGUI(PanelesGUI):
             ("umbral", "Umbral de detección", "1"),
             ("parcheo_inicial", "Parcheo preventivo (0–1)", "0"),
         ]:
-            ttk.Label(settings, text=label).pack(anchor="w", pady=(5, 2))
             var = tk.StringVar(value=default)
             self.variables[key] = var
-            ttk.Entry(settings, textvariable=var, width=30).pack(fill="x")
-        ttk.Checkbutton(settings,text='Respuesta defensiva activa',variable=self.defensa_activa).pack(anchor='w')
-        ttk.Checkbutton(settings,text='Corte de switches S1',variable=self.switches_activos).pack(anchor='w')
+            if key in {'prob_vulnerabilidad','prob_defensa_it','capacidad','demora','duracion','cobertura','umbral','parcheo_inicial'}:
+                continue
+            ttk.Label(settings, text=label).pack(anchor="w", pady=(5, 2))
+            ttk.Entry(settings, textvariable=var, width=30,state='readonly' if key=='num_nodos' else 'normal').pack(fill="x")
         ttk.Checkbutton(settings,text='Cifrado continúa propagando',variable=self.propaga_cifrado).pack(anchor='w')
-        ttk.Combobox(settings,textvariable=self.prioridad_variable,values=('fifo','criticidad','conectividad','combinada'),state='readonly').pack(fill='x')
         ttk.Label(settings,text='Horizonte (1–10000 ticks)').pack(anchor='w')
         ttk.Entry(settings,textvariable=self.horizonte_variable).pack(fill='x')
         ttk.Checkbutton(settings,text='Conservar horizonte aunque se extinga',variable=self.horizonte_fijo).pack(anchor='w')
         ttk.Button(settings, text="Aplicar y reiniciar", command=self.reset).pack(fill="x", pady=(14, 2))
         ttk.Button(settings, text="Abrir escenario JSON", command=self.cargar_escenario).pack(fill="x", pady=2)
-        ttk.Button(settings, text="Usar red didáctica", command=self.usar_demo).pack(fill="x", pady=2)
-        ttk.Label(settings, text='Política de contactos al reiniciar').pack(anchor='w', pady=(6, 0))
-        ttk.Combobox(settings, textvariable=self.perfil_variable,
-                     values=('escenario', *PERFILES), state='readonly').pack(fill='x')
         ttk.Label(settings, text="Reiniciar borra el historial actual.", wraplength=220).pack(anchor="w")
         controls = ttk.LabelFrame(sidebar_container, text="Simulación", padding=12)
         controls.pack(fill="x", pady=12)
@@ -130,7 +127,7 @@ class SimulacionGUI(PanelesGUI):
         ttk.Scale(controls, from_=100, to=1500, variable=self.speed).pack(fill="x")
         ttk.Button(controls, text="Exportar historial CSV", command=self.export).pack(fill="x", pady=(8, 0))
         ttk.Button(controls,text='Exportar corrida científica',command=self.exportar_cientifico).pack(fill='x',pady=4)
-        ttk.Label(sidebar, text="Red didáctica: computadora1 propagando; computadora2 y 3 vulnerables. El resto sortea vulnerabilidad solo al inicio.\n\nEn JSON se usan sus equipos y estados iniciales. La configuración se aplica al reiniciar.", wraplength=235).pack(anchor="w")
+        ttk.Label(sidebar, text="pc01 inicia infectada y desactualizada. Las PCs actualizadas tienen la falla parcheada. No hay antivirus ni respuesta automática. Los cambios se aplican al reiniciar.", wraplength=235).pack(anchor="w")
 
         right = ttk.Frame(body)
         right.pack(side="left", fill="both", expand=True)
@@ -140,7 +137,7 @@ class SimulacionGUI(PanelesGUI):
         legend = ttk.Frame(right)
         legend.pack(fill="x", pady=6)
         for i,(state,color) in enumerate(COLORES.items()):
-            tk.Label(legend,text='● '+state.title(),fg=color).grid(row=i//4,column=i%4,sticky='w',padx=8)
+            tk.Label(legend,text='● '+ETIQUETAS_ESTADO.get(state,state).title(),fg=color).grid(row=i//4,column=i%4,sticky='w',padx=8)
         network_frame=ttk.Frame(right);network_frame.pack(fill='both',expand=True)
         self.network = tk.Canvas(network_frame, background="#f3f6fa", highlightthickness=0, height=310)
         network_scroll=ttk.Scrollbar(network_frame,orient='vertical',command=self.network.yview)
@@ -155,7 +152,7 @@ class SimulacionGUI(PanelesGUI):
         self.chart.pack(fill="x")
         self.chart.bind("<Configure>", lambda event: self.draw_chart())
         self.table = ttk.Treeview(right, columns=("pc", "infection", "vulnerable", "isolated", "available", "encrypted", "timer"), show="headings", height=5)
-        for column, title in [("pc", "Equipo"), ("infection", "Infección"), ("vulnerable", "Vulnerable"), ("isolated", "Aislado"), ("available", "Disponible"), ("encrypted", "Cifrado"), ("timer", "Ticks desde compromiso")]:
+        for column, title in [("pc", "Equipo"), ("infection", "Infección"), ("vulnerable", "Actualización"), ("isolated", "Aislado"), ("available", "Disponible"), ("encrypted", "Cifrado"), ("timer", "Ticks desde compromiso")]:
             self.table.heading(column, text=title)
             self.table.column(column, width=105, minwidth=65, anchor="center")
         table_frame = ttk.Frame(right)
@@ -167,7 +164,7 @@ class SimulacionGUI(PanelesGUI):
         self.table.bind('<<TreeviewSelect>>',lambda event:self.seleccionar_tabla())
         ttk.Label(frame,textvariable=self.status,wraplength=1100).pack(anchor='w',pady=(10,0))
         self.root.bind('<MouseWheel>',self.scroll_configuracion,add='+')
-        self.reset()
+        self.cargar_experimento()
 
     def scroll_configuracion(self,event):
         widget=self.root.winfo_containing(event.x_root,event.y_root)
@@ -195,6 +192,8 @@ class SimulacionGUI(PanelesGUI):
                 declarados = leer_escenario(escenario)['propagacion']
                 parametros_propagacion = {k: declarados[k] for k in parametros_propagacion}
             else:
+                if parametros_propagacion['presupuesto_descubrimiento'] < 1:
+                    raise ValueError('El descubrimiento es obligatorio: consultas por origen/tick debe ser al menos 1.')
                 if defensa is None:
                     from topologia import escenario_sencillo
                     defensa=leer_escenario(escenario_sencillo(config['num_nodos']))['defensa']
@@ -203,7 +202,8 @@ class SimulacionGUI(PanelesGUI):
                     capacidad=edicion['capacidad'],cobertura=edicion['cobertura'],umbral=edicion['umbral'],
                     parcheo_inicial=edicion['parcheo_inicial'],horizonte=horizonte)
                 for intervencion in defensa['intervenciones']:
-                    intervencion.update(demora=edicion['demora'],duracion=edicion['duracion'])
+                    if intervencion['tipo']==defensa['respuesta']:
+                        intervencion.update(demora=edicion['demora'],duracion=edicion['duracion'])
             config['propaga_cifrado']=self.propaga_cifrado.get()
             model = RedSimpleMVP(**config, escenario=escenario,
                                  perfil=None if perfil == 'escenario' else perfil,
@@ -217,6 +217,7 @@ class SimulacionGUI(PanelesGUI):
         self.horizonte=horizonte
         self.layout_cache=None
         self.config = config
+        parametros_propagacion={k:model.propagador.config[k] for k in parametros_propagacion}
         self.config.update(parametros_propagacion)
         self.variables['prob_defensa_it'].set(str(model.defensor.config['prob_observacion']))
         for clave, valor in parametros_propagacion.items():
@@ -245,6 +246,7 @@ class SimulacionGUI(PanelesGUI):
     def configuracion_actual(self):
         m=self.model;d=m.defensor.config
         self.config.update(seed=m.semilla,num_nodos=m.num_nodos,prob_vulnerabilidad=m.prob_vulnerabilidad,
+            proporcion_desactualizadas=m.proporcion_desactualizadas,
             prob_infeccion=m.prob_infeccion,prob_defensa_it=d['prob_observacion'],
             tiempo_t=next(iter(m.equipos().values())).tiempo_t,latencia=m.latencia,
             propaga_cifrado=m.propaga_cifrado,horizonte=self.horizonte,
@@ -254,7 +256,7 @@ class SimulacionGUI(PanelesGUI):
         try:
             seed=int(self.variables['seed'].get());horizonte=int(self.horizonte_variable.get())
             if not 1<=horizonte<=10000:raise ValueError('Horizonte inválido.')
-            casos={c['id']:c for c in catalogo(horizonte)[0]}
+            casos={c['id']:c for c in casos_30_pc(horizonte)}
             caso=deepcopy(casos[self.caso_variable.get()])
             # La misma materialización que la CLI; sin caché de red en la GUI.
             model,_=materializar(caso,seed,horizonte,optimizar_red=False)
@@ -264,14 +266,14 @@ class SimulacionGUI(PanelesGUI):
         self.horizonte=horizonte;self.horizonte_fijo.set(True);self.layout_cache=None
         self.perfil_variable.set('escenario')
         self.config=dict(seed=seed,num_nodos=model.num_nodos,escenario=caso['id'],perfil=model.politica['nombre'])
-        for k in ['prob_vulnerabilidad','prob_infeccion','latencia']:self.variables[k].set(str(getattr(model,k)))
+        for k in ['prob_vulnerabilidad','prob_infeccion','latencia','proporcion_desactualizadas']:self.variables[k].set(str(getattr(model,k)))
         self.variables['num_nodos'].set(str(model.num_nodos));self.variables['tiempo_t'].set(str(next(iter(model.equipos().values())).tiempo_t))
         self.variables['prob_defensa_it'].set(str(model.defensor.config['prob_observacion']))
         for k in ['presupuesto_descubrimiento','presupuesto_intentos','preferencia_local']:self.variables[k].set(str(model.propagador.config[k]))
         self.propaga_cifrado.set(model.propaga_cifrado);self.sincronizar_defensa()
         self.configuracion_actual()
         self.tick=0;self.history=[];self.record();self.actualizar_paneles(reinicio=True)
-        self.origen_variable.set(f"Paso 9: {caso['id']} · semilla {seed}")
+        self.origen_variable.set(f"{caso['id']} · semilla {seed}")
         self.status.set(f"Experimento {caso['id']} cargado. Horizonte fijo: {horizonte} ticks.")
         return True
 
@@ -284,14 +286,6 @@ class SimulacionGUI(PanelesGUI):
             if not self.reset(usar_parametros_escenario=True):
                 self.escenario_path = anterior
                 self.caso_activo=caso
-
-    def usar_demo(self):
-        anterior,caso = self.escenario_path,self.caso_activo
-        self.escenario_path = None
-        self.caso_activo=None
-        if not self.reset():
-            self.escenario_path = anterior
-            self.caso_activo=caso
 
     def pause(self):
         self.running = False
@@ -364,12 +358,11 @@ class SimulacionGUI(PanelesGUI):
             fraccion_trabajo=trabajo['solicitudes_completadas']/trabajo['solicitudes_generadas'] if trabajo['solicitudes_generadas'] else 1.,
             fraccion_disponible=sum(p.disponible and not p.aislado and not p.cifrado for p in pcs)/len(pcs)))
         d = self.model.defensor
-        self.defense_status.set(f"Defensor: {d.config['prioridad']} · Cola {len(d.cola)} · "
-                                f"Alertas {len(d.alertas)} · Capacidad {d.config['capacidad']}/tick")
+        self.defense_status.set(f"{sum(not p.actualizada for p in pcs)} desactualizadas · {sum(p.actualizada for p in pcs)} actualizadas · Sin defensa automática")
         self.counter.set(f"Tick {self.tick}/{self.horizonte} · Trabajo {trabajo['solicitudes_completadas']}/{trabajo['solicitudes_generadas']} · {self.model.num_nodos} equipos · {sum(a.tiene_infeccion for a in self.model.agents)} con infección · {sum(a.cifrado for a in self.model.agents)} cifrados")
         self.table.delete(*self.table.get_children())
         for agent in sorted(self.model.agents, key=lambda a: a.pos):
-            self.table.insert("", "end",iid=agent.pos,values=(agent.pos, agent.infeccion, agent.vulnerabilidades['worm'], agent.aislado, agent.disponible, agent.cifrado, agent.infection_timer))
+            self.table.insert("", "end",iid=agent.pos,values=(agent.pos, agent.infeccion, 'Actualizada' if agent.actualizada else 'Desactualizada', agent.aislado, agent.disponible, agent.cifrado, agent.infection_timer))
         self.draw_network()
         self.draw_chart()
         self.actualizar_paneles()
