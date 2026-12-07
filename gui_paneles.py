@@ -20,6 +20,11 @@ class PanelesGUI:
         self.textos={}
         for nombre,titulo in [('equipo','Equipo'),('defensor','Defensa'),('reglas','Reglas')]:
             frame=ttk.Frame(self.tabs,padding=8);self.tabs.add(frame,text=titulo)
+            if nombre == 'equipo':
+                controles = ttk.Frame(frame)
+                controles.pack(fill='x', pady=5)
+                ttk.Button(controles, text='Actualizar SO ahora', command=self.actualizar_so_seleccionado).pack(side='left')
+                ttk.Button(controles, text='Activar / desactivar actualizacion automatica', command=self.alternar_actualizacion_so).pack(side='left', padx=5)
             texto=tk.Text(frame,wrap='word',font=('Consolas',10))
             scroll=ttk.Scrollbar(frame,command=texto.yview)
             scroll.pack(side='right',fill='y');texto.pack(fill='both',expand=True)
@@ -67,6 +72,22 @@ class PanelesGUI:
         self.actualizar_equipo()
         self.tabs.select(self.textos['equipo'].master)
 
+    def actualizar_so_seleccionado(self):
+        nombre = getattr(self, 'nodo_seleccionado', None)
+        if nombre in self.model.equipos():
+            self.model.programar(self.model.tick + 1, 'actualizar', nombre)
+            self.status.set(f'Actualizacion de {nombre} programada para el proximo tick.')
+
+    def alternar_actualizacion_so(self):
+        nombre = getattr(self, 'nodo_seleccionado', None)
+        if nombre in self.model.equipos():
+            valor = self.model.equipos()[nombre].actualizacion_automatica
+            for evento in self.model.programados:
+                if evento['equipo'] == nombre and evento['accion'] == 'actualizacion_automatica':
+                    valor = evento['valor']
+            self.model.programar(self.model.tick + 1, 'actualizacion_automatica', nombre, not valor)
+            self.status.set(f'Actualizacion automatica de {nombre}: {not valor}, desde el proximo tick.')
+
     def actualizar_equipo(self):
         nombre=getattr(self,'nodo_seleccionado',None)
         if nombre not in self.model.G:
@@ -74,6 +95,8 @@ class PanelesGUI:
         p=self.model.equipos().get(nombre)
         if p:
             datos=dict(equipo=nombre,departamento=p.departamento,vlan=p.vlan,rol=p.rol,ip=p.ip,
+                version_so=p.version_so, actualizacion_automatica=p.actualizacion_automatica,
+                catalogo_so=self.model.historia[-1]["sistemas_operativos"],
                 servicios=sorted(p.servicios),estado_real=self.model.historia[-1]['equipos'][nombre],
                 conocimiento_del_host=self.model.propagador.instantanea()[nombre],
                 cubierto_por_detector=nombre in self.model.defensor.cubiertos,

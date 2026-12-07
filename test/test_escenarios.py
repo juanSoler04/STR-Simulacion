@@ -176,7 +176,9 @@ class EscenariosTests(unittest.TestCase):
         for m in modelos:
             for _ in range(10):
                 m.step()
-            self.assertEqual(m.historia[0]['equipos'], referencia['historia'][0]['equipos'])
+            self.assertEqual({n: {k: e[k] for k in referencia['historia'][0]['equipos'][n]}
+                              for n, e in m.historia[0]['equipos'].items()},
+                             referencia['historia'][0]['equipos'])
             self.assertEqual({p.ip for p in m.agents}, {f'192.168.1.{i}' for i in range(2, 7)})
         self.assertEqual(modelos[0].historia, modelos[1].historia)
         self.assertEqual(modelos[0].eventos, modelos[1].eventos)

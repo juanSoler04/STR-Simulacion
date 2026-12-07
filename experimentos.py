@@ -22,7 +22,8 @@ PROCESOS = ['inicializacion','contacto','descubrimiento_local','descubrimiento_d
             'seleccion_local','seleccion_destino','cobertura_detector','orden_parcheo',
             'observacion_detector','ruido_detector']
 PARAMETROS = dict(prob_vulnerabilidad=.4, prob_infeccion=.6, tiempo_t=3,
-                  latencia=1, propaga_cifrado=False)
+                  latencia=1, propaga_cifrado=False, prob_vulnerabilidad_so=.02,
+                  prob_actualizacion=.5, proporcion_actualizacion_automatica=.5)
 PERMITIDOS = set(PARAMETROS) | {'perfil','defensa','propagacion','prob_defensa_it'}
 
 
@@ -124,7 +125,8 @@ def materializar(caso, semilla, horizonte, optimizar_red=True):
 
 def configuracion_efectiva(m, horizonte, modo='declarado', semilla_paciente=None):
     return dict(escenario=deepcopy(m.G.graph['escenario']), parametros={k:getattr(m,k)
-        for k in ['prob_vulnerabilidad','prob_infeccion','latencia','propaga_cifrado']},
+        for k in ['prob_vulnerabilidad','prob_infeccion','latencia','propaga_cifrado',
+                  'prob_vulnerabilidad_so','prob_actualizacion','proporcion_actualizacion_automatica']},
         tiempo_t={n:pc.tiempo_t for n,pc in m.equipos().items()}, horizonte=horizonte,
         semilla=m.semilla, paciente_cero=dict(modo=modo,
             semilla=semilla_paciente,

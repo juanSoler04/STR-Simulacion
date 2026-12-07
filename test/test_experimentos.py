@@ -117,7 +117,9 @@ class ExperimentosTests(unittest.TestCase):
             with self.assertRaises(ValueError): self.ejecutar(spec)
 
     def test_reconstruccion_independiente_y_eventos_faltantes(self):
-        c=especificacion()['casos'][0]; m,ef=materializar(c,42,4)
+        c=especificacion()['casos'][0]
+        c.setdefault('parametros', {}).update(proporcion_actualizacion_automatica=0, prob_vulnerabilidad_so=0)
+        m,ef=materializar(c,42,4)
         m.programar(3,'limpiar','computadora1'); m.programar(3,'restaurar','computadora1')
         for _ in range(4): m.step()
         serie,resumen=reconstruir(ef['escenario'],m.historia,m.eventos)

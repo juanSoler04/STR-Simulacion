@@ -19,7 +19,8 @@ def escenario():
 class ActividadTests(unittest.TestCase):
     def modelo(self, c=None):
         return RedSimpleMVP(escenario=c or escenario(), prob_infeccion=0,
-                            prob_defensa_it=0, tiempo_t=1)
+                            prob_defensa_it=0, prob_vulnerabilidad_so=0,
+                            proporcion_actualizacion_automatica=0, tiempo_t=1)
 
     def test_corte_reduce_trabajo_sin_reducir_generacion(self):
         a, b = self.modelo(), self.modelo()

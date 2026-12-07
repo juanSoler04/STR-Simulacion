@@ -50,7 +50,7 @@ class AnalisisTests(unittest.TestCase):
 
     def test_si_dos_hosts_extremos(self):
         for p in [0,1]:
-            m=RedSimpleMVP(num_nodos=2,prob_infeccion=p,tiempo_t=100,prob_defensa_it=0,
+            m=RedSimpleMVP(num_nodos=2,proporcion_actualizacion_automatica=0,prob_vulnerabilidad_so=0,prob_infeccion=p,tiempo_t=100,prob_defensa_it=0,
                 propagacion=dict(presupuesto_descubrimiento=0,presupuesto_intentos=1,
                     conocimiento_inicial=[dict(origen='computadora1',direcciones=['192.168.1.3'])]))
             for _ in range(5):m.step()

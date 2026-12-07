@@ -19,7 +19,8 @@ class PropagacionTests(unittest.TestCase):
 
     def modelo(self, config=None, **cambios):
         parametros = dict(escenario=config or self.config(), prob_infeccion=1,
-                          prob_defensa_it=0, tiempo_t=20)
+                          prob_defensa_it=0, prob_vulnerabilidad_so=0,
+                      proporcion_actualizacion_automatica=0, tiempo_t=20)
         parametros.update(cambios)
         return RedSimpleMVP(**parametros)
 

@@ -67,7 +67,7 @@ class DefensorAgent:
     def _parchear(self, tick, cobertura, campana):
         elegidos = self.orden_parcheo[:ceil(cobertura * len(self.orden_parcheo))]
         for n in elegidos:
-            self.modelo.equipos()[n].vulnerabilidades['worm'] = False
+            self.modelo.actualizar_so(n, tick)
         self.modelo.eventos.append(dict(tick=tick, tipo='campana_parcheo', campana=campana,
             cobertura=cobertura, elegibles=len(self.orden_parcheo), equipos=list(elegidos),
             cobertura_realizada=len(elegidos)/len(self.orden_parcheo) if self.orden_parcheo else None))

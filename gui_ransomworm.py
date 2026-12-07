@@ -59,7 +59,7 @@ class SimulacionGUI(PanelesGUI):
         frame = ttk.Frame(root, padding=18)
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, text="Propagación de RansomWORM", font=("Segoe UI", 21, "bold")).pack(anchor="w")
-        ttk.Label(frame, text="Motor v9 · Escenarios E0–E5 / E7 / E8 · Un tick es un ciclo abstracto · IA adaptativa pendiente").pack(anchor="w", pady=(2, 14))
+        ttk.Label(frame, text="Motor v10 · Escenarios E0–E5 / E7 / E8 · Un tick es un ciclo abstracto · IA adaptativa pendiente").pack(anchor="w", pady=(2, 14))
         body = ttk.Frame(frame)
         body.pack(fill="both", expand=True)
         sidebar_container = ttk.Frame(body)
@@ -86,6 +86,9 @@ class SimulacionGUI(PanelesGUI):
             ("num_nodos", "Equipos de la red didáctica (2–100)", "5"),
             ("seed", "Semilla aleatoria", "42"),
             ("prob_vulnerabilidad", "Vulnerabilidad inicial del resto (0–1)", "0.40"),
+            ("prob_vulnerabilidad_so", "Vulnerabilidad del SO por tick (0-1)", "0.02"),
+            ("prob_actualizacion", "Actualizar por tick (0-1)", "0.5"),
+            ("proporcion_actualizacion_automatica", "PCs con actualizacion automatica (0-1)", "0.5"),
             ("prob_infeccion", "Probabilidad de infección (0–1)", "0.60"),
             ("prob_defensa_it", "Observación de contactos (0–1)", "0.20"),
             ("tiempo_t", "Ciclos hasta el bloqueo", "3"),
@@ -130,7 +133,7 @@ class SimulacionGUI(PanelesGUI):
         ttk.Scale(controls, from_=100, to=1500, variable=self.speed).pack(fill="x")
         ttk.Button(controls, text="Exportar historial CSV", command=self.export).pack(fill="x", pady=(8, 0))
         ttk.Button(controls,text='Exportar corrida científica',command=self.exportar_cientifico).pack(fill='x',pady=4)
-        ttk.Label(sidebar, text="Red didáctica: computadora1 propagando; computadora2 y 3 vulnerables. El resto sortea vulnerabilidad solo al inicio.\n\nEn JSON se usan sus equipos y estados iniciales. La configuración se aplica al reiniciar.", wraplength=235).pack(anchor="w")
+        ttk.Label(sidebar, text="Red didáctica: computadora1 propagando; computadora2 y 3 vulnerables. El resto sortea su version inicial. Las versiones comparten vulnerabilidad. Una nueva version segura sale entre 1 y 5 ticks despues de vulnerarse la ultima.\n\nEn JSON se usan sus equipos y estados iniciales. La configuración se aplica al reiniciar.", wraplength=235).pack(anchor="w")
 
         right = ttk.Frame(body)
         right.pack(side="left", fill="both", expand=True)
@@ -154,8 +157,8 @@ class SimulacionGUI(PanelesGUI):
         chart_selector.pack(fill='x');chart_selector.bind('<<ComboboxSelected>>',lambda e:self.draw_chart())
         self.chart.pack(fill="x")
         self.chart.bind("<Configure>", lambda event: self.draw_chart())
-        self.table = ttk.Treeview(right, columns=("pc", "infection", "vulnerable", "isolated", "available", "encrypted", "timer"), show="headings", height=5)
-        for column, title in [("pc", "Equipo"), ("infection", "Infección"), ("vulnerable", "Vulnerable"), ("isolated", "Aislado"), ("available", "Disponible"), ("encrypted", "Cifrado"), ("timer", "Ticks desde compromiso")]:
+        self.table = ttk.Treeview(right, columns=("pc", "version_so", "auto", "infection", "vulnerable", "isolated", "available", "encrypted", "timer"), show="headings", height=5)
+        for column, title in [("pc", "Equipo"), ("version_so", "Version SO"), ("auto", "Actualizacion auto"), ("infection", "Infección"), ("vulnerable", "Vulnerable"), ("isolated", "Aislado"), ("available", "Disponible"), ("encrypted", "Cifrado"), ("timer", "Ticks desde compromiso")]:
             self.table.heading(column, text=title)
             self.table.column(column, width=105, minwidth=65, anchor="center")
         table_frame = ttk.Frame(right)
@@ -247,7 +250,9 @@ class SimulacionGUI(PanelesGUI):
         self.config.update(seed=m.semilla,num_nodos=m.num_nodos,prob_vulnerabilidad=m.prob_vulnerabilidad,
             prob_infeccion=m.prob_infeccion,prob_defensa_it=d['prob_observacion'],
             tiempo_t=next(iter(m.equipos().values())).tiempo_t,latencia=m.latencia,
-            propaga_cifrado=m.propaga_cifrado,horizonte=self.horizonte,
+            propaga_cifrado=m.propaga_cifrado,
+            prob_vulnerabilidad_so=m.prob_vulnerabilidad_so, prob_actualizacion=m.prob_actualizacion,
+            proporcion_actualizacion_automatica=m.proporcion_actualizacion_automatica,horizonte=self.horizonte,
             **{k:m.propagador.config[k] for k in ['presupuesto_descubrimiento','presupuesto_intentos','preferencia_local']})
 
     def cargar_experimento(self):
@@ -264,7 +269,8 @@ class SimulacionGUI(PanelesGUI):
         self.horizonte=horizonte;self.horizonte_fijo.set(True);self.layout_cache=None
         self.perfil_variable.set('escenario')
         self.config=dict(seed=seed,num_nodos=model.num_nodos,escenario=caso['id'],perfil=model.politica['nombre'])
-        for k in ['prob_vulnerabilidad','prob_infeccion','latencia']:self.variables[k].set(str(getattr(model,k)))
+        for k in ['prob_vulnerabilidad','prob_infeccion','latencia', 'prob_vulnerabilidad_so',
+                  'prob_actualizacion','proporcion_actualizacion_automatica']:self.variables[k].set(str(getattr(model,k)))
         self.variables['num_nodos'].set(str(model.num_nodos));self.variables['tiempo_t'].set(str(next(iter(model.equipos().values())).tiempo_t))
         self.variables['prob_defensa_it'].set(str(model.defensor.config['prob_observacion']))
         for k in ['presupuesto_descubrimiento','presupuesto_intentos','preferencia_local']:self.variables[k].set(str(model.propagador.config[k]))
@@ -369,7 +375,7 @@ class SimulacionGUI(PanelesGUI):
         self.counter.set(f"Tick {self.tick}/{self.horizonte} · Trabajo {trabajo['solicitudes_completadas']}/{trabajo['solicitudes_generadas']} · {self.model.num_nodos} equipos · {sum(a.tiene_infeccion for a in self.model.agents)} con infección · {sum(a.cifrado for a in self.model.agents)} cifrados")
         self.table.delete(*self.table.get_children())
         for agent in sorted(self.model.agents, key=lambda a: a.pos):
-            self.table.insert("", "end",iid=agent.pos,values=(agent.pos, agent.infeccion, agent.vulnerabilidades['worm'], agent.aislado, agent.disponible, agent.cifrado, agent.infection_timer))
+            self.table.insert("", "end",iid=agent.pos,values=(agent.pos, agent.version_so, agent.actualizacion_automatica, agent.infeccion, agent.vulnerabilidades['worm'], agent.aislado, agent.disponible, agent.cifrado, agent.infection_timer))
         self.draw_network()
         self.draw_chart()
         self.actualizar_paneles()

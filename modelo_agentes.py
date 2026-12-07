@@ -16,13 +16,19 @@ class ComputadoraAgent(mesa.Agent):
         self.servicios = {'smb'}
         self.firewall = {'predeterminada': 'permitir', 'reglas': []}
         self.infeccion = "LIMPIO"
-        self.vulnerabilidades = {"worm": False}
+        self.version_so = 2
+        self.actualizacion_automatica = False
         self.aislado = False
         self.disponible = True
         self.cifrado = False
         self.comprometido_en = None
         self.eliminado_en = None
         self.tiempo_t = 3
+
+    @property
+    def vulnerabilidades(self):
+        """Compatibilidad: la vulnerabilidad reside en el catalogo compartido."""
+        return self.model.versiones_so[self.version_so]
 
     @property
     def infection_timer(self):

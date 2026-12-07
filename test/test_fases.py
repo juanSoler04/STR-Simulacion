@@ -34,7 +34,8 @@ class OrdenInverso(Cadena):
 class FasesTests(unittest.TestCase):
     def modelo(self, clase=Cadena, **opciones):
         config = dict(num_nodos=3, estado_inicial=inicial(), prob_infeccion=1,
-                      prob_defensa_it=0, tiempo_t=20,
+                      prob_defensa_it=0, prob_vulnerabilidad_so=0,
+                      proporcion_actualizacion_automatica=0, tiempo_t=20,
                       propagacion=contactos_conocidos(escenario_sencillo(3)))
         config.update(opciones)
         return clase(**config)

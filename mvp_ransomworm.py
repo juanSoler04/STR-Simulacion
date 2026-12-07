@@ -23,18 +23,22 @@ class EstadoPC:
     disponible: bool
     cifrado: bool
     comprometido_en: int | None
+    version_so: int
+    actualizacion_automatica: bool
 
 
 class RedSimpleMVP(mesa.Model):
-    VERSION = 9
+    VERSION = 10
     VERSION_ALEATORIA = 2
     ACCIONES = {"vulnerabilidad", "parchear", "aislar", "reconectar",
-                "limpiar", "restaurar", "disponibilidad"}
+                "limpiar", "restaurar", "disponibilidad", "actualizar", "actualizacion_automatica"}
 
     def __init__(self, seed=42, num_nodos=5, prob_vulnerabilidad=0.40,
                  prob_infeccion=0.60, prob_defensa_it=None, tiempo_t=3,
                  latencia=1, propaga_cifrado=False, estado_inicial=None, escenario=None, perfil=None,
-                 propagacion=None, defensa=None, optimizar_red=False):
+                 propagacion=None, defensa=None, optimizar_red=False,
+                 prob_vulnerabilidad_so=0.02, prob_actualizacion=0.5,
+                 proporcion_actualizacion_automatica=0.5):
         self.optimizar_red = optimizar_red
         self._redes_cache = {}
         sobrescribir_detector = prob_defensa_it is not None
@@ -65,7 +69,8 @@ class RedSimpleMVP(mesa.Model):
             config_red['defensa']['prob_observacion'] = prob_defensa_it
             config_red['defensa']['activo'] = bool(prob_defensa_it)
             config_red = leer_escenario(config_red)
-        for p in (prob_vulnerabilidad, prob_infeccion, prob_defensa_it):
+        for p in (prob_vulnerabilidad, prob_infeccion, prob_defensa_it,
+                  prob_vulnerabilidad_so, prob_actualizacion, proporcion_actualizacion_automatica):
             if isinstance(p, bool) or not isinstance(p, (int, float)) or not math.isfinite(p) or not 0 <= p <= 1:
                 raise ValueError("Las probabilidades deben estar entre 0 y 1.")
         for valor in (tiempo_t, latencia):
@@ -79,6 +84,12 @@ class RedSimpleMVP(mesa.Model):
             raise ValueError("propaga_cifrado debe ser booleano.")
         super().__init__(rng=seed)
         self.semilla = seed
+        self.versiones_so = {1: {"worm": True}, 2: {"worm": False}}
+        self.ultima_version_so = 2
+        self.lanzamiento_so_en = None
+        self.prob_vulnerabilidad_so = prob_vulnerabilidad_so
+        self.prob_actualizacion = prob_actualizacion
+        self.proporcion_actualizacion_automatica = proporcion_actualizacion_automatica
         self.tick = 0
         self.tick_efectivo = 0
         self.num_nodos = num_nodos
@@ -103,14 +114,16 @@ class RedSimpleMVP(mesa.Model):
             estado_inicial = {p['id']: p['estado'] for p in config_escenario['equipos']}
         else:
             for nombre, pc in pcs.items():
-                pc.vulnerabilidades["worm"] = self.sorteo("inicializacion", nombre) < prob_vulnerabilidad
+                pc.version_so = 1 if self.sorteo("inicializacion", nombre) < prob_vulnerabilidad else 2
             pcs["computadora1"].infeccion = "PROPAGANDO"
             pcs["computadora1"].comprometido_en = 0
             for nombre in ("computadora2", "computadora3"):
                 if nombre in pcs:
-                    pcs[nombre].vulnerabilidades["worm"] = True
+                    pcs[nombre].version_so = 1
         if estado_inicial is not None:
             self._configurar_inicial(estado_inicial)
+        for nombre, pc in pcs.items():
+            pc.actualizacion_automatica = self.sorteo("actualizacion_automatica", nombre) < proporcion_actualizacion_automatica
         self.propagador = PropagacionVulnerabilidad(self, config_red['propagacion'])
         self.actividad = ActividadEmpresarial(self, config_red['actividad'])
         if self.optimizar_red:
@@ -146,7 +159,7 @@ class RedSimpleMVP(mesa.Model):
                     raise ValueError("Los atributos iniciales deben ser booleanos.")
             pc = pcs[nombre]
             pc.infeccion = infeccion
-            pc.vulnerabilidades["worm"] = datos.get("vulnerable", False)
+            pc.version_so = 1 if datos.get("vulnerable", False) else 2
             pc.aislado = datos.get("aislado", False)
             pc.disponible = datos.get("disponible", True)
             pc.cifrado = datos.get("cifrado", False)
@@ -158,7 +171,7 @@ class RedSimpleMVP(mesa.Model):
             raise ValueError("El evento debe programarse para un tick futuro entero.")
         if accion not in self.ACCIONES or equipo not in self.equipos():
             raise ValueError("Accion o equipo invalido.")
-        if accion in {"vulnerabilidad", "disponibilidad"}:
+        if accion in {"vulnerabilidad", "disponibilidad", "actualizacion_automatica"}:
             if not isinstance(valor, bool):
                 raise ValueError("La accion requiere un valor booleano.")
         elif valor is not None:
@@ -179,8 +192,10 @@ class RedSimpleMVP(mesa.Model):
             accion = evento["accion"]
             if accion == "vulnerabilidad":
                 pc.vulnerabilidades["worm"] = evento["valor"]
-            elif accion == "parchear":
-                pc.vulnerabilidades["worm"] = False
+            elif accion in {"parchear", "actualizar"}:
+                self.actualizar_so(evento["equipo"], tick)
+            elif accion == "actualizacion_automatica":
+                pc.actualizacion_automatica = evento["valor"]
             elif accion in {"aislar", "reconectar"}:
                 self.defensor.manuales[evento["equipo"]] = accion == "aislar"
                 pc.aislado = accion == "aislar"
@@ -225,7 +240,8 @@ class RedSimpleMVP(mesa.Model):
 
     def instantanea(self):
         return {nombre: EstadoPC(pc.infeccion, pc.vulnerabilidades.get("worm", False),
-                                pc.aislado, pc.disponible, pc.cifrado, pc.comprometido_en)
+                                pc.aislado, pc.disponible, pc.cifrado, pc.comprometido_en,
+                                pc.version_so, pc.actualizacion_automatica)
                 for nombre, pc in self.equipos().items()}
 
     def _puede_emitir(self, estado):
@@ -233,11 +249,39 @@ class RedSimpleMVP(mesa.Model):
                 and estado.disponible
                 and (not estado.cifrado or self.propaga_cifrado))
 
+    def actualizar_so(self, equipo, tick=None):
+        pc = self.equipos()[equipo]
+        anterior = pc.version_so
+        pc.version_so = self.ultima_version_so
+        if anterior != pc.version_so:
+            self.eventos.append(dict(tick=self.tick if tick is None else tick,
+                tipo='actualizacion_so', equipo=equipo, anterior=anterior, version_so=pc.version_so))
+
+    def _avanzar_sistemas_operativos(self, tick):
+        if self.lanzamiento_so_en == tick:
+            self.ultima_version_so += 1
+            self.versiones_so[self.ultima_version_so] = {"worm": False}
+            self.lanzamiento_so_en = None
+            self.eventos.append(dict(tick=tick, tipo='nueva_version_so', version_so=self.ultima_version_so))
+        elif not self.versiones_so[self.ultima_version_so]['worm']:
+            if self.sorteo('vulnerabilidad_so', tick, self.ultima_version_so) < self.prob_vulnerabilidad_so:
+                self.versiones_so[self.ultima_version_so]['worm'] = True
+                self.eventos.append(dict(tick=tick, tipo='vulnerabilidad_so', version_so=self.ultima_version_so))
+        if self.versiones_so[self.ultima_version_so]['worm'] and self.lanzamiento_so_en is None:
+            demora = 1 + int(self.sorteo('lanzamiento_so', tick, self.ultima_version_so) * 5)
+            self.lanzamiento_so_en = tick + demora
+        for nombre, pc in self.equipos().items():
+            if (pc.actualizacion_automatica and pc.disponible and not pc.cifrado
+                    and not pc.aislado and pc.version_so < self.ultima_version_so
+                    and self.sorteo('actualizar_so', tick, nombre) < self.prob_actualizacion):
+                self.actualizar_so(nombre, tick)
+
     def step(self):
         t = self.tick + 1
         # 1. Acciones conocidas antes del tick. 2. Foto efectiva inmutable.
         self.tick_efectivo = t
         self._aplicar_eventos(t)
+        self._avanzar_sistemas_operativos(t)
         self.defensor.antes_tick(t)
         inicio_eventos = len(self.eventos)
         foto = self.instantanea()
@@ -290,7 +334,9 @@ class RedSimpleMVP(mesa.Model):
         self._registrar()
 
     def _registrar(self):
-        self.historia.append({"tick": self.tick, "equipos": {
+        self.historia.append({"tick": self.tick, "sistemas_operativos": {
+            "versiones": deepcopy(self.versiones_so), "ultima_version": self.ultima_version_so,
+            "lanzamiento_en": self.lanzamiento_so_en}, "equipos": {
             nombre: asdict(estado) for nombre, estado in self.instantanea().items()},
             'conocimiento': self.propagador.instantanea(),
             'actividad': self.actividad.observar(),
@@ -300,6 +346,12 @@ class RedSimpleMVP(mesa.Model):
 
     @property
     def hay_actividad_pendiente(self):
+        if self.lanzamiento_so_en is not None or self.prob_vulnerabilidad_so > 0:
+            return True
+        if self.prob_actualizacion > 0 and any(
+                p.actualizacion_automatica and p.disponible and not p.cifrado and not p.aislado
+                and p.version_so < self.ultima_version_so for p in self.equipos().values()):
+            return True
         if self.defensor.pendiente or self.programados or self.tick < self.actividad.config["horizonte"]:
             return True
         for nombre, estado in self.instantanea().items():
@@ -324,6 +376,9 @@ if __name__ == "__main__":
     parser.add_argument('--descubrimientos', type=int, help='Presupuesto de consultas por origen/tick')
     parser.add_argument('--intentos', type=int, help='Presupuesto de intentos por origen/tick')
     parser.add_argument('--preferencia-local', type=float, help='Probabilidad de elegir la clase local')
+    parser.add_argument('--prob-vulnerabilidad-so', type=float, default=.02)
+    parser.add_argument('--prob-actualizacion', type=float, default=.5)
+    parser.add_argument('--proporcion-actualizacion-automatica', type=float, default=.5)
     parser.add_argument('--sin-defensa', action='store_true')
     parser.add_argument('--prioridad-defensa', choices=('fifo', 'criticidad', 'conectividad', 'combinada'))
     parser.add_argument('--capacidad-defensa', type=int)
@@ -334,6 +389,9 @@ if __name__ == "__main__":
                                 ('presupuesto_intentos', args.intentos),
                                 ('preferencia_local', args.preferencia_local)] if v is not None}
     modelo = RedSimpleMVP(seed=args.seed, escenario=args.escenario, perfil=args.perfil,
+                         prob_vulnerabilidad_so=args.prob_vulnerabilidad_so,
+                         prob_actualizacion=args.prob_actualizacion,
+                         proporcion_actualizacion_automatica=args.proporcion_actualizacion_automatica,
                          propagacion=cambios or None, defensa={k: v for k, v in [
                              ('activo', False if args.sin_defensa else None),
                              ('prioridad', args.prioridad_defensa),
