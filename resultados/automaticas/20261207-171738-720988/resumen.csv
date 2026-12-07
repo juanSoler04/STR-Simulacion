@@ -1,0 +1,7 @@
+﻿porcentaje_auto,redes,replicas,cobertura_real,comprometidas_finales_media,comprometidas_finales_desvio,cifradas_finales_media,cifradas_finales_desvio,actualizadas_finales_media,actualizadas_finales_desvio,actualizaciones_media,actualizaciones_desvio,t25_alcanzan,t25_mediana_condicional,t50_alcanzan,t50_mediana_condicional,diferencia_vs_control_media,diferencia_vs_control_error_estandar
+0.0,1,1,0.0,1,0,0,0,29,0,0,0,0,,0,,0,
+0.0,2,1,0.0,1,0,0,0,29,0,0,0,0,,0,,0,
+0.0,4,1,0.0,1,0,0,0,29,0,0,0,0,,0,,0,
+100.0,1,1,100.0,1,0,0,0,68,0,39,0,0,,0,,0,
+100.0,2,1,100.0,1,0,0,0,68,0,39,0,0,,0,,0,
+100.0,4,1,100.0,1,0,0,0,68,0,39,0,0,,0,,0,

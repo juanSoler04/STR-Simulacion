@@ -3,5 +3,16 @@ venv/
 .venv/
 __pycache__/
 
-# Resultados voluminosos de campanas; referencias pequenas en docs/evidencia.
-/resultados/
+
+
+# Salidas temporales de pruebas y dependencias descargadas
+/resultados/gui-integracion/
+/resultados/paso10/
+/resultados/paso9/
+/resultados/paso8-cli/
+/resultados/pdf-informe/
+matplotlib-cache/
+*.log
+
+# Logs que forman parte de la evidencia de la campana final.
+!/fecha_resultados/*.log

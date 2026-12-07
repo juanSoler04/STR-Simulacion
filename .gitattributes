@@ -1,0 +1,3 @@
+
+# Conservar los bytes de la evidencia y sus hashes al clonar.
+fecha_resultados/** -text whitespace=cr-at-eol

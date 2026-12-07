@@ -212,13 +212,14 @@ def control_analitico():
     conteos=[0]*T
     for semilla in range(30000,30000+n):
         m=RedSimpleMVP(num_nodos=2,seed=semilla,prob_infeccion=p,tiempo_t=100,prob_defensa_it=0,
-            propagacion=dict(presupuesto_descubrimiento=0,presupuesto_intentos=1,
-                conocimiento_inicial=[dict(origen='computadora1',direcciones=['192.168.1.3'])]))
+            propagacion=dict(presupuesto_descubrimiento=1,presupuesto_intentos=1,
+                redes_descubrimiento=['192.168.1.3/32'],conocimiento_inicial=[]))
         for t in range(T):m.step();conteos[t]+=m.equipos()['computadora2'].comprometido_en is not None
     # Union de cinco cotas de Hoeffding: cobertura conjunta >=99% bajo semillas independientes.
     radio=float(np.sqrt(np.log(2*T/.01)/(2*n)))
     for t,k in enumerate(conteos,1):
-        exacta=1-(1-p)**t
+        # El primer tick se dedica al descubrimiento; los intentos comienzan en t=2.
+        exacta=1-(1-p)**max(0,t-1)
         resultados.append(dict(tick=t,n=n,observada=k/n,exacta=exacta,error=abs(k/n-exacta),
                                tolerancia_conjunta_99=radio,compatible=abs(k/n-exacta)<=radio))
     if not all(f['compatible'] for f in resultados):raise ValueError('Control SI incompatible; investigar.')

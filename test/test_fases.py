@@ -43,13 +43,17 @@ class FasesTests(unittest.TestCase):
     def test_cadena_no_encadena_y_respeta_latencia(self):
         m = self.modelo()
         m.step()
+        self.assertEqual(m.equipos()['computadora2'].infeccion, 'LIMPIO')
+        m.step()
         self.assertEqual(m.equipos()['computadora2'].infeccion, 'LATENTE')
         self.assertEqual(m.equipos()['computadora3'].infeccion, 'LIMPIO')
         m.step()
         self.assertEqual(m.equipos()['computadora2'].infeccion, 'PROPAGANDO')
         self.assertEqual(m.equipos()['computadora3'].infeccion, 'LIMPIO')
+        m.step()  # B descubre a C; no lo contagia en el mismo tick.
+        self.assertEqual(m.equipos()['computadora3'].infeccion, 'LIMPIO')
         m.step()
-        self.assertEqual(m.equipos()['computadora3'].comprometido_en, 3)
+        self.assertEqual(m.equipos()['computadora3'].comprometido_en, 5)
 
     def test_orden_de_agentes_y_contactos_no_altera_resultados(self):
         for seed in range(8):
@@ -94,14 +98,16 @@ class FasesTests(unittest.TestCase):
         a.step()
         self.assertEqual(antes, {n: p.vulnerabilidades for n, p in a.equipos().items()})
 
-    def test_deteccion_no_cancela_contacto_y_aislamiento_no_limpia(self):
-        m = self.modelo(prob_defensa_it=1, tiempo_t=2)
+    def test_intento_y_cifrado_progresan_sin_respuesta_automatica(self):
+        m = self.modelo(tiempo_t=3)
+        m.step()  # Descubrimiento previo; habilitar detector para el intento.
+        m.defensor.config.update(activo=True,prob_observacion=1)
         m.step()
         self.assertEqual(m.equipos()['computadora2'].infeccion, 'LATENTE')
         self.assertFalse(m.equipos()['computadora1'].aislado)
         m.step()
         pc = m.equipos()['computadora1']
-        self.assertTrue(pc.aislado)
+        self.assertFalse(pc.aislado)
         self.assertTrue(pc.tiene_infeccion)
         self.assertTrue(pc.cifrado)  # aislamiento no impide el dano local
         self.assertTrue(pc.vulnerabilidades['worm'] is False)
@@ -122,17 +128,19 @@ class FasesTests(unittest.TestCase):
         self.assertEqual(m.equipos()['computadora2'].infeccion, 'LIMPIO')
 
     def test_cifrado_no_cancela_contacto_simultaneo(self):
-        m = self.modelo(tiempo_t=1)
+        m = self.modelo(tiempo_t=2)
+        m.step()  # Primero descubre; el cifrado coincide con el intento en t=2.
         m.step()
         self.assertTrue(m.equipos()['computadora1'].cifrado)
-        self.assertEqual(m.equipos()['computadora2'].comprometido_en, 1)
+        self.assertEqual(m.equipos()['computadora2'].comprometido_en, 2)
         self.assertFalse(m.equipos()['computadora2'].cifrado)
+        m.step()
         m.step()
         self.assertTrue(m.equipos()['computadora2'].cifrado)
 
     def test_latencia_y_cifrado_independientes(self):
         m = self.modelo(latencia=3, tiempo_t=2)
-        for _ in range(3):
+        for _ in range(4):
             m.step()
         pc = m.equipos()['computadora2']
         self.assertEqual(pc.infeccion, 'LATENTE')
@@ -144,7 +152,7 @@ class FasesTests(unittest.TestCase):
     def test_persistencia_tras_cifrado_configurable(self):
         for persiste in (False, True):
             m = self.modelo(tiempo_t=1, propaga_cifrado=persiste)
-            for _ in range(3):
+            for _ in range(5):
                 m.step()
             self.assertEqual(m.equipos()['computadora3'].tiene_infeccion, persiste)
 
@@ -180,8 +188,10 @@ class FasesTests(unittest.TestCase):
         m = self.modelo(estado_inicial=config)
         m.programar(1, 'limpiar', 'computadora2')
         m.step()
+        self.assertEqual(m.equipos()['computadora2'].infeccion, 'ELIMINADO')
+        m.step()
         self.assertEqual(m.equipos()['computadora2'].infeccion, 'LATENTE')
-        self.assertEqual(m.equipos()['computadora2'].comprometido_en, 1)
+        self.assertEqual(m.equipos()['computadora2'].comprometido_en, 2)
 
     def test_sin_fuente_o_con_probabilidad_cero_no_hay_compromisos(self):
         for opciones in ({'estado_inicial': inicial(False)}, {'prob_infeccion': 0}):
@@ -195,9 +205,10 @@ class FasesTests(unittest.TestCase):
         m.programar(1, 'vulnerabilidad', 'computadora2', False)
         m.programar(1, 'vulnerabilidad', 'computadora2', True)
         m.step()
+        m.step()
         self.assertEqual(m.equipos()['computadora2'].infeccion, 'LATENTE')
         self.assertEqual(m.historia[0]['equipos']['computadora2']['infeccion'], 'LIMPIO')
-        self.assertEqual([r['tick'] for r in m.historia], [0, 1])
+        self.assertEqual([r['tick'] for r in m.historia], [0, 1, 2])
         self.assertEqual(m.steps, m.tick)
 
     def test_valida_configuracion_y_eventos(self):

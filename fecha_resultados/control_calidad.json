@@ -1,0 +1,13 @@
+{
+  "corridas": 450,
+  "celdas": 15,
+  "replicas_por_celda": 30,
+  "identidades_unicas": true,
+  "cobertura_exacta": true,
+  "conjuntos_automaticos_comunes": true,
+  "conjuntos_anidados": true,
+  "mismas_semillas": true,
+  "mismo_proceso_vulnerabilidad_y_lanzamientos": true,
+  "series_completas_y_monotonas": true,
+  "estado": "OK"
+}

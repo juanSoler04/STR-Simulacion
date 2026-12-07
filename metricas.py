@@ -103,6 +103,7 @@ def reconstruir(config, historia, eventos):
         fila = dict(tick=t, comprometidos_acumulados=len(comprometidos),
             fraccion_comprometida=len(comprometidos)/len(estados),
             compromisos_secundarios=len(comprometidos)-c0,
+            nuevos_compromisos=len(comprometidos)-(serie[-1]['comprometidos_acumulados'] if serie else len(comprometidos)),
             solicitudes_generadas=cont['solicitudes_generadas'],
             solicitudes_completadas=cont['solicitudes_completadas'],
             fraccion_trabajo=cont['solicitudes_completadas']/cont['solicitudes_generadas']
@@ -157,4 +158,33 @@ def reconstruir(config, historia, eventos):
             if r['danado_alguna_vez'] and r['criticidad'] >= 4}),
         recursos_danados_por_contacto_local=sorted(danos_locales),
         recursos_danados_por_contacto_remoto=sorted(danos_remotos))
+    resumen.update(metricas_velocidad(config, historia, serie))
+    resumen.update(actualizadas_iniciales=sum(not p['vulnerable'] for p in inicial.values()),
+                   desactualizadas_iniciales=sum(p['vulnerable'] for p in inicial.values()))
     return serie, resumen
+
+
+def metricas_velocidad(config, historia, serie):
+    """Primeros cruces en ticks; None significa no observado hasta el cierre."""
+    n = len(historia[0]['equipos'])
+    resultado = dict(version_velocidad=1, horizonte_observado=serie[-1]['tick'])
+    for porcentaje in (25, 50):
+        tick = next((f['tick'] for f in serie
+                     if f['comprometidos_acumulados'] >= ceil(n*porcentaje/100)), None)
+        resultado[f'tick_{porcentaje}_por_ciento'] = tick
+        resultado[f'censurado_{porcentaje}_por_ciento'] = tick is None
+    # La criticidad pertenece a recursos del escenario, no al nombre del equipo.
+    criticos = {r['equipo'] for r in historia[0]['actividad']['recursos'].values()
+                if r['criticidad'] >= 4}
+    servidores = {p['id'] for p in config['equipos']
+                  if p['rol'].startswith('servidor') or p['rol'] == 'dominio'}
+    objetivos = criticos & servidores
+    tick = next((h['tick'] for h in historia if any(
+        h['equipos'][n]['comprometido_en'] is not None for n in objetivos)), None)
+    resultado.update(tick_primer_servidor_critico=tick,
+                     servidores_criticos_evaluados=len(objetivos),
+                     censurado_primer_servidor_critico=tick is None if objetivos else None)
+    nuevos = [f['comprometidos_acumulados']-anterior['comprometidos_acumulados']
+              for anterior, f in zip(serie, serie[1:])]
+    resultado['pico_nuevos_compromisos'] = max(nuevos, default=0)
+    return resultado

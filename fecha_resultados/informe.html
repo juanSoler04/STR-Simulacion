@@ -1,0 +1,64 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Resultados de actualizacion automatica</title><style>body{font:16px system-ui;max-width:1150px;margin:40px auto;padding:0 24px;color:#183044}img{width:100%;margin:25px 0}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}pre{white-space:pre-wrap;font:14px/1.6 system-ui}a{color:#176a8a}</style><h1>Actualizacion automatica y topologia</h1><p>7 de diciembre de 2026 | Motor v12 | 450 corridas | 30 semillas por celda | 100 PCs</p><p><a href="resultados_corridas.csv">Datos por corrida</a> | <a href="resumen_estadistico.csv">Resumen estadistico</a> | <a href="informe_y_graficos.pdf">Informe PDF completo</a></p><table><thead><tr><th>Auto %</th><th>Redes</th><th>Compromiso medio</th><th>IC95%</th><th>Brote &gt;=50</th><th>T50 condicional</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>90.17</td><td>[85.30, 94.97]</td><td>30/30</td><td>25.5</td></tr><tr><td>0</td><td>2</td><td>90.87</td><td>[85.97, 95.37]</td><td>30/30</td><td>38.0</td></tr><tr><td>0</td><td>4</td><td>78.77</td><td>[66.60, 89.50]</td><td>26/30</td><td>67.0</td></tr><tr><td>25</td><td>1</td><td>76.27</td><td>[70.50, 81.77]</td><td>30/30</td><td>40.5</td></tr><tr><td>25</td><td>2</td><td>74.47</td><td>[67.47, 80.60]</td><td>26/30</td><td>55.5</td></tr><tr><td>25</td><td>4</td><td>49.00</td><td>[37.73, 59.97]</td><td>17/30</td><td>82.0</td></tr><tr><td>50</td><td>1</td><td>53.87</td><td>[46.63, 61.13]</td><td>21/30</td><td>49.0</td></tr><tr><td>50</td><td>2</td><td>50.13</td><td>[42.00, 58.00]</td><td>19/30</td><td>85.0</td></tr><tr><td>50</td><td>4</td><td>19.57</td><td>[12.80, 26.93]</td><td>2/30</td><td>123.0</td></tr><tr><td>75</td><td>1</td><td>23.43</td><td>[14.87, 32.93]</td><td>5/30</td><td>70.0</td></tr><tr><td>75</td><td>2</td><td>16.53</td><td>[10.30, 23.73]</td><td>2/30</td><td>73.0</td></tr><tr><td>75</td><td>4</td><td>6.13</td><td>[3.70, 9.37]</td><td>0/30</td><td>No alcanzado</td></tr><tr><td>100</td><td>1</td><td>2.37</td><td>[1.43, 3.50]</td><td>0/30</td><td>No alcanzado</td></tr><tr><td>100</td><td>2</td><td>2.17</td><td>[1.37, 3.17]</td><td>0/30</td><td>No alcanzado</td></tr><tr><td>100</td><td>4</td><td>2.03</td><td>[1.27, 3.07]</td><td>0/30</td><td>No alcanzado</td></tr></tbody></table><img src="01_cobertura_y_compromiso.png" alt="01_cobertura_y_compromiso"><img src="02_matriz_compromiso_y_seguridad.png" alt="02_matriz_compromiso_y_seguridad"><img src="03_curvas_propagacion.png" alt="03_curvas_propagacion"><img src="04_probabilidad_brote_extenso.png" alt="04_probabilidad_brote_extenso"><img src="05_efectos_pareados.png" alt="05_efectos_pareados"><img src="06_seguridad_efectiva.png" alt="06_seguridad_efectiva"><h2>Informe y limites</h2><pre>RESULTADOS DE LA CAMPANA - 7 de diciembre de 2026
+Motor v12 | 100 PCs | 450 corridas | 30 semillas por combinacion | 400 ticks
+
+DISENO Y CONDICIONES
+Se compararon coberturas automaticas exactas de 0%, 25%, 50%, 75% y 100% en 1, 2 y 4 redes.
+Cada celda usa las semillas 42 a 71. Se mantienen las mismas PCs automaticas y conjuntos anidados por semilla.
+71 PCs inicialmente vulnerables (incluye paciente cero pc01), 29 con version segura.
+Probabilidad de actualizar por tick: 0,50. Vulnerabilidad de la ultima version por tick: 0,02.
+Infeccion por intento: 0,60; latencia: 1; cifrado: 20 ticks; consultas: 3; intentos: 1; preferencia local: 0,80.
+Sin antivirus. El router permite trafico entre subredes. Cifrar detiene la propagacion.
+
+RESULTADOS: COMPROMISO FINAL (media e IC95% bootstrap)
+Auto | Redes | Comprometidas/100 [IC95%] | Brote &gt;=50 PCs | T50 mediana entre quienes alcanzan
+  0% | 1 | 90.17 [85.30, 94.97] | 30/30 | 25.5 ticks
+  0% | 2 | 90.87 [85.97, 95.37] | 30/30 | 38 ticks
+  0% | 4 | 78.77 [66.60, 89.50] | 26/30 | 67 ticks
+ 25% | 1 | 76.27 [70.50, 81.77] | 30/30 | 40.5 ticks
+ 25% | 2 | 74.47 [67.47, 80.60] | 26/30 | 55.5 ticks
+ 25% | 4 | 49.00 [37.73, 59.97] | 17/30 | 82 ticks
+ 50% | 1 | 53.87 [46.63, 61.13] | 21/30 | 49 ticks
+ 50% | 2 | 50.13 [42.00, 58.00] | 19/30 | 85 ticks
+ 50% | 4 | 19.57 [12.80, 26.93] |  2/30 | 123 ticks
+ 75% | 1 | 23.43 [14.87, 32.93] |  5/30 | 70 ticks
+ 75% | 2 | 16.53 [10.30, 23.73] |  2/30 | 73 ticks
+ 75% | 4 |  6.13 [3.70, 9.37] |  0/30 | no alcanzado
+100% | 1 |  2.37 [1.43, 3.50] |  0/30 | no alcanzado
+100% | 2 |  2.17 [1.37, 3.17] |  0/30 | no alcanzado
+100% | 4 |  2.03 [1.27, 3.07] |  0/30 | no alcanzado
+
+LECTURA DE LOS DATOS
+1 redes: pasar de 0% a 100% automaticas cambia el compromiso medio de 90.17 a 2.37 PCs; diferencia pareada -87.80 [-92.33, -83.17]. Reduccion relativa de medias: 97.4%.
+2 redes: pasar de 0% a 100% automaticas cambia el compromiso medio de 90.87 a 2.17 PCs; diferencia pareada -88.70 [-92.97, -84.03]. Reduccion relativa de medias: 97.6%.
+4 redes: pasar de 0% a 100% automaticas cambia el compromiso medio de 78.77 a 2.03 PCs; diferencia pareada -76.73 [-87.30, -64.73]. Reduccion relativa de medias: 97.4%.
+0% auto: menor compromiso medio observado con 4 redes (78.77); mayor con 2 (90.87). Consultar efectos pareados para cuantificar la incertidumbre.
+25% auto: menor compromiso medio observado con 4 redes (49.00); mayor con 1 (76.27). Consultar efectos pareados para cuantificar la incertidumbre.
+50% auto: menor compromiso medio observado con 4 redes (19.57); mayor con 1 (53.87). Consultar efectos pareados para cuantificar la incertidumbre.
+75% auto: menor compromiso medio observado con 4 redes (6.13); mayor con 1 (23.43). Consultar efectos pareados para cuantificar la incertidumbre.
+100% auto: menor compromiso medio observado con 4 redes (2.03); mayor con 1 (2.37). Consultar efectos pareados para cuantificar la incertidumbre.
+
+CONCLUSIONES DEL EXPERIMENTO
+1. La media de compromiso cae de forma monotona al aumentar la cobertura en las tres topologias. Pasar de 0% a 100% automaticas reduce el compromiso medio entre 97,4% y 97,6% en estas condiciones.
+2. Cuatro redes aportan una ventaja adicional especialmente con cobertura intermedia. Al 50%, hay 34,30 PCs comprometidas menos que con una red en promedio; IC95% pareado [-43,10; -25,83].
+3. No aparece una separacion clara entre una y dos redes en el alcance final: los IC95% pareados incluyen cero en las cinco coberturas. La velocidad, sin embargo, difiere; consultar curvas y tiempos con sus conteos de logro.
+4. Al 100% automatico las diferencias de alcance entre topologias se vuelven pequenas y los IC95% pareados incluyen cero. La cobertura amplia es el factor dominante en este extremo.
+5. Con 50% automatico alcanzan un brote de 50 PCs 21/30 corridas en una red, 19/30 en dos y 2/30 en cuatro. Con 100% automatico no se observo ese umbral en ninguna topologia (0/30 por topologia). Eso no prueba riesgo cero: el limite superior Wilson por topologia es 11,35%.
+6. El 100% automatico tampoco impide toda infeccion: ademas del paciente cero hubo contagios adicionales y el maximo observado fue de 14 PCs comprometidas. El promedio cercano a dos PCs no es una garantia por corrida.
+7. Vulnerabilidad e infeccion son distintas: el control sin actualizaciones termina sin PCs con version segura, pero puede dejar PCs sin infectar porque el worm deja de propagarse al cifrarse sus fuentes. Una meseta de contagios no significa que el SO vuelva a ser seguro.
+Este modelo no incluye costos de administracion ni de actualizacion: permite comparar contagio, pero no determinar una cobertura economicamente optima.
+
+INTERPRETACION Y LIMITES
+La cobertura automatica es la intervencion probada. El 100% habilitado no garantiza que todas las PCs esten seguras en todo momento: actualizar es probabilistico y las versiones pueden vulnerarse.
+Una PC infectada no se cura por actualizar, y una PC cifrada deja de actualizar automaticamente. Por eso compromiso acumulado y version segura no son equivalentes.
+La segmentacion aqui cambia la distribucion y la busqueda local; no bloquea conexiones entre redes. No extrapolar estos resultados a una red con ACL restrictivas.
+Los intervalos se calculan entre semillas completas, no entre PCs: las PCs de una misma corrida comparten eventos de vulnerabilidad.
+IC95% bootstrap con 10.000 remuestreos. Frecuencia de brote: IC95% Wilson. Contrastes pareados por semilla. Son comparaciones exploratorias sin ajuste por multiplicidad.
+T50 solo se resume entre corridas que alcanzan 50 PCs: siempre se informa cuantas lo lograron. No alcanzado no equivale a cero ni a 400.
+Las conclusiones se limitan a estos parametros, paciente cero e inventario. Un tick no equivale a minutos reales.
+
+VALIDACION Y REPRODUCIBILIDAD
+La continuacion del SO tras cifrarse todos los infectados se valido contra el motor completo en tres combinaciones durante 400 ticks: resumen, serie y configuracion identicos.
+Los controles de calidad verifican 450 identidades unicas, mismas semillas y coberturas exactas/anidadas, series completas y procesos de vulnerabilidad identicos entre tratamientos.
+Fuentes congeladas y hashes en fuentes/ y fuentes_sha256.json; parametros y versiones en configuracion.json y manifiesto.json.
+Reproducir: .venv/Scripts/python.exe fecha_resultados/ejecutar_campana.py --validar; luego ejecutar sin --validar; analizar con analizar_resultados.py.
+El ejecutor reanuda las corridas que faltan. Para una campana nueva usar otra carpeta.</pre></html>

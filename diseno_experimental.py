@@ -30,8 +30,7 @@ def referencia(horizonte=200):
                            dependencias=[dict(destino=dest,servicio=servicio,operacion='servicio')]))
     c['actividad']=dict(horizonte=horizonte,recursos=recursos,tareas=tareas)
     c['propagacion'].update(dict(presupuesto_descubrimiento=3,presupuesto_intentos=1,preferencia_local=.8,
-        conocimiento_inicial=[dict(origen=p['id'],direcciones=[ip for ip in ['192.168.30.2','192.168.30.3']
-            if ip != p['interfaces'][0]['ip'].split('/')[0]]) for p in c['equipos']]))
+        conocimiento_inicial=[]))
     c['politica']=politica_perfil('permisivo')
     c['defensa'].update(dict(activo=False,horizonte=horizonte,cobertura=.8,prob_observacion=.8,
         falsas_alertas=.01,ventana=3,umbral=4,capacidad=1,prioridad='fifo',respuesta='pc',espera=8,

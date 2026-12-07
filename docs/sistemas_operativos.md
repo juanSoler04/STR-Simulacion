@@ -8,7 +8,7 @@ Controles de la interfaz (se aplican al reiniciar):
 
 - `prob_vulnerabilidad_so`: probabilidad por tick de que la ultima version segura se vuelva vulnerable; predeterminado 0.02.
 - `prob_actualizacion`: probabilidad por tick de actualizar una PC habilitada; predeterminado 0.5.
-- `proporcion_actualizacion_automatica`: probabilidad de asignar actualizacion automatica a cada PC al inicio; predeterminado 0.5. Los extremos 0 y 1 desactivan o activan para todas.
+- `proporcion_actualizacion_automatica`: proporcion exacta de PCs con actualizacion automatica al inicio; predeterminado 0.5. Los extremos 0 y 1 desactivan o activan para todas.
 
 Cuando la ultima version es vulnerable, se sortea una unica demora uniforme entera de 1 a 5 ticks para publicar la siguiente version segura. La version recien publicada no se vulnera en su tick de lanzamiento. Las versiones anteriores conservan su vulnerabilidad.
 

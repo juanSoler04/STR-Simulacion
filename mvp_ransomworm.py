@@ -1,4 +1,4 @@
-"""Motor sincronico v9: observacion y ejecucion reproducible con horizonte fijo."""
+"""Motor sincronico v11: descubrimiento, aplicación desactualizada y sin antivirus."""
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 import hashlib
@@ -10,9 +10,10 @@ from topologia import escenario_sencillo, crear_red_desde_escenario
 from escenarios_red import leer_escenario
 from conectividad import consultar_red
 from politicas_red import consultar_contacto, politica_perfil, PERFILES
-from propagacion import PropagacionVulnerabilidad
+from propagacion import PropagacionVulnerabilidad, configuracion_predeterminada
 from actividad_empresarial import ActividadEmpresarial
-from defensor import DefensorAgent, proyectar_contactos
+from defensor import DefensaDeshabilitada, defensa_desactivada
+from actualizaciones import configurar_actualizaciones
 
 
 @dataclass(frozen=True)
@@ -28,7 +29,7 @@ class EstadoPC:
 
 
 class RedSimpleMVP(mesa.Model):
-    VERSION = 10
+    VERSION = 12
     VERSION_ALEATORIA = 2
     ACCIONES = {"vulnerabilidad", "parchear", "aislar", "reconectar",
                 "limpiar", "restaurar", "disponibilidad", "actualizar", "actualizacion_automatica"}
@@ -36,9 +37,10 @@ class RedSimpleMVP(mesa.Model):
     def __init__(self, seed=42, num_nodos=5, prob_vulnerabilidad=0.40,
                  prob_infeccion=0.60, prob_defensa_it=None, tiempo_t=3,
                  latencia=1, propaga_cifrado=False, estado_inicial=None, escenario=None, perfil=None,
-                 propagacion=None, defensa=None, optimizar_red=False,
+                 propagacion=None, defensa=None, optimizar_red=False, proporcion_desactualizadas=None,
                  prob_vulnerabilidad_so=0.02, prob_actualizacion=0.5,
                  proporcion_actualizacion_automatica=0.5):
+        self.proporcion_desactualizadas=proporcion_desactualizadas
         self.optimizar_red = optimizar_red
         self._redes_cache = {}
         sobrescribir_detector = prob_defensa_it is not None
@@ -69,6 +71,16 @@ class RedSimpleMVP(mesa.Model):
             config_red['defensa']['prob_observacion'] = prob_defensa_it
             config_red['defensa']['activo'] = bool(prob_defensa_it)
             config_red = leer_escenario(config_red)
+        # Migrar escenarios antiguos: nunca precargar PCs ni omitir descubrimiento.
+        config_red['propagacion']['conocimiento_inicial'] = []
+        if config_red['propagacion']['presupuesto_descubrimiento'] == 0:
+            config_red['propagacion']['presupuesto_descubrimiento'] = 3
+        if not config_red['propagacion']['redes_descubrimiento']:
+            config_red['propagacion']['redes_descubrimiento'] = configuracion_predeterminada(config_red)['redes_descubrimiento']
+        config_red = leer_escenario(config_red)
+        config_red['defensa']=defensa_desactivada(config_red['defensa'])
+        if proporcion_desactualizadas is not None:
+            config_red=configurar_actualizaciones(config_red,proporcion_desactualizadas)
         for p in (prob_vulnerabilidad, prob_infeccion, prob_defensa_it,
                   prob_vulnerabilidad_so, prob_actualizacion, proporcion_actualizacion_automatica):
             if isinstance(p, bool) or not isinstance(p, (int, float)) or not math.isfinite(p) or not 0 <= p <= 1:
@@ -95,7 +107,7 @@ class RedSimpleMVP(mesa.Model):
         self.num_nodos = num_nodos
         self.prob_vulnerabilidad = prob_vulnerabilidad
         self.prob_infeccion = prob_infeccion
-        self.prob_defensa_it = prob_defensa_it
+        self.prob_defensa_it = 0
         self.latencia = latencia
         self.propaga_cifrado = propaga_cifrado
         self.eventos = []
@@ -110,8 +122,8 @@ class RedSimpleMVP(mesa.Model):
         self.catalogo_servicios = frozenset(config_red['catalogo_servicios'])
         self.politica = deepcopy(config_red['politica'])
         pcs = self.equipos()
-        if config_escenario is not None:
-            estado_inicial = {p['id']: p['estado'] for p in config_escenario['equipos']}
+        if config_escenario is not None or proporcion_desactualizadas is not None:
+            estado_inicial = {p['id']: p['estado'] for p in config_red['equipos']}
         else:
             for nombre, pc in pcs.items():
                 pc.version_so = 1 if self.sorteo("inicializacion", nombre) < prob_vulnerabilidad else 2
@@ -122,13 +134,17 @@ class RedSimpleMVP(mesa.Model):
                     pcs[nombre].version_so = 1
         if estado_inicial is not None:
             self._configurar_inicial(estado_inicial)
+        # Cantidad exacta; orden reproducible, anidado entre tasas y comun a topologias.
+        cantidad_auto = math.floor(len(pcs) * proporcion_actualizacion_automatica + .5)
+        orden_auto = sorted(pcs, key=lambda n: (self.sorteo("actualizacion_automatica", n), n))
+        automaticas = set(orden_auto[:cantidad_auto])
         for nombre, pc in pcs.items():
-            pc.actualizacion_automatica = self.sorteo("actualizacion_automatica", nombre) < proporcion_actualizacion_automatica
+            pc.actualizacion_automatica = nombre in automaticas
         self.propagador = PropagacionVulnerabilidad(self, config_red['propagacion'])
         self.actividad = ActividadEmpresarial(self, config_red['actividad'])
         if self.optimizar_red:
             self._equipos_fijos = self.equipos()
-        self.defensor = DefensorAgent(self, config_red['defensa'])
+        self.defensor = DefensaDeshabilitada(self, config_red['defensa'])
         self._registrar()
 
     def equipos(self):
@@ -282,7 +298,6 @@ class RedSimpleMVP(mesa.Model):
         self.tick_efectivo = t
         self._aplicar_eventos(t)
         self._avanzar_sistemas_operativos(t)
-        self.defensor.antes_tick(t)
         inicio_eventos = len(self.eventos)
         foto = self.instantanea()
         pcs = self.equipos()
@@ -290,8 +305,6 @@ class RedSimpleMVP(mesa.Model):
         compromisos, nuevos, eventos = self.propagador.decidir(t, foto)
         self.eventos.extend(eventos)
         danos = self.actividad.decidir(t, foto)
-        self.defensor.observar(t, proyectar_contactos(self.eventos[inicio_eventos:]))
-        self.defensor.atender(t)
         # Evaluador separado: la verdad de infeccion nunca vuelve al detector.
         for evento in self.eventos[inicio_eventos:]:
             if evento['tipo'] == 'alerta':

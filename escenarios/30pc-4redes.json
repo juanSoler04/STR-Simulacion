@@ -1,0 +1,2308 @@
+{
+  "version": 6,
+  "id": "30pc-4redes",
+  "departamentos": [
+    "empresa"
+  ],
+  "vlans": [
+    {
+      "id": 1,
+      "nombre": "Red 1",
+      "subred": "10.0.1.0/24"
+    },
+    {
+      "id": 2,
+      "nombre": "Red 2",
+      "subred": "10.0.2.0/24"
+    },
+    {
+      "id": 3,
+      "nombre": "Red 3",
+      "subred": "10.0.3.0/24"
+    },
+    {
+      "id": 4,
+      "nombre": "Red 4",
+      "subred": "10.0.4.0/24"
+    }
+  ],
+  "equipos": [
+    {
+      "id": "pc01",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.1.2/24",
+          "vlan": 1,
+          "gateway": "10.0.1.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "PROPAGANDO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc02",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.1.3/24",
+          "vlan": 1,
+          "gateway": "10.0.1.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc03",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.1.4/24",
+          "vlan": 1,
+          "gateway": "10.0.1.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc04",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.1.5/24",
+          "vlan": 1,
+          "gateway": "10.0.1.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc05",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.1.6/24",
+          "vlan": 1,
+          "gateway": "10.0.1.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc06",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.1.7/24",
+          "vlan": 1,
+          "gateway": "10.0.1.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc07",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.1.8/24",
+          "vlan": 1,
+          "gateway": "10.0.1.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc08",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.1.9/24",
+          "vlan": 1,
+          "gateway": "10.0.1.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc09",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.2.2/24",
+          "vlan": 2,
+          "gateway": "10.0.2.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc10",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.2.3/24",
+          "vlan": 2,
+          "gateway": "10.0.2.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": false
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc11",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.2.4/24",
+          "vlan": 2,
+          "gateway": "10.0.2.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc12",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.2.5/24",
+          "vlan": 2,
+          "gateway": "10.0.2.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": false
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc13",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.2.6/24",
+          "vlan": 2,
+          "gateway": "10.0.2.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc14",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.2.7/24",
+          "vlan": 2,
+          "gateway": "10.0.2.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc15",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.2.8/24",
+          "vlan": 2,
+          "gateway": "10.0.2.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc16",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.2.9/24",
+          "vlan": 2,
+          "gateway": "10.0.2.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": false
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc17",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.3.2/24",
+          "vlan": 3,
+          "gateway": "10.0.3.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": false
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc18",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.3.3/24",
+          "vlan": 3,
+          "gateway": "10.0.3.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": false
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc19",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.3.4/24",
+          "vlan": 3,
+          "gateway": "10.0.3.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": false
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc20",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.3.5/24",
+          "vlan": 3,
+          "gateway": "10.0.3.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": false
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc21",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.3.6/24",
+          "vlan": 3,
+          "gateway": "10.0.3.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc22",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.3.7/24",
+          "vlan": 3,
+          "gateway": "10.0.3.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc23",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.3.8/24",
+          "vlan": 3,
+          "gateway": "10.0.3.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": false
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc24",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.4.2/24",
+          "vlan": 4,
+          "gateway": "10.0.4.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc25",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.4.3/24",
+          "vlan": 4,
+          "gateway": "10.0.4.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc26",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.4.4/24",
+          "vlan": 4,
+          "gateway": "10.0.4.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc27",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.4.5/24",
+          "vlan": 4,
+          "gateway": "10.0.4.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc28",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.4.6/24",
+          "vlan": 4,
+          "gateway": "10.0.4.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc29",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.4.7/24",
+          "vlan": 4,
+          "gateway": "10.0.4.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    },
+    {
+      "id": "pc30",
+      "departamento": "empresa",
+      "interfaces": [
+        {
+          "ip": "10.0.4.8/24",
+          "vlan": 4,
+          "gateway": "10.0.4.1"
+        }
+      ],
+      "estado": {
+        "infeccion": "LIMPIO",
+        "vulnerable": true
+      },
+      "rol": "estacion",
+      "servicios": [
+        "smb"
+      ],
+      "firewall": {
+        "predeterminada": "permitir",
+        "reglas": []
+      }
+    }
+  ],
+  "switches": [
+    {
+      "id": "switch1",
+      "capacidad": 48,
+      "puertos": [
+        {
+          "numero": 0,
+          "modo": "acceso",
+          "vlans": [
+            1
+          ]
+        },
+        {
+          "numero": 1,
+          "modo": "acceso",
+          "vlans": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "modo": "acceso",
+          "vlans": [
+            1
+          ]
+        },
+        {
+          "numero": 3,
+          "modo": "acceso",
+          "vlans": [
+            1
+          ]
+        },
+        {
+          "numero": 4,
+          "modo": "acceso",
+          "vlans": [
+            1
+          ]
+        },
+        {
+          "numero": 5,
+          "modo": "acceso",
+          "vlans": [
+            1
+          ]
+        },
+        {
+          "numero": 6,
+          "modo": "acceso",
+          "vlans": [
+            1
+          ]
+        },
+        {
+          "numero": 7,
+          "modo": "acceso",
+          "vlans": [
+            1
+          ]
+        },
+        {
+          "numero": 30,
+          "modo": "acceso",
+          "vlans": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch2",
+      "capacidad": 48,
+      "puertos": [
+        {
+          "numero": 0,
+          "modo": "acceso",
+          "vlans": [
+            2
+          ]
+        },
+        {
+          "numero": 1,
+          "modo": "acceso",
+          "vlans": [
+            2
+          ]
+        },
+        {
+          "numero": 2,
+          "modo": "acceso",
+          "vlans": [
+            2
+          ]
+        },
+        {
+          "numero": 3,
+          "modo": "acceso",
+          "vlans": [
+            2
+          ]
+        },
+        {
+          "numero": 4,
+          "modo": "acceso",
+          "vlans": [
+            2
+          ]
+        },
+        {
+          "numero": 5,
+          "modo": "acceso",
+          "vlans": [
+            2
+          ]
+        },
+        {
+          "numero": 6,
+          "modo": "acceso",
+          "vlans": [
+            2
+          ]
+        },
+        {
+          "numero": 7,
+          "modo": "acceso",
+          "vlans": [
+            2
+          ]
+        },
+        {
+          "numero": 30,
+          "modo": "acceso",
+          "vlans": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch3",
+      "capacidad": 48,
+      "puertos": [
+        {
+          "numero": 0,
+          "modo": "acceso",
+          "vlans": [
+            3
+          ]
+        },
+        {
+          "numero": 1,
+          "modo": "acceso",
+          "vlans": [
+            3
+          ]
+        },
+        {
+          "numero": 2,
+          "modo": "acceso",
+          "vlans": [
+            3
+          ]
+        },
+        {
+          "numero": 3,
+          "modo": "acceso",
+          "vlans": [
+            3
+          ]
+        },
+        {
+          "numero": 4,
+          "modo": "acceso",
+          "vlans": [
+            3
+          ]
+        },
+        {
+          "numero": 5,
+          "modo": "acceso",
+          "vlans": [
+            3
+          ]
+        },
+        {
+          "numero": 6,
+          "modo": "acceso",
+          "vlans": [
+            3
+          ]
+        },
+        {
+          "numero": 30,
+          "modo": "acceso",
+          "vlans": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch4",
+      "capacidad": 48,
+      "puertos": [
+        {
+          "numero": 0,
+          "modo": "acceso",
+          "vlans": [
+            4
+          ]
+        },
+        {
+          "numero": 1,
+          "modo": "acceso",
+          "vlans": [
+            4
+          ]
+        },
+        {
+          "numero": 2,
+          "modo": "acceso",
+          "vlans": [
+            4
+          ]
+        },
+        {
+          "numero": 3,
+          "modo": "acceso",
+          "vlans": [
+            4
+          ]
+        },
+        {
+          "numero": 4,
+          "modo": "acceso",
+          "vlans": [
+            4
+          ]
+        },
+        {
+          "numero": 5,
+          "modo": "acceso",
+          "vlans": [
+            4
+          ]
+        },
+        {
+          "numero": 6,
+          "modo": "acceso",
+          "vlans": [
+            4
+          ]
+        },
+        {
+          "numero": 30,
+          "modo": "acceso",
+          "vlans": [
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "routers": [
+    {
+      "id": "router1",
+      "capacidad": 8,
+      "enrutamiento": true,
+      "puertos": [
+        {
+          "numero": 0,
+          "vlan": 1,
+          "ip": "10.0.1.1/24"
+        },
+        {
+          "numero": 1,
+          "vlan": 2,
+          "ip": "10.0.2.1/24"
+        },
+        {
+          "numero": 2,
+          "vlan": 3,
+          "ip": "10.0.3.1/24"
+        },
+        {
+          "numero": 3,
+          "vlan": 4,
+          "ip": "10.0.4.1/24"
+        }
+      ],
+      "rutas": [
+        {
+          "destino": "10.0.1.0/24",
+          "puerto": 0
+        },
+        {
+          "destino": "10.0.2.0/24",
+          "puerto": 1
+        },
+        {
+          "destino": "10.0.3.0/24",
+          "puerto": 2
+        },
+        {
+          "destino": "10.0.4.0/24",
+          "puerto": 3
+        }
+      ],
+      "permisos": [
+        {
+          "entrada": 1,
+          "salida": 2
+        },
+        {
+          "entrada": 1,
+          "salida": 3
+        },
+        {
+          "entrada": 1,
+          "salida": 4
+        },
+        {
+          "entrada": 2,
+          "salida": 1
+        },
+        {
+          "entrada": 2,
+          "salida": 3
+        },
+        {
+          "entrada": 2,
+          "salida": 4
+        },
+        {
+          "entrada": 3,
+          "salida": 1
+        },
+        {
+          "entrada": 3,
+          "salida": 2
+        },
+        {
+          "entrada": 3,
+          "salida": 4
+        },
+        {
+          "entrada": 4,
+          "salida": 1
+        },
+        {
+          "entrada": 4,
+          "salida": 2
+        },
+        {
+          "entrada": 4,
+          "salida": 3
+        }
+      ]
+    }
+  ],
+  "enlaces": [
+    {
+      "a": {
+        "dispositivo": "pc01",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch1",
+        "puerto": 0
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc02",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch1",
+        "puerto": 1
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc03",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch1",
+        "puerto": 2
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc04",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch1",
+        "puerto": 3
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc05",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch1",
+        "puerto": 4
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc06",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch1",
+        "puerto": 5
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc07",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch1",
+        "puerto": 6
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc08",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch1",
+        "puerto": 7
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "router1",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch1",
+        "puerto": 30
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc09",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch2",
+        "puerto": 0
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc10",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch2",
+        "puerto": 1
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc11",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch2",
+        "puerto": 2
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc12",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch2",
+        "puerto": 3
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc13",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch2",
+        "puerto": 4
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc14",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch2",
+        "puerto": 5
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc15",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch2",
+        "puerto": 6
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc16",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch2",
+        "puerto": 7
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "router1",
+        "puerto": 1
+      },
+      "b": {
+        "dispositivo": "switch2",
+        "puerto": 30
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc17",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch3",
+        "puerto": 0
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc18",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch3",
+        "puerto": 1
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc19",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch3",
+        "puerto": 2
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc20",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch3",
+        "puerto": 3
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc21",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch3",
+        "puerto": 4
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc22",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch3",
+        "puerto": 5
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc23",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch3",
+        "puerto": 6
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "router1",
+        "puerto": 2
+      },
+      "b": {
+        "dispositivo": "switch3",
+        "puerto": 30
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc24",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch4",
+        "puerto": 0
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc25",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch4",
+        "puerto": 1
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc26",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch4",
+        "puerto": 2
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc27",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch4",
+        "puerto": 3
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc28",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch4",
+        "puerto": 4
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc29",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch4",
+        "puerto": 5
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "pc30",
+        "puerto": 0
+      },
+      "b": {
+        "dispositivo": "switch4",
+        "puerto": 6
+      }
+    },
+    {
+      "a": {
+        "dispositivo": "router1",
+        "puerto": 3
+      },
+      "b": {
+        "dispositivo": "switch4",
+        "puerto": 30
+      }
+    }
+  ],
+  "catalogo_servicios": [
+    "smb",
+    "dominio",
+    "administracion"
+  ],
+  "politica": {
+    "nombre": "permisivo",
+    "predeterminada": "permitir",
+    "reglas": []
+  },
+  "propagacion": {
+    "mecanismo": "worm",
+    "servicio": "smb",
+    "presupuesto_descubrimiento": 3,
+    "presupuesto_intentos": 1,
+    "preferencia_local": 0.8,
+    "redes_descubrimiento": [
+      "10.0.0.0/21"
+    ],
+    "conocimiento_inicial": []
+  },
+  "actividad": {
+    "horizonte": 200,
+    "recursos": [
+      {
+        "id": "local-pc01",
+        "equipo": "pc01",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc01"
+        ],
+        "escritores": [
+          "pc01"
+        ]
+      },
+      {
+        "id": "local-pc02",
+        "equipo": "pc02",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc02"
+        ],
+        "escritores": [
+          "pc02"
+        ]
+      },
+      {
+        "id": "local-pc03",
+        "equipo": "pc03",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc03"
+        ],
+        "escritores": [
+          "pc03"
+        ]
+      },
+      {
+        "id": "local-pc04",
+        "equipo": "pc04",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc04"
+        ],
+        "escritores": [
+          "pc04"
+        ]
+      },
+      {
+        "id": "local-pc05",
+        "equipo": "pc05",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc05"
+        ],
+        "escritores": [
+          "pc05"
+        ]
+      },
+      {
+        "id": "local-pc06",
+        "equipo": "pc06",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc06"
+        ],
+        "escritores": [
+          "pc06"
+        ]
+      },
+      {
+        "id": "local-pc07",
+        "equipo": "pc07",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc07"
+        ],
+        "escritores": [
+          "pc07"
+        ]
+      },
+      {
+        "id": "local-pc08",
+        "equipo": "pc08",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc08"
+        ],
+        "escritores": [
+          "pc08"
+        ]
+      },
+      {
+        "id": "local-pc09",
+        "equipo": "pc09",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc09"
+        ],
+        "escritores": [
+          "pc09"
+        ]
+      },
+      {
+        "id": "local-pc10",
+        "equipo": "pc10",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc10"
+        ],
+        "escritores": [
+          "pc10"
+        ]
+      },
+      {
+        "id": "local-pc11",
+        "equipo": "pc11",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc11"
+        ],
+        "escritores": [
+          "pc11"
+        ]
+      },
+      {
+        "id": "local-pc12",
+        "equipo": "pc12",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc12"
+        ],
+        "escritores": [
+          "pc12"
+        ]
+      },
+      {
+        "id": "local-pc13",
+        "equipo": "pc13",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc13"
+        ],
+        "escritores": [
+          "pc13"
+        ]
+      },
+      {
+        "id": "local-pc14",
+        "equipo": "pc14",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc14"
+        ],
+        "escritores": [
+          "pc14"
+        ]
+      },
+      {
+        "id": "local-pc15",
+        "equipo": "pc15",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc15"
+        ],
+        "escritores": [
+          "pc15"
+        ]
+      },
+      {
+        "id": "local-pc16",
+        "equipo": "pc16",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc16"
+        ],
+        "escritores": [
+          "pc16"
+        ]
+      },
+      {
+        "id": "local-pc17",
+        "equipo": "pc17",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc17"
+        ],
+        "escritores": [
+          "pc17"
+        ]
+      },
+      {
+        "id": "local-pc18",
+        "equipo": "pc18",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc18"
+        ],
+        "escritores": [
+          "pc18"
+        ]
+      },
+      {
+        "id": "local-pc19",
+        "equipo": "pc19",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc19"
+        ],
+        "escritores": [
+          "pc19"
+        ]
+      },
+      {
+        "id": "local-pc20",
+        "equipo": "pc20",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc20"
+        ],
+        "escritores": [
+          "pc20"
+        ]
+      },
+      {
+        "id": "local-pc21",
+        "equipo": "pc21",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc21"
+        ],
+        "escritores": [
+          "pc21"
+        ]
+      },
+      {
+        "id": "local-pc22",
+        "equipo": "pc22",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc22"
+        ],
+        "escritores": [
+          "pc22"
+        ]
+      },
+      {
+        "id": "local-pc23",
+        "equipo": "pc23",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc23"
+        ],
+        "escritores": [
+          "pc23"
+        ]
+      },
+      {
+        "id": "local-pc24",
+        "equipo": "pc24",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc24"
+        ],
+        "escritores": [
+          "pc24"
+        ]
+      },
+      {
+        "id": "local-pc25",
+        "equipo": "pc25",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc25"
+        ],
+        "escritores": [
+          "pc25"
+        ]
+      },
+      {
+        "id": "local-pc26",
+        "equipo": "pc26",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc26"
+        ],
+        "escritores": [
+          "pc26"
+        ]
+      },
+      {
+        "id": "local-pc27",
+        "equipo": "pc27",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc27"
+        ],
+        "escritores": [
+          "pc27"
+        ]
+      },
+      {
+        "id": "local-pc28",
+        "equipo": "pc28",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc28"
+        ],
+        "escritores": [
+          "pc28"
+        ]
+      },
+      {
+        "id": "local-pc29",
+        "equipo": "pc29",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc29"
+        ],
+        "escritores": [
+          "pc29"
+        ]
+      },
+      {
+        "id": "local-pc30",
+        "equipo": "pc30",
+        "unidades": 10,
+        "criticidad": 1,
+        "lectores": [
+          "pc30"
+        ],
+        "escritores": [
+          "pc30"
+        ]
+      }
+    ],
+    "tareas": [
+      {
+        "id": "trabajo-pc01",
+        "rol": "estacion",
+        "origenes": [
+          "pc01"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc02",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc02",
+        "rol": "estacion",
+        "origenes": [
+          "pc02"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc03",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc03",
+        "rol": "estacion",
+        "origenes": [
+          "pc03"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc04",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc04",
+        "rol": "estacion",
+        "origenes": [
+          "pc04"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc05",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc05",
+        "rol": "estacion",
+        "origenes": [
+          "pc05"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc06",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc06",
+        "rol": "estacion",
+        "origenes": [
+          "pc06"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc07",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc07",
+        "rol": "estacion",
+        "origenes": [
+          "pc07"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc08",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc08",
+        "rol": "estacion",
+        "origenes": [
+          "pc08"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc09",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc09",
+        "rol": "estacion",
+        "origenes": [
+          "pc09"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc10",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc10",
+        "rol": "estacion",
+        "origenes": [
+          "pc10"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc11",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc11",
+        "rol": "estacion",
+        "origenes": [
+          "pc11"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc12",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc12",
+        "rol": "estacion",
+        "origenes": [
+          "pc12"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc13",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc13",
+        "rol": "estacion",
+        "origenes": [
+          "pc13"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc14",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc14",
+        "rol": "estacion",
+        "origenes": [
+          "pc14"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc15",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc15",
+        "rol": "estacion",
+        "origenes": [
+          "pc15"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc16",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc16",
+        "rol": "estacion",
+        "origenes": [
+          "pc16"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc17",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc17",
+        "rol": "estacion",
+        "origenes": [
+          "pc17"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc18",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc18",
+        "rol": "estacion",
+        "origenes": [
+          "pc18"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc19",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc19",
+        "rol": "estacion",
+        "origenes": [
+          "pc19"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc20",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc20",
+        "rol": "estacion",
+        "origenes": [
+          "pc20"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc21",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc21",
+        "rol": "estacion",
+        "origenes": [
+          "pc21"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc22",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc22",
+        "rol": "estacion",
+        "origenes": [
+          "pc22"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc23",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc23",
+        "rol": "estacion",
+        "origenes": [
+          "pc23"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc24",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc24",
+        "rol": "estacion",
+        "origenes": [
+          "pc24"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc25",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc25",
+        "rol": "estacion",
+        "origenes": [
+          "pc25"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc26",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc26",
+        "rol": "estacion",
+        "origenes": [
+          "pc26"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc27",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc27",
+        "rol": "estacion",
+        "origenes": [
+          "pc27"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc28",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc28",
+        "rol": "estacion",
+        "origenes": [
+          "pc28"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc29",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc29",
+        "rol": "estacion",
+        "origenes": [
+          "pc29"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc30",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "trabajo-pc30",
+        "rol": "estacion",
+        "origenes": [
+          "pc30"
+        ],
+        "periodo": 1,
+        "dependencias": [
+          {
+            "destino": "pc01",
+            "servicio": "smb",
+            "operacion": "servicio"
+          }
+        ]
+      }
+    ]
+  },
+  "defensa": {
+    "activo": false,
+    "horizonte": 200,
+    "cobertura": 0,
+    "prob_observacion": 0,
+    "falsas_alertas": 0,
+    "ventana": 3,
+    "umbral": 1,
+    "capacidad": 0,
+    "prioridad": "fifo",
+    "respuesta": "pc",
+    "espera": 3,
+    "s1": false,
+    "umbral_switch": 3,
+    "intervenciones": [
+      {
+        "tipo": "pc",
+        "demora": 1,
+        "duracion": 3
+      },
+      {
+        "tipo": "puerto",
+        "demora": 1,
+        "duracion": 2
+      },
+      {
+        "tipo": "segmento",
+        "demora": 1,
+        "duracion": 4
+      },
+      {
+        "tipo": "switch",
+        "demora": 1,
+        "duracion": 3
+      }
+    ],
+    "limpiar": false,
+    "demora_limpieza": 1,
+    "restaurar": false,
+    "demora_restauracion": 2,
+    "parchear": false,
+    "parcheo_inicial": 0,
+    "prioridad_parcheo": "aleatoria",
+    "campanas": [],
+    "criticidades": []
+  }
+}

@@ -33,10 +33,12 @@ class PoliticasTests(unittest.TestCase):
         self.assertEqual((bloqueado.motivo, bloqueado.regla), ('regla_denegada', 'bloquear-smb-estaciones'))
         self.assertTrue(m.evaluar_solicitud(A, S, 'smb').permitido)
         m.step()
+        self.assertEqual(m.equipos()[S].infeccion, 'LIMPIO')
+        m.step()
         self.assertEqual(m.equipos()[B].infeccion, 'LIMPIO')
         self.assertEqual(m.equipos()[S].infeccion, 'LATENTE')
-        contacto = next(e for e in m.eventos if e['tipo'] == 'intento' and e['destino'] == B)
-        self.assertFalse(contacto['exito'])
+        contacto = next(e for e in m.eventos if e['tipo'] == 'descubrimiento' and e['destino'] == B)
+        self.assertNotIn(m.equipos()[B].ip,m.propagador.conocidos[A])
         self.assertEqual(contacto['motivo'], bloqueado.motivo)
         self.assertTrue(m.G.edges['switch1', B]['activo'])
 
@@ -142,6 +144,7 @@ class PoliticasTests(unittest.TestCase):
     def test_permitir_contacto_no_garantiza_exito_de_compromiso(self):
         m = self.modelo(perfil='permisivo', prob_infeccion=0)
         self.assertTrue(m.consultar_contacto(A, B, 'smb', contexto='ataque').permitido)
+        m.step()
         m.step()
         self.assertEqual(m.equipos()[B].infeccion, 'LIMPIO')
         self.assertTrue(any(e['tipo'] == 'intento' and e['contacto_permitido'] and not e['exito'] for e in m.eventos))

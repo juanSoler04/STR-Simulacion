@@ -1,0 +1,47 @@
+{
+  "casos": [
+    {
+      "escenario": "../escenarios/30pc-1redes.json",
+      "id": "30pc-1redes",
+      "parametros": {
+        "prob_infeccion": 0.6,
+        "tiempo_t": 20,
+        "latencia": 1,
+        "propaga_cifrado": false,
+        "proporcion_desactualizadas": 0.7
+      }
+    },
+    {
+      "escenario": "../escenarios/30pc-2redes.json",
+      "id": "30pc-2redes",
+      "parametros": {
+        "prob_infeccion": 0.6,
+        "tiempo_t": 20,
+        "latencia": 1,
+        "propaga_cifrado": false,
+        "proporcion_desactualizadas": 0.7
+      }
+    },
+    {
+      "escenario": "../escenarios/30pc-4redes.json",
+      "id": "30pc-4redes",
+      "parametros": {
+        "prob_infeccion": 0.6,
+        "tiempo_t": 20,
+        "latencia": 1,
+        "propaga_cifrado": false,
+        "proporcion_desactualizadas": 0.7
+      }
+    }
+  ],
+  "horizonte": 200,
+  "id": "comparacion-30pc",
+  "semillas": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "version": 1
+}

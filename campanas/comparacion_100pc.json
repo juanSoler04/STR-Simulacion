@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "comparacion-100pc",
+  "horizonte": 400,
+  "semillas": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "casos": [
+    {
+      "id": "100pc-1redes",
+      "escenario": "../escenarios/100pc-1redes.json",
+      "parametros": {
+        "prob_infeccion": 0.6,
+        "tiempo_t": 20,
+        "latencia": 1,
+        "propaga_cifrado": false,
+        "proporcion_desactualizadas": 0.7
+      }
+    },
+    {
+      "id": "100pc-2redes",
+      "escenario": "../escenarios/100pc-2redes.json",
+      "parametros": {
+        "prob_infeccion": 0.6,
+        "tiempo_t": 20,
+        "latencia": 1,
+        "propaga_cifrado": false,
+        "proporcion_desactualizadas": 0.7
+      }
+    },
+    {
+      "id": "100pc-4redes",
+      "escenario": "../escenarios/100pc-4redes.json",
+      "parametros": {
+        "prob_infeccion": 0.6,
+        "tiempo_t": 20,
+        "latencia": 1,
+        "propaga_cifrado": false,
+        "proporcion_desactualizadas": 0.7
+      }
+    }
+  ]
+}

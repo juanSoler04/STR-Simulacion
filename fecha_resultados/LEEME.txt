@@ -1,0 +1,36 @@
+RESULTADOS DE LA VERSION 12 - 2026-12-07
+
+Abrir informe.html para recorrer tablas y figuras, o informe_y_graficos.pdf para compartir.
+
+ARCHIVOS
+- resultados_corridas.csv: una fila por corrida; contiene resultados y parametros constantes.
+- resumen_estadistico.csv: medias, IC95%, mediana, rango y frecuencia de brote por celda.
+- resumen.csv: resumen simple generado por el ejecutor.
+- efectos_actualizacion_pareados.csv: diferencias contra 0% usando las mismas semillas.
+- efectos_topologia_pareados.csv: diferencias entre 2/4 redes y 1 red con igual cobertura y semilla.
+- series_por_tick.csv: trayectoria de cada corrida, incluyendo tick cero.
+- 01...06*.png y .pdf: figuras individuales.
+- corridas/: datos detallados, equipos automaticos y configuracion efectiva por corrida.
+- configuracion.json / manifiesto.json: diseno y entorno de la campana.
+- validacion.json: comparacion exacta con el motor completo.
+- control_calidad.json: integridad, asignacion de tratamientos y series.
+- fuentes/ y fuentes_sha256.json: codigo utilizado, congelado antes de empezar.
+- ejecutar_campana.py / analizar_resultados.py: scripts reproducibles.
+
+COLUMNAS PRINCIPALES
+porcentaje_auto: porcentaje habilitado para actualizacion automatica; no es la probabilidad por tick.
+redes: 1, 2 o 4 subredes enrutadas.
+semilla: identifica la replica pareada; 42 a 71.
+automaticas: cantidad exacta de PCs habilitadas, incluidas las que luego se infectan.
+comprometidas_finales: PCs comprometidas alguna vez, incluyendo paciente cero.
+cifradas_finales: PCs cifradas al tick 400.
+actualizadas_finales: PCs cuya version NO es vulnerable en el tick final, aunque podrian estar infectadas.
+actualizaciones: cantidad de instalaciones de versiones nuevas; una PC puede actualizar mas de una vez.
+t25 / t50: primer tick con al menos 25 / 50 PCs comprometidas. Celda vacia = no alcanzado en 400 ticks.
+ultima_version / ultima_vulnerable: estado del catalogo compartido, independiente de la topologia.
+propagando: PCs que pueden emitir el worm en ese tick (excluye cifradas).
+IC95%: intervalo bootstrap de la media, con 10.000 remuestreos entre semillas. Exploratorio.
+Diferencia pareada negativa: menor compromiso que la referencia.
+
+Una proporcion inicial de desactualizadas de 0,70 produce 70 estaciones sanas desactualizadas,
+mas el paciente cero: 71 PCs vulnerables y 29 seguras al inicio. No cambia entre tratamientos.
