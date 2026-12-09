@@ -3,7 +3,7 @@ import unittest
 import mesa
 import networkx as nx
 
-from modelo_agentes import ComputadoraAgent, Router, Switch
+from source.modelo_agentes import ComputadoraAgent, Router, Switch
 
 
 class RouterTests(unittest.TestCase):

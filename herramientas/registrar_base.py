@@ -17,7 +17,7 @@ import sys
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
-from mvp_ransomworm import RedSimpleMVP
+from source.mvp_ransomworm import RedSimpleMVP
 
 
 def historial():
@@ -47,7 +47,7 @@ def main():
 
     guardar('git-status.txt', git('status', '--short', '--untracked-files=all'))
     guardar('cambios-tracked.patch', git('diff', '--binary', 'HEAD'))
-    archivos = [*RAIZ.glob('*.py'), *RAIZ.glob('requirements*.txt'),
+    archivos = [*RAIZ.glob('*.py'), *RAIZ.joinpath('source').rglob('*.py'), *RAIZ.glob('requirements*.txt'),
                 RAIZ / '.gitignore', *sorted((RAIZ / 'test').glob('*.py')),
                 *sorted((RAIZ / 'escenarios').rglob('*.json'))]
     hashes = {}

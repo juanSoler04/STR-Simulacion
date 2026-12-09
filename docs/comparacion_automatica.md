@@ -19,4 +19,4 @@ La tabla muestra compromiso acumulado, cifrado, PCs con version segura al cierre
 
 La carpeta `resultados/automaticas` contiene configuracion, resultados por corrida, resumen, series, grafico y una lectura de los resultados. El experimento ejecuta todo el horizonte: no considera que el estado del SO sea permanente tras cifrarse los infectados. Las subredes tienen router permisivo; no son aislamiento de seguridad.
 
-CLI: crear un JSON con `niveles`, `replicas`, `horizonte`, `semilla` y `parametros`; ejecutar `.venv/Scripts/python.exe comparacion_automatica.py --config archivo.json --salida resultados/nueva-campana`.
+CLI: crear un JSON con `niveles`, `replicas`, `horizonte`, `semilla` y `parametros`; ejecutar `.venv/Scripts/python.exe main.py comparar --config archivo.json --salida resultados/nueva-campana`.

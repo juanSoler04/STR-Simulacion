@@ -10,8 +10,8 @@ import sys
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
-from mvp_ransomworm import RedSimpleMVP
-from politicas_red import PERFILES
+from source.mvp_ransomworm import RedSimpleMVP
+from source.politicas_red import PERFILES
 
 
 def main():
@@ -42,8 +42,8 @@ def main():
     prueba = dict(configuracion=m.G.graph['escenario'], semilla=m.semilla,
                   parametros=dict(prob_infeccion=1, prob_defensa_it=0, tiempo_t=3, latencia=1),
                   solicitud_legitima=solicitud, historia=m.historia, eventos=m.eventos)
-    fuentes = ['mvp_ransomworm.py', 'modelo_agentes.py', 'politicas_red.py',
-               'conectividad.py', 'escenarios_red.py', 'topologia.py', 'gui_ransomworm.py',
+    fuentes = ['source/mvp_ransomworm.py', 'source/modelo_agentes.py', 'source/politicas_red.py',
+               'source/conectividad.py', 'source/escenarios_red.py', 'source/topologia.py', 'source/gui_ransomworm.py',
                'test/test_politicas.py', 'test/test_fases.py', 'test/test_gui.py',
                'test/test_escenarios.py', 'escenarios/esquema-v1.json', 'escenarios/esquema-v2.json',
                'escenarios/empresa_servicios.json', 'escenarios/minimos/servicios_smb.json',

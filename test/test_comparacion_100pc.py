@@ -3,9 +3,9 @@ from copy import deepcopy
 from pathlib import Path
 import unittest
 
-from escenarios_comparacion import casos_100_pc, escenario_empresarial
-from escenarios_red import leer_escenario
-from experimentos import materializar
+from source.escenarios_comparacion import casos_100_pc, escenario_empresarial
+from source.escenarios_red import leer_escenario
+from source.experimentos import materializar
 
 
 class Comparacion100Tests(unittest.TestCase):
@@ -40,7 +40,7 @@ class Comparacion100Tests(unittest.TestCase):
 
     def test_gui_carga_las_tres_distribuciones(self):
         import tkinter as tk
-        from gui_ransomworm import SimulacionGUI
+        from source.gui_ransomworm import SimulacionGUI
         root=tk.Tk();root.withdraw();app=SimulacionGUI(root)
         try:
             self.assertEqual(set(app.casos),{'100pc-1redes','100pc-2redes','100pc-4redes'})

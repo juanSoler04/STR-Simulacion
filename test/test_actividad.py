@@ -1,7 +1,7 @@
 from copy import deepcopy
 import unittest
-from escenarios_red import leer_escenario
-from mvp_ransomworm import RedSimpleMVP
+from source.escenarios_red import leer_escenario
+from source.mvp_ransomworm import RedSimpleMVP
 
 
 def escenario():

@@ -1,8 +1,8 @@
 """La defensa autom?tica queda deshabilitada incluso con configuraci?n heredada."""
 from copy import deepcopy
 import unittest
-from mvp_ransomworm import RedSimpleMVP
-from escenarios_red import leer_escenario
+from source.mvp_ransomworm import RedSimpleMVP
+from source.escenarios_red import leer_escenario
 from test.ayudas import contactos_conocidos
 
 

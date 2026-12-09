@@ -4,9 +4,9 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from escenarios_red import leer_escenario
-from mvp_ransomworm import RedSimpleMVP
-from propagacion import seleccionar_destinos
+from source.escenarios_red import leer_escenario
+from source.mvp_ransomworm import RedSimpleMVP
+from source.propagacion import seleccionar_destinos
 from test.ayudas import contactos_conocidos
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -233,7 +233,7 @@ class PropagacionTests(unittest.TestCase):
                  dict(conocimiento_inicial=[dict(origen=A, direcciones=['999.1.1.1'])]),
                  dict(conocimiento_inicial=[dict(origen=A, direcciones=[])] * 2)]
         for caso in casos:
-            with self.subTest(caso=caso), patch('topologia.ComputadoraAgent') as agente:
+            with self.subTest(caso=caso), patch('source.topologia.ComputadoraAgent') as agente:
                 with self.assertRaises(ValueError):
                     self.modelo(propagacion=caso)
                 agente.assert_not_called()

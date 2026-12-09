@@ -18,14 +18,14 @@ def main():
     p.add_argument('--salida',type=Path,default=RAIZ/'docs/evidencia/gui')
     a=p.parse_args();a.salida.mkdir(parents=True,exist_ok=True)
     with (a.salida/'pruebas-completas.txt').open('w',encoding='utf-8') as f:
-        r=subprocess.run([sys.executable,'-m','unittest','discover','-v'],cwd=RAIZ,stdout=f,stderr=subprocess.STDOUT)
+        r=subprocess.run([sys.executable,'-m','unittest','discover','-s','test','-v'],cwd=RAIZ,stdout=f,stderr=subprocess.STDOUT)
     pruebas=(a.salida/'pruebas-completas.txt').read_text(encoding='utf-8')
     if r.returncode:
         print(pruebas[-5000:]);raise SystemExit(r.returncode)
     codigo=f"""import sys
 sys.path.insert(0,{str(RAIZ)!r})
 import tkinter as tk
-from gui_ransomworm import SimulacionGUI
+from source.gui_ransomworm import SimulacionGUI
 root=tk.Tk();root.withdraw();app=SimulacionGUI(root)
 app.caso_variable.set('E4-d3-c1');app.horizonte_variable.set('6')
 assert app.cargar_experimento()
@@ -39,7 +39,7 @@ print('Tk y catalogo correctos desde una carpeta externa.')
         resultado=subprocess.run([sys.executable,'-c',codigo],cwd=carpeta,capture_output=True,text=True)
     (a.salida/'arranque-externo.txt').write_text(resultado.stdout+resultado.stderr,encoding='utf-8')
     if resultado.returncode:raise RuntimeError(resultado.stderr)
-    entradas=['gui_ransomworm.py','gui_paneles.py','experimentos.py','diseno_experimental.py',
+    entradas=['source/gui_ransomworm.py','source/gui_paneles.py','source/experimentos.py','source/diseno_experimental.py',
               'test/test_gui.py','requirements-gui.txt','herramientas/verificar_gui.py']
     cfg=Path(sys.prefix)/'pyvenv.cfg'
     evidencia=dict(pruebas=int(re.search(r'Ran (\d+) tests',pruebas).group(1)),resultado='OK',

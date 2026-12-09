@@ -1,9 +1,9 @@
 from copy import deepcopy
 import unittest
 
-from actualizaciones import configurar_actualizaciones
-from escenarios_comparacion import casos_30_pc
-from experimentos import materializar, configuracion_efectiva
+from source.actualizaciones import configurar_actualizaciones
+from source.escenarios_comparacion import casos_30_pc
+from source.experimentos import materializar, configuracion_efectiva
 
 
 class ActualizacionesTests(unittest.TestCase):

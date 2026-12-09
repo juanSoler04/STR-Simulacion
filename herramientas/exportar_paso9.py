@@ -8,8 +8,8 @@ import statistics
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from experimentos import cargar, guardar, verificar_completa, huella
-from diseno_experimental import catalogo
+from source.experimentos import cargar, guardar, verificar_completa, huella
+from source.diseno_experimental import catalogo
 
 
 def exportar(raiz,salida):

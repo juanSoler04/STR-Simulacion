@@ -4,8 +4,8 @@ import sys
 import tempfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from experimentos import RAIZ, cargar, ejecutar_campana, guardar
-from metricas import reconstruir
+from source.experimentos import RAIZ, cargar, ejecutar_campana, guardar
+from source.metricas import reconstruir
 
 
 def main():

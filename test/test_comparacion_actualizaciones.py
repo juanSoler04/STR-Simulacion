@@ -1,7 +1,7 @@
 from copy import deepcopy
 import unittest
 from herramientas.comparar_actualizaciones import preparar_casos, ejecutar_prueba, estadisticas
-from experimentos import materializar
+from source.experimentos import materializar
 
 
 class ComparacionActualizacionesTests(unittest.TestCase):

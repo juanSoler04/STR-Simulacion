@@ -10,8 +10,8 @@ import sys
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
-from escenarios_red import leer_escenario
-from mvp_ransomworm import RedSimpleMVP
+from source.escenarios_red import leer_escenario
+from source.mvp_ransomworm import RedSimpleMVP
 
 
 def capturar(nombre, config, **opciones):
@@ -52,8 +52,8 @@ def main():
     assert casos[0]['historia'][2]['equipos']['pc-b']['infeccion'] == 'LATENTE'
     assert all(not any(e['tipo'] == 'compromiso' for e in c['eventos']) for c in casos[1:4])
     assert all(e['motivo'] == 'destino_inexistente' for e in casos[5]['eventos'] if e['tipo'] == 'intento')
-    fuentes = ['mvp_ransomworm.py', 'propagacion.py', 'politicas_red.py', 'modelo_agentes.py',
-               'conectividad.py', 'escenarios_red.py', 'topologia.py', 'gui_ransomworm.py',
+    fuentes = ['source/mvp_ransomworm.py', 'source/propagacion.py', 'source/politicas_red.py', 'source/modelo_agentes.py',
+               'source/conectividad.py', 'source/escenarios_red.py', 'source/topologia.py', 'source/gui_ransomworm.py',
                'test/test_propagacion.py', 'test/test_fases.py', 'test/test_politicas.py',
                'test/test_gui.py', 'test/test_escenarios.py', 'test/ayudas.py',
                'escenarios/esquema-v1.json', 'escenarios/esquema-v2.json', 'escenarios/esquema-v3.json',

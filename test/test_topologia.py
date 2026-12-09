@@ -3,8 +3,8 @@
 import unittest
 import networkx as nx
 
-from mvp_ransomworm import RedSimpleMVP
-from modelo_agentes import Switch
+from source.mvp_ransomworm import RedSimpleMVP
+from source.modelo_agentes import Switch
 
 
 class TopologiaTests(unittest.TestCase):

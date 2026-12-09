@@ -5,9 +5,9 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from escenarios_red import leer_escenario
-from mvp_ransomworm import RedSimpleMVP
-from politicas_red import PERFILES, politica_perfil
+from source.escenarios_red import leer_escenario
+from source.mvp_ransomworm import RedSimpleMVP
+from source.politicas_red import PERFILES, politica_perfil
 from test.ayudas import contactos_conocidos
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -201,7 +201,7 @@ class PoliticasTests(unittest.TestCase):
         x = self.config(); x['politica']['reglas'][0]['origen'] = dict(equipos=[]); casos.append(x)
         x = self.config(); x['politica']['reglas'][0]['contexto'] = 'legitimo'; casos.append(x)
         for i, x in enumerate(casos):
-            with self.subTest(caso=i), patch('topologia.ComputadoraAgent') as agente:
+            with self.subTest(caso=i), patch('source.topologia.ComputadoraAgent') as agente:
                 with self.assertRaises(ValueError):
                     RedSimpleMVP(escenario=x)
                 agente.assert_not_called()

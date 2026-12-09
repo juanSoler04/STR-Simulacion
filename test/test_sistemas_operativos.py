@@ -1,6 +1,6 @@
 """Versiones compartidas, lanzamientos y actualizaciones reproducibles."""
 import unittest
-from mvp_ransomworm import RedSimpleMVP
+from source.mvp_ransomworm import RedSimpleMVP
 
 
 class SistemasOperativosTests(unittest.TestCase):

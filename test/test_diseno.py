@@ -1,8 +1,8 @@
 from copy import deepcopy
 import unittest
-from diseno_experimental import catalogo, referencia
-from experimentos import materializar
-from mvp_ransomworm import RedSimpleMVP
+from source.diseno_experimental import catalogo, referencia
+from source.experimentos import materializar
+from source.mvp_ransomworm import RedSimpleMVP
 
 
 class DisenoTests(unittest.TestCase):

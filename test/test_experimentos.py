@@ -5,10 +5,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from experimentos import (RAIZ, ejecutar_campana, cargar, fuentes, materializar,
+from source.experimentos import (RAIZ, ejecutar_campana, cargar, fuentes, materializar,
                           guardar, verificar_completa)
-from escenarios_red import leer_escenario
-from metricas import reconstruir
+from source.escenarios_red import leer_escenario
+from source.metricas import reconstruir
 from test.ayudas import contactos_conocidos
 
 
@@ -25,7 +25,7 @@ class ExperimentosTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.salida = Path(self.tmp.name)/'campana'
-        self.env = patch('experimentos.entorno', return_value=dict(python='prueba',plataforma='prueba',
+        self.env = patch('source.experimentos.entorno', return_value=dict(python='prueba',plataforma='prueba',
             dependencias=['Mesa==3.5.1','networkx==3.7'],git_head='prueba',git_status=' M motor.py',git_diff='cambio local'))
         self.env.start(); self.addCleanup(self.env.stop)
 
@@ -48,14 +48,14 @@ class ExperimentosTests(unittest.TestCase):
     def test_reanudar_no_ejecuta_ni_sobrescribe_completas(self):
         a=self.ejecutar(); r=self.intento(a)
         antes={p.name:p.read_bytes() for p in r.iterdir()}
-        with patch('experimentos.materializar',side_effect=AssertionError('no repetir')):
+        with patch('source.experimentos.materializar',side_effect=AssertionError('no repetir')):
             b=self.ejecutar()
         self.assertTrue(b['corridas'][0]['reutilizada'])
         self.assertEqual(antes,{p.name:p.read_bytes() for p in r.iterdir()})
         self.assertTrue((self.salida/'reportes/0002.json').exists())
 
     def test_interrupcion_deja_intento_inmutable_y_reintenta(self):
-        with patch('experimentos.reconstruir',side_effect=KeyboardInterrupt):
+        with patch('source.experimentos.reconstruir',side_effect=KeyboardInterrupt):
             with self.assertRaises(KeyboardInterrupt): self.ejecutar()
         anterior=next((self.salida/'corridas').glob('*/intento-0001'))
         datos=(anterior/'configuracion.json').read_bytes()
@@ -90,11 +90,11 @@ class ExperimentosTests(unittest.TestCase):
 
     def test_fuentes_y_cambios_locales_conservados(self):
         self.ejecutar()
-        self.assertEqual((self.salida/'fuentes/experimentos.py').read_bytes(),(RAIZ/'experimentos.py').read_bytes())
+        self.assertEqual((self.salida/'fuentes/source/experimentos.py').read_bytes(),(RAIZ/'source/experimentos.py').read_bytes())
         self.assertEqual(cargar(self.salida/'manifiesto.json')['entorno']['git_diff'],'cambio local')
-        with patch('experimentos.fuentes',return_value={**fuentes(),'nuevo.py':b'cambio'}):
+        with patch('source.experimentos.fuentes',return_value={**fuentes(),'nuevo.py':b'cambio'}):
             with self.assertRaises(ValueError): self.ejecutar()
-        (self.salida/'fuentes/experimentos.py').write_bytes(b'alterado')
+        (self.salida/'fuentes/source/experimentos.py').write_bytes(b'alterado')
         with self.assertRaises(ValueError): self.ejecutar()
 
     def test_candado_no_se_elimina_si_lo_tiene_otro_proceso(self):

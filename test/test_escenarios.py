@@ -6,9 +6,9 @@ import unittest
 from unittest.mock import patch
 import mesa
 import networkx as nx
-from escenarios_red import leer_escenario
-from modelo_agentes import ComputadoraAgent, Router, Switch
-from mvp_ransomworm import RedSimpleMVP
+from source.escenarios_red import leer_escenario
+from source.modelo_agentes import ComputadoraAgent, Router, Switch
+from source.mvp_ransomworm import RedSimpleMVP
 from test.ayudas import contactos_conocidos
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -212,7 +212,7 @@ class EscenariosTests(unittest.TestCase):
         for ruta, valor in casos:
             x = config('dos_segmentos_router')
             cambiar(x, ruta, valor)
-            with self.subTest(ruta=ruta), patch('topologia.ComputadoraAgent') as agente:
+            with self.subTest(ruta=ruta), patch('source.topologia.ComputadoraAgent') as agente:
                 with self.assertRaises(ValueError):
                     RedSimpleMVP(escenario=x)
                 agente.assert_not_called()

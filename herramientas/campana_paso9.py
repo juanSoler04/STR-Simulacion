@@ -7,8 +7,8 @@ import sys
 import time
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from diseno_experimental import catalogo, especificacion, referencia
-from experimentos import RAIZ, guardar, cargar, ejecutar_campana
+from source.diseno_experimental import catalogo, especificacion, referencia
+from source.experimentos import RAIZ, guardar, cargar, ejecutar_campana
 
 
 def revisar(informe,salida):

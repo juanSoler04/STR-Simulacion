@@ -15,4 +15,4 @@ matplotlib-cache/
 *.log
 
 # Logs que forman parte de la evidencia de la campana final.
-!/fecha_resultados/*.log
+!/resultados_07_11/*.log

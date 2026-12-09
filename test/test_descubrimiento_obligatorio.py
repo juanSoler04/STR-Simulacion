@@ -1,11 +1,11 @@
 from copy import deepcopy
 import unittest
 
-from diseno_experimental import catalogo
-from escenarios_comparacion import casos_30_pc, casos_100_pc
-from experimentos import materializar
-from mvp_ransomworm import RedSimpleMVP
-from escenarios_red import leer_escenario
+from source.diseno_experimental import catalogo
+from source.escenarios_comparacion import casos_30_pc, casos_100_pc
+from source.experimentos import materializar
+from source.mvp_ransomworm import RedSimpleMVP
+from source.escenarios_red import leer_escenario
 
 
 class DescubrimientoObligatorioTests(unittest.TestCase):

@@ -3,8 +3,8 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from comparacion_automatica import preparar_casos, ejecutar_prueba, resumir, ejecutar
-from experimentos import materializar
+from source.comparacion_automatica import preparar_casos, ejecutar_prueba, resumir, ejecutar
+from source.experimentos import materializar
 
 
 class ComparacionAutomaticaTests(unittest.TestCase):

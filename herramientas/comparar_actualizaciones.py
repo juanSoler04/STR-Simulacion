@@ -14,10 +14,10 @@ import sys
 RAIZ=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(RAIZ))
 import numpy as np
-from actualizaciones import configurar_actualizaciones
-from escenarios_comparacion import casos_100_pc
-from experimentos import materializar, huella
-from mvp_ransomworm import RedSimpleMVP
+from source.actualizaciones import configurar_actualizaciones
+from source.escenarios_comparacion import casos_100_pc
+from source.experimentos import materializar, huella
+from source.mvp_ransomworm import RedSimpleMVP
 
 
 def preparar_casos(horizonte):
@@ -164,7 +164,7 @@ def main():
             w=csv.DictWriter(f,fieldnames=list(datos[0]));w.writeheader();w.writerows(datos)
     escribir('corridas.csv',[r['resumen'] for r in resultados]);escribir('resumen.csv',resumen)
     (args.salida/'series.json').write_text(json.dumps(resultados,separators=(',',':')),encoding='utf-8')
-    fuentes={str(f.relative_to(RAIZ)):hashlib.sha256(f.read_bytes()).hexdigest() for f in [*RAIZ.glob('*.py'),Path(__file__).resolve()]}
+    fuentes={str(f.relative_to(RAIZ)):hashlib.sha256(f.read_bytes()).hexdigest() for f in [*RAIZ.glob('*.py'), *RAIZ.joinpath('source').rglob('*.py'),Path(__file__).resolve()]}
     manifiesto=dict(version_modelo=RedSimpleMVP.VERSION,horizonte=args.horizonte,
         replicas_por_celda=args.replicas,semillas=list(range(42,42+args.replicas)),casos=casos,
         metodo='Medianas condicionales y conteos de logro; continuación exacta de C(t) tras cifrado de todos los infectados.',

@@ -1,5 +1,5 @@
 """Rangos acotados para probar descubrimiento determinista sin precargar PCs."""
-from escenarios_red import leer_escenario
+from source.escenarios_red import leer_escenario
 
 
 def contactos_conocidos(escenario):

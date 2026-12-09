@@ -1,1 +1,0 @@
-Tk y catalogo correctos desde una carpeta externa.

@@ -1,8 +1,8 @@
 """Casos deterministas y de independencia para la semantica temporal v2."""
 import unittest
-from mvp_ransomworm import RedSimpleMVP
-from conectividad import ResultadoRed
-from topologia import escenario_sencillo
+from source.mvp_ransomworm import RedSimpleMVP
+from source.conectividad import ResultadoRed
+from source.topologia import escenario_sencillo
 from test.ayudas import contactos_conocidos
 
 

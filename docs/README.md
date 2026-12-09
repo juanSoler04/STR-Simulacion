@@ -1,16 +1,9 @@
-# Guía de la simulación de ransomworm
-
-El modelo actual, versión 12, estudia cómo se expande un ransomworm según la
-topología y el estado de actualización de las PCs. Los casos precargados tienen
-**100 PCs**. Los contactos, el malware y el cifrado son abstractos: el programa
-no ataca equipos ni cifra archivos reales.
-
-## Ejecutar la interfaz
+# Abrir la GUI del simulador
 
 Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
-.\.venv\Scripts\python.exe gui_ransomworm.py
+.\.venv\Scripts\python.exe main.py
 ```
 
 Para una instalación nueva con Python y Tkinter:
@@ -18,11 +11,18 @@ Para una instalación nueva con Python y Tkinter:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-gui.txt
-.\.venv\Scripts\python.exe gui_ransomworm.py
+.\.venv\Scripts\python.exe main.py
 ```
 
 La GUI usa Tkinter y Canvas; no necesita Jupyter ni Matplotlib. El script de
 gráficos estadísticos sí requiere Matplotlib como dependencia opcional.
+
+## Sobre el simulador
+
+El modelo actual, versión 12, estudia cómo se expande un ransomworm según la
+topología y el estado de actualización de las PCs. Los casos precargados tienen
+**100 PCs**. Los contactos, el malware y el cifrado son abstractos: el programa
+no ataca equipos ni cifra archivos reales.
 
 ## Los tres escenarios
 
@@ -225,7 +225,7 @@ GUI es una corrida individual, no una media de réplicas.
 La campaña general ejecuta los tres casos con cinco semillas y horizonte 400:
 
 ```powershell
-.\.venv\Scripts\python.exe herramientas/ejecutar_experimentos.py --campana campanas/comparacion_100pc.json --salida resultados/comparacion_100pc
+.\.venv\Scripts\python.exe main.py experimentos --campana campanas/comparacion_100pc.json --salida resultados/comparacion_100pc
 ```
 
 La comparación específica utiliza 15, 30 o 45 PCs actualizadas sobre 100,
@@ -234,7 +234,7 @@ son los mismos entre topologías y están anidados.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-analisis.txt
-.\.venv\Scripts\python.exe herramientas/comparar_actualizaciones.py --salida resultados/comparacion_actualizaciones --replicas 30 --horizonte 400 --trabajadores 6
+.\.venv\Scripts\python.exe main.py actualizaciones --salida resultados/comparacion_actualizaciones --replicas 30 --horizonte 400 --trabajadores 6
 ```
 
 El script genera matriz PNG/PDF, resúmenes y corridas CSV, series y un manifiesto
@@ -253,17 +253,17 @@ No extrapola estadísticas de trabajo legítimo.
 
 | Archivo | Función |
 |---|---|
-| [mvp_ransomworm.py](../mvp_ransomworm.py) | Motor, tiempo y estados |
-| [escenarios_comparacion.py](../escenarios_comparacion.py) | Topologías |
-| [actualizaciones.py](../actualizaciones.py) | Distribución inicial de desactualizadas |
-| [propagacion.py](../propagacion.py) | Descubrimiento, selección y contagio |
-| [conectividad.py](../conectividad.py) | VLAN y rutas de ida y vuelta |
-| [modelo_agentes.py](../modelo_agentes.py) | PCs, switches y routers |
-| [actividad_empresarial.py](../actividad_empresarial.py) | Trabajo y daño |
-| [metricas.py](../metricas.py) | Reconstrucción de métricas |
-| [experimentos.py](../experimentos.py) | Exportación y reproducibilidad |
-| [gui_ransomworm.py](../gui_ransomworm.py) / [gui_paneles.py](../gui_paneles.py) | Interfaz |
-| [defensor.py](../defensor.py) | Adaptador pasivo del motor |
+| [mvp_ransomworm.py](../source/mvp_ransomworm.py) | Motor, tiempo y estados |
+| [escenarios_comparacion.py](../source/escenarios_comparacion.py) | Topologías |
+| [actualizaciones.py](../source/actualizaciones.py) | Distribución inicial de desactualizadas |
+| [propagacion.py](../source/propagacion.py) | Descubrimiento, selección y contagio |
+| [conectividad.py](../source/conectividad.py) | VLAN y rutas de ida y vuelta |
+| [modelo_agentes.py](../source/modelo_agentes.py) | PCs, switches y routers |
+| [actividad_empresarial.py](../source/actividad_empresarial.py) | Trabajo y daño |
+| [metricas.py](../source/metricas.py) | Reconstrucción de métricas |
+| [experimentos.py](../source/experimentos.py) | Exportación y reproducibilidad |
+| [main.py](../main.py) / [gui_paneles.py](../source/gui_paneles.py) | Interfaz |
+| [defensor.py](../source/defensor.py) | Adaptador pasivo del motor |
 
 Pruebas, incluida integración con Tkinter:
 
@@ -275,8 +275,8 @@ El modelo compara supuestos controlados, no minutos de un ataque real. No
 representa protocolos, congestión u otras vías de infección. Rangos, presupuestos,
 preferencias, parcheo binario y probabilidades influyen en los resultados.
 Variar semillas no explora otras ubicaciones de parches salvo que se modifique
-el diseño. Los datos heredados de `docs/evidencia/` corresponden a otros modelos
-y no se mezclan con las corridas actuales. Esta es la única guía vigente.
+el diseño. En `docs/evidencia/` solo se conservan referencias usadas por las pruebas y
+evidencia de topolog?as. Los resultados finales est?n en `resultados_07_11/`. Esta es la única guía vigente.
 
 ## Comparar actualizacion automatica
 

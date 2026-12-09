@@ -1,12 +1,12 @@
 import unittest
 from copy import deepcopy
-from analisis_experimental import describir, diferencia_pareada, supervivencia, wilson
+from source.analisis_experimental import describir, diferencia_pareada, supervivencia, wilson
 from herramientas.sensibilidad_paso10 import diseno
-from experimentos import materializar
-from mvp_ransomworm import RedSimpleMVP
+from source.experimentos import materializar
+from source.mvp_ransomworm import RedSimpleMVP
 import tempfile
 from pathlib import Path
-from diseno_experimental import catalogo
+from source.diseno_experimental import catalogo
 from herramientas.analizar_paso10 import factorial, PRINCIPALES
 
 

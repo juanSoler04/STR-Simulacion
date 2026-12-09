@@ -1,6 +1,6 @@
 import unittest
 
-from metricas import metricas_velocidad
+from source.metricas import metricas_velocidad
 
 
 class VelocidadTests(unittest.TestCase):

@@ -11,11 +11,11 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import numpy as np
-from analisis_experimental import describir, diferencia_pareada, supervivencia, wilson
-from diseno_experimental import catalogo
-from experimentos import cargar, verificar_completa, huella
-from mvp_ransomworm import RedSimpleMVP
-from topologia import escenario_sencillo
+from source.analisis_experimental import describir, diferencia_pareada, supervivencia, wilson
+from source.diseno_experimental import catalogo
+from source.experimentos import cargar, verificar_completa, huella
+from source.mvp_ransomworm import RedSimpleMVP
+from source.topologia import escenario_sencillo
 
 PRINCIPALES=['fraccion_comprometida','fraccion_trabajo','brote_extenso','dano_ponderado_acumulado']
 SECUNDARIAS=['activos_criticos_danados','sanos_afectados_ticks','sanos_indisponibles_ticks',
@@ -381,7 +381,7 @@ def main():
     analitico=control_analitico();escribir_csv(a.salida/'control_si.csv',analitico)
     graficar(grupos,pares,proporciones,a.salida);informe(grupos,pares,proporciones,efectos,analitico,a.salida)
     entradas=['docs/evidencia/paso9/indice_datos.json','resultados/paso10/sensibilidad/plan.json',
-              'resultados/paso10/sensibilidad/factores.json','analisis_experimental.py','herramientas/analizar_paso10.py']
+              'resultados/paso10/sensibilidad/factores.json','source/analisis_experimental.py','herramientas/analizar_paso10.py']
     proveniencia=dict(corridas_finales=1700,corridas_sensibilidad=440,pilotos_excluidos=990,
         versiones_motor={n:importlib.metadata.version(n) for n in ['numpy','scipy','Mesa','networkx']},
         dependencias_figuras={d.metadata['Name']:d.version for d in importlib.metadata.distributions(

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from mvp_ransomworm import RedSimpleMVP
+from source.mvp_ransomworm import RedSimpleMVP
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
     assert a['solicitudes_completadas'] > b['solicitudes_completadas'] == 0
     assert a['unidades_danadas_acumuladas'] == 110
     assert b['unidades_danadas_acumuladas'] == 10
-    fuentes = ['mvp_ransomworm.py', 'actividad_empresarial.py', 'escenarios_red.py',
+    fuentes = ['source/mvp_ransomworm.py', 'source/actividad_empresarial.py', 'source/escenarios_red.py',
                'escenarios/esquema-v4.json', 'escenarios/empresa_actividad.json',
                'test/test_actividad.py', 'herramientas/verificar_actividad.py']
     resultado = {'version_modelo': m.VERSION, 'seed': 42,
